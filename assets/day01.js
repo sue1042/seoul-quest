@@ -52,7 +52,7 @@ window.SEOUL_QUEST = {
       blocks: ["이 열차", "서울역", "가요?"]
     },
     {
-      id: 104, who: "staff",
+      id: 104, who: "staff", role: "Hotel staff",
       ko: "여권 좀 보여 주세요.",
       rom: "yeogwon jom boyeo juseyo.",
       en: "May I see your passport?",

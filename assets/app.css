@@ -82,6 +82,20 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:Bebas,Arial,sans-serif;font-weight:400;lin
 .hint-row{margin-top:5px}
 .hint-row .rom{margin-top:0}
 
+/* 🔤 Word Path */
+.wp-prompt .meaning{margin-bottom:2px}
+.wp-meta{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.wp-board{position:relative;width:100%;max-width:392px;margin:0 auto 4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2.4vw,15px);padding:clamp(6px,1.8vw,12px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wp-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.wp-lines line{stroke:#0c7786;stroke-opacity:.34;stroke-linecap:round;fill:none}
+.wp-cell{position:relative;z-index:1;aspect-ratio:1/1;min-width:0;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid #d6cfd4;background:#fff;color:var(--ink);font-weight:700;font-size:clamp(21px,6.4vw,30px);line-height:1;cursor:pointer;transition:border-color .15s,background .15s,color .15s,box-shadow .15s,transform .12s}
+@media(hover:hover){.wp-cell:hover:not(:disabled){border-color:var(--teal)}}
+.wp-cell.dim{color:#b6afb5;border-color:#e2dce0}
+.wp-cell.on{border-color:var(--teal);background:#eef7f7;box-shadow:0 0 0 2px rgba(12,119,134,.12)}
+.wp-cell.done{border-color:var(--teal);background:#d9ecee}
+.wp-cell.wrong{border-color:var(--rose);background:#fdf0f2;color:var(--rose)}
+.wp-board.shake{animation:shake .4s ease-in-out}
+
 /* Day navigation */
 .daynav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px}
 .daynav a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--teal);color:var(--teal);background:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;min-height:44px}
@@ -91,3 +105,8 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:Bebas,Arial,sans-serif;font-weight:400;lin
 @media(max-width:760px){.shell{padding:0 16px 24px}.top{height:64px}.wordmark{font-size:24px}.wordmark small{font-size:9px}.progress-chip{font-size:12px;padding:7px 9px}.hero{display:flex;flex-direction:column;margin:16px 0 22px;min-height:0}.hero-copy{padding:25px 20px;gap:9px}.hero .map-art{aspect-ratio:4/3;min-height:0}.game-tiles{gap:12px}.tile-copy{padding:15px}.tile h3{font-size:18px}.tile p{font-size:14px}.tile-footer{font-size:13px}.tile-footer .go{width:32px;height:32px}.section-title .hand{font-size:26px}.section-title p{font-size:12px}.game-layout{display:block}.side{display:none}.panel-content{padding:17px}.game-head{margin:14px 0;align-items:end}.game-head h2{font-size:32px}.game-head .eyebrow{font-size:10px}.done-note{padding:15px;gap:12px}.done-note b{font-size:17px}.foot{flex-direction:column;gap:3px}.balloon-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 10px 6px}.balloon-body{min-height:104px}.match-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mcard{min-height:88px}.big-check{width:64px;height:64px;font-size:34px}.result{gap:12px}}
 @media(max-width:520px){.game-tiles{grid-template-columns:1fr}.tile .airport-art,.tile .shop-art{aspect-ratio:2.7/1}.hero-copy h1{font-size:47px}.segment button{padding:8px 10px}.panel-content{padding:14px}.prompt{padding:15px}.action-row{gap:8px}.primary,.outline{padding:11px 12px}.block{font-size:17px;padding:9px 12px}.score-chip{font-size:13px;padding:7px 12px}.daynav a{font-size:13px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* 🏠 Home tile grid when a Day offers three games (Day 03 · Day 06) */
+.game-tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.game-tiles.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.game-tiles.three{grid-template-columns:minmax(0,1fr)}}

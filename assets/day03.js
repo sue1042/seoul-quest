@@ -10,7 +10,7 @@ window.SEOUL_QUEST = {
     blurb: "Practice prices, street snacks and signs from Namdaemun Market to Namsan and N Seoul Tower.",
     route: "Namdaemun Market → Myeongdong → Namsan → N Seoul Tower"
   },
-  games: ["balloon", "build"],
+  games: ["balloon", "build", "wordpath"],
   copy: {
     balloon: {
       sideText: "Look for these words on market signs, menus and at the cable car.",
@@ -37,6 +37,17 @@ window.SEOUL_QUEST = {
     { id: 10, ko: "야경",     rom: "yagyeong",    en: "Night view" },
     { id: 11, ko: "칼국수",   rom: "kalguksu",    en: "Noodle soup" },
     { id: 12, ko: "만두",     rom: "mandu",       en: "Dumplings" }
+  ],
+  /* 🔤 Word Path words (8) — 4×4 syllable grid, path = adjacent cell indexes (row-major 0–15); audio reuses the same id */
+  wordpath: [
+    { id: 3, ko: "떡볶이", rom: "tteokbokki", en: "Spicy rice cakes", path: [6, 5, 9], grid: ["가", "복", "두", "칼", "만", "볶", "떡", "란", "대", "이", "어", "왕", "국", "수", "카", "망"] },
+    { id: 5, ko: "계란빵", rom: "gyeranppang", en: "Egg bread", path: [4, 5, 9], grid: ["국", "칼", "격", "블", "계", "란", "전", "왕", "대", "빵", "두", "케", "도", "만", "볶", "떡"] },
+    { id: 6, ko: "케이블카", rom: "keibeulka", en: "Cable car", path: [8, 9, 10, 6], grid: ["두", "왕", "야", "편", "볶", "칼", "카", "떡", "케", "이", "블", "어", "묵", "빵", "경", "계"] },
+    { id: 9, ko: "전망대", rom: "jeonmangdae", en: "Observatory", path: [7, 3, 2], grid: ["격", "이", "대", "망", "떡", "두", "카", "전", "말", "어", "만", "가", "왕", "계", "수", "블"] },
+    { id: 11, ko: "칼국수", rom: "kalguksu", en: "Noodle soup", path: [10, 11, 7], grid: ["대", "어", "복", "가", "떡", "이", "란", "수", "전", "격", "칼", "국", "도", "두", "왕", "케"] },
+    { id: 10, ko: "야경", rom: "yagyeong", en: "Night view", path: [7, 11], grid: ["떡", "두", "복", "블", "말", "왕", "수", "야", "이", "가", "묵", "경", "카", "격", "망", "도"] },
+    { id: 1, ko: "양말", rom: "yangmal", en: "Socks", path: [15, 11], grid: ["격", "편", "만", "망", "야", "란", "케", "두", "묵", "대", "전", "말", "볶", "카", "떡", "양"] },
+    { id: 4, ko: "어묵", rom: "eomuk", en: "Fish cake", path: [9, 8], grid: ["격", "카", "가", "만", "란", "복", "계", "도", "묵", "어", "대", "양", "케", "수", "칼", "야"] }
   ],
   /* 🧩 Sentence Builder sentences (8) — Day 03 v3 (includes 다 해서 얼마예요? / 물은 셀프예요.) */
   sentences: [

@@ -1,6 +1,6 @@
 /* SEOUL QUEST · shared game logic for Day pages
-   Games: 🎈 Balloon Pop · 🧩 Sentence Builder · 🃏 Pair Match
-   Each Day picks two games through SEOUL_QUEST.games (default: balloon + build). */
+   Games: 🎈 Balloon Pop · 🧩 Sentence Builder · 🃏 Pair Match · 🔤 Word Path
+   Each Day picks its games through SEOUL_QUEST.games (default: balloon + build). */
 "use strict";
 (function () {
   const D = window.SEOUL_QUEST;
@@ -101,12 +101,13 @@
   };
   const romH = rom => String(rom).replace(/[A-Za-z]+/g, w => HYPH[w] || w);
 
-  const GAMES = (D.games && D.games.length ? D.games : ["balloon", "build"]).slice(0, 2);
+  const GAMES = (D.games && D.games.length ? D.games : ["balloon", "build"]).slice(0, 3);
   const WORDS = D.words || [];
   const SENTENCES = D.sentences || [];
   const PAIRS = D.pairs || [];
-  const TOTAL = { balloon: WORDS.length, build: SENTENCES.length, match: PAIRS.length };
-  const NUM = { 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
+  const WORDPATH = D.wordpath || [];
+  const TOTAL = { balloon: WORDS.length, build: SENTENCES.length, match: PAIRS.length, wordpath: WORDPATH.length };
+  const NUM = { 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
 
   const META = {
     balloon: {
@@ -138,6 +139,16 @@
       sideText: "Tap a Hangul card to hear it, then find its English match.",
       review: "Pairs to review",
       perfect: "Perfect run — every pair matched on the first try! 🃏"
+    },
+    wordpath: {
+      name: "Word Path", icon: "🔤", unit: "words",
+      tileTitle: "Connect the syllables",
+      tileText: "Drag across neighbouring tiles — or tap them one by one — to spell the Korean word.",
+      setupHand: "Connect the syllables",
+      sideTitle: "Connect & listen",
+      sideText: "Drag across neighbouring tiles to build each Korean word from its syllables.",
+      review: "Words to review",
+      perfect: "Perfect run — every word connected on the first try! 🔤"
     }
   };
   const COPY = D.copy || {};
@@ -150,12 +161,16 @@
         ? `${NUM[n] || n} Day ${D.day} words from your book. Listen to the word or read the meaning, then pop the right balloon.`
         : kind === "build"
           ? `${NUM[n] || n} Day ${D.day} sentences from your book. Read the situation, then tap the word blocks in order to finish the sentence.`
-          : `${NUM[n] || n} Day ${D.day} pairs from your book. Flip two cards and match each Hangul card with its English meaning.`,
+          : kind === "match"
+            ? `${NUM[n] || n} Day ${D.day} pairs from your book. Flip two cards and match each Hangul card with its English meaning.`
+            : `${NUM[n] || n} Day ${D.day} words from your book. Read the meaning, then drag across neighbouring tiles — or tap them one by one — to spell the Korean word.`,
       noteTitle: kind === "balloon"
         ? `${n} words from your Day ${D.day} book`
         : kind === "build"
           ? `${n} sentences from your Day ${D.day} book`
-          : `${n} pairs from your Day ${D.day} book`,
+          : kind === "match"
+            ? `${n} pairs from your Day ${D.day} book`
+            : `${n} words from your Day ${D.day} book`,
       noteText: kind === "build" && D.day === "01"
         ? "T-money, the airport train, hotel check-in, food delivery and the convenience store."
         : "Everyday Korean from your travel book."
@@ -258,8 +273,8 @@
         </div>
         <div class="map-art" role="img" aria-label="Hand-drawn map of Seoul from the travel book"></div>
       </section>
-      <div class="section-title"><div class="hand">Choose your game</div><p>Two games · Best scores saved on this device</p></div>
-      <div class="game-tiles">
+      <div class="section-title"><div class="hand">Choose your game</div><p>${NUM[GAMES.length] || GAMES.length} games · Best scores saved on this device</p></div>
+      <div class="game-tiles${GAMES.length > 2 ? " three" : ""}">
         ${GAMES.map((g, idx) => {
           const m = META[g], done = !!p[g + "Done"], best = p[g + "Best"];
           return `<button class="tile" data-game="${g}">
@@ -334,7 +349,7 @@
           <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
           <button class="primary" id="start">Start game →</button>
         </div>`, "build"));
-    } else {
+    } else if (kind === "match") {
       screen(frame("Pair Match", kickerFor("match"), `
         <div class="setup">
           <div class="hand">${esc(m.setupHand)}</div>
@@ -342,6 +357,14 @@
           <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
           <button class="primary" id="start">Start game →</button>
         </div>`, "match"));
+    } else {
+      screen(frame("Word Path", kickerFor("wordpath"), `
+        <div class="setup">
+          <div class="hand">${esc(m.setupHand)}</div>
+          <p>${esc(cp.setupText)}</p>
+          <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
+          <button class="primary" id="start">Start game →</button>
+        </div>`, "wordpath"));
     }
     $("#back").onclick = home;
     $("#start").onclick = () => start(kind);
@@ -349,6 +372,7 @@
   function start(kind) {
     if (kind === "balloon") startBalloon();
     else if (kind === "build") startBuild();
+    else if (kind === "wordpath") startWordpath();
     else startMatch();
   }
 
@@ -660,6 +684,197 @@
     }
   }
 
+  /* ================= 🔤 Word Path ================= */
+  const WP_SIZE = 4;
+  const wpAdjacent = (a, b) => Math.abs(Math.floor(a / WP_SIZE) - Math.floor(b / WP_SIZE)) + Math.abs((a % WP_SIZE) - (b % WP_SIZE)) === 1;
+  const wpTargetOf = item => String(item.ko).replace(/\s+/g, "");
+
+  function startWordpath() {
+    state = { kind: "wordpath", pool: shuffle(WORDPATH), i: 0, score: 0, attempts: 0, solved: false, review: [], path: [], dragging: false, lastIdx: -1, locked: false };
+    questionWordpath();
+  }
+
+  function questionWordpath() {
+    const { pool, i, score } = state;
+    const item = pool[i];
+    const target = wpTargetOf(item);
+    state.path = [];
+    state.attempts = 0;
+    state.solved = false;
+    state.locked = false;
+    state.dragging = false;
+    state.lastIdx = -1;
+
+    const body = `
+      <div class="status-row"><span>Word ${i + 1} of ${pool.length}</span><span>${score} correct</span></div>
+      <div class="track" aria-label="Progress"><div style="width:${(i / pool.length) * 100}%"></div></div>
+      <div class="prompt build-prompt wp-prompt">
+        <div class="prompt-title">Connect the syllables in order</div>
+        <div class="meaning">${esc(item.en)}</div>
+        <p class="wp-meta">${target.length} syllables · drag across the tiles, or tap them one by one</p>
+        <button class="hint-toggle" id="hintToggle" aria-expanded="false">Show hint (로마자 + English)</button>
+        <div class="hint-box" id="hintBox" hidden><span class="rom">${esc(romH(item.rom))}</span> · <span>${esc(item.en)}</span></div>
+      </div>
+      <div class="wp-board" id="wpBoard" role="group" aria-label="Syllable tiles">
+        <svg class="wp-lines" id="wpLines" aria-hidden="true"></svg>
+        ${item.grid.map((sy, idx) => `<button type="button" class="wp-cell" data-idx="${idx}" lang="ko" aria-pressed="false">${esc(sy)}</button>`).join("")}
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>${i === pool.length - 1 ? "See results" : "Next word"} →</button></div>`;
+
+    screen(frame("Word Path", kickerFor("wordpath"), body, "wordpath"));
+    bindCommon("wordpath");
+    $("#hintToggle").onclick = () => toggleHint();
+    const board = $("#wpBoard");
+    board.querySelectorAll(".wp-cell").forEach(cell => {
+      const idx = Number(cell.dataset.idx);
+      cell.addEventListener("pointerdown", e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        if (!state || state.kind !== "wordpath" || state.solved || state.locked) return;
+        state.dragging = true;
+        state.lastIdx = idx;
+        wpPress(idx);
+      });
+      cell.addEventListener("click", e => {
+        if (e.detail !== 0) return;            /* pointer taps are handled by pointerdown/up */
+        if (!state || state.kind !== "wordpath" || state.solved || state.locked) return;
+        wpPress(idx);
+        wpEvaluate();
+      });
+    });
+    board.addEventListener("pointermove", e => {
+      if (!state || state.kind !== "wordpath" || !state.dragging) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const cell = el && el.closest ? el.closest(".wp-cell") : null;
+      if (!cell || !board.contains(cell)) return;
+      const idx = Number(cell.dataset.idx);
+      if (idx === state.lastIdx) return;
+      state.lastIdx = idx;
+      wpDragInto(idx);
+    });
+    wpDraw();
+    requestAnimationFrame(wpDraw);
+    $("#next").onclick = () => { if (state.i + 1 === state.pool.length) finishGame("wordpath"); else { state.i++; questionWordpath(); } };
+  }
+
+  function wpPress(idx) {
+    if (!state || state.kind !== "wordpath" || state.solved || state.locked) return;
+    const p = state.path;
+    if (p.length && p[p.length - 1] === idx) { p.pop(); wpDraw(); return; }   /* tap the last tile to take it back */
+    const at = p.indexOf(idx);
+    if (at >= 0) { p.length = at + 1; wpDraw(); return; }                     /* tap an earlier tile to go back to it */
+    if (!p.length || wpAdjacent(p[p.length - 1], idx)) { p.push(idx); wpDraw(); return; }
+    p.length = 0; p.push(idx); wpDraw();                                      /* not next to the path — start again here */
+  }
+
+  function wpDragInto(idx) {
+    if (!state || state.kind !== "wordpath" || state.solved || state.locked) return;
+    const p = state.path;
+    if (p.length >= 2 && p[p.length - 2] === idx) { p.pop(); wpDraw(); return; }   /* dragged back a step */
+    if (p.includes(idx)) return;
+    if (p.length >= wpTargetOf(state.pool[state.i]).length) return;               /* path is already full */
+    if (!p.length || wpAdjacent(p[p.length - 1], idx)) { p.push(idx); wpDraw(); }
+  }
+
+  function wpEndDrag() {
+    if (!state || state.kind !== "wordpath" || !state.dragging) return;
+    state.dragging = false;
+    state.lastIdx = -1;
+    if (state.solved || state.locked) return;
+    wpEvaluate();
+  }
+
+  function wpEvaluate() {
+    if (!state || state.kind !== "wordpath" || state.solved || state.locked) return;
+    const item = state.pool[state.i];
+    const target = wpTargetOf(item);
+    if (state.path.length < target.length) return;          /* still being built */
+    const guess = state.path.map(k => item.grid[k]).join("");
+    if (guess === target) { wpCorrect(item); return; }
+
+    state.attempts++;
+    state.locked = true;
+    state.dragging = false;
+    const board = $("#wpBoard"), f = $("#feedback");
+    state.path.forEach(k => { const c = app.querySelector(`.wp-cell[data-idx="${k}"]`); if (c) c.classList.add("wrong"); });
+    if (board) { board.classList.remove("shake"); void board.offsetWidth; board.classList.add("shake"); }
+    if (f) { f.className = "feedback wrong"; f.innerHTML = `<strong>Not quite — check the path and try again.</strong>`; }
+    setTimeout(() => {
+      if (!state || state.kind !== "wordpath" || state.solved) return;
+      state.path = [];
+      state.locked = false;
+      app.querySelectorAll(".wp-cell").forEach(c => c.classList.remove("wrong"));
+      const b = $("#wpBoard"); if (b) b.classList.remove("shake");
+      wpDraw();
+      const fb = $("#feedback");
+      if (fb && fb.classList.contains("wrong")) { fb.className = "feedback"; fb.innerHTML = ""; }
+    }, 520);
+  }
+
+  function wpCorrect(item) {
+    state.solved = true;
+    state.locked = true;
+    state.dragging = false;
+    if (state.attempts === 0) state.score++;
+    if (state.attempts > 0) state.review.push({ item });
+    app.querySelectorAll(".wp-cell").forEach(c => {
+      c.disabled = true;
+      c.classList.remove("wrong", "dim");
+      if (state.path.includes(Number(c.dataset.idx))) c.classList.add("done");
+    });
+    wpDraw();
+    const f = $("#feedback");
+    f.className = "feedback";
+    f.innerHTML = `<strong>Correct! ✓</strong>
+      <p><b lang="ko">${esc(item.ko)}</b> · <span class="rom">${esc(romH(item.rom))}</span> — ${esc(item.en)}</p>
+      <button class="listen secondary" id="playAudio">▶ Hear it</button>
+      <div class="audio-status" role="status" data-audio-status></div>`;
+    $("#playAudio").onclick = () => play(item);
+    $("#hintBox").hidden = true;
+    $("#hintToggle").hidden = true;
+    $("#next").disabled = false;
+    const s = app.querySelector(".status-row span:last-child"); if (s) s.textContent = state.score + " correct";
+    const t = app.querySelector(".track div"); if (t) t.style.width = ((state.i + 1) / state.pool.length) * 100 + "%";
+    play(item);
+  }
+
+  function wpDraw() {
+    if (!state || state.kind !== "wordpath") return;
+    const board = $("#wpBoard"), svg = $("#wpLines");
+    if (!board || !svg) return;
+    const cells = Array.from(board.querySelectorAll(".wp-cell"));
+    if (!cells.length) return;
+    const box = board.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const centre = idx => {
+      const r = cells[idx].getBoundingClientRect();
+      return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
+    };
+    const stroke = Math.max(8, cells[0].getBoundingClientRect().width * 0.4);
+    const p = state.path;
+    for (let k = 0; k + 1 < p.length; k++) {
+      const [x1, y1] = centre(p[k]), [x2, y2] = centre(p[k + 1]);
+      const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      ln.setAttribute("x1", x1.toFixed(1)); ln.setAttribute("y1", y1.toFixed(1));
+      ln.setAttribute("x2", x2.toFixed(1)); ln.setAttribute("y2", y2.toFixed(1));
+      ln.setAttribute("stroke-width", stroke.toFixed(1));
+      svg.appendChild(ln);
+    }
+    const inPath = new Set(p);
+    cells.forEach((c, idx) => {
+      const on = inPath.has(idx);
+      c.classList.toggle("on", on);
+      c.classList.toggle("dim", !state.solved && p.length > 0 && !on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  window.addEventListener("pointerup", wpEndDrag);
+  window.addEventListener("pointercancel", wpEndDrag);
+  window.addEventListener("resize", () => { if (state && state.kind === "wordpath") wpDraw(); });
+
   /* ================= results ================= */
   function finishGame(kind) {
     const score = state.score;
@@ -669,9 +884,8 @@
     progress[kind + "Best"] = Math.max(Number(progress[kind + "Best"]) || 0, score);
     progress[kind + "Done"] = true;
     store();
-    const otherKind = GAMES.find(g => g !== kind);
-    const otherDone = !otherKind || !!progress[otherKind + "Done"];
-    const other = otherDone ? "Back to home" : `Try ${META[otherKind].icon} ${META[otherKind].name}`;
+    const nextKind = GAMES.find(g => g !== kind && !progress[g + "Done"]);
+    const other = nextKind ? `Try ${META[nextKind].icon} ${META[nextKind].name}` : "Back to home";
     const body = `<div class="result"><div><div class="hand">Game complete!</div><h2>${score === total ? "Excellent!" : "Nice work!"}</h2><div class="result-score">${score} / ${total}</div><p>Best: ${progress[kind + "Best"]}/${total} ✓ · saved on this device.</p></div><div class="big-check" aria-hidden="true">✓</div></div>
       ${review.length
         ? `<div class="review-list"><h3>${m.review}</h3>${review.map(r => `<div class="review-item"><strong lang="ko">${esc(r.item.ko)}</strong><p>${esc(romH(r.item.rom))} · ${esc(r.item.en)}</p></div>`).join("")}</div>`
@@ -680,7 +894,7 @@
     screen(frame(m.name, "Results", body, kind));
     $("#back").onclick = home;
     $("#again").onclick = () => setup(kind);
-    $("#other").onclick = () => { if (otherDone) home(); else setup(otherKind); };
+    $("#other").onclick = () => { if (nextKind) setup(nextKind); else home(); };
   }
 
   function bindCommon(kind) {

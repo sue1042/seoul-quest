@@ -104,5 +104,10 @@ window.SEOUL_QUEST = {
       situation: "At a viewpoint. Tell your travel companion how much you like it.",
       blocks: ["생각보다", "좋아요."]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d09-mission-v1 */
+  missions: [
+    { text: "Spot & photograph 3 Hangul signs you can read yourself", audioId: 104 },
+    { text: "Try a traditional Korean tea or snack", audioId: 106 }
   ]
 };

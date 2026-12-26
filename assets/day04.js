@@ -10,7 +10,7 @@ window.SEOUL_QUEST = {
     blurb: "Practice directions, café questions and a real Korean BBQ conversation in your own neighbourhood.",
     route: "Your neighbourhood → Café → Four-cut photos → Korean BBQ"
   },
-  games: ["match", "balloon"],
+  games: ["match", "balloon", "openbox"],
   copy: {
     match: {
       sideText: "Tap a Hangul card to hear it, then find its English match.",
@@ -22,6 +22,11 @@ window.SEOUL_QUEST = {
       sideText: "Look for these words on street signs, café counters and the BBQ table.",
       noteTitle: "12 words from your Day 04 book",
       noteText: "Directions, street-shopping words and Korean BBQ dishes from your neighbourhood day."
+    },
+    openbox: {
+      sideText: "Open each box, hear the Korean, and read the romanisation and English.",
+      noteTitle: "12 words from your Day 04 book",
+      noteText: "Directions, shopping words and Korean BBQ dishes — tap a box to open it."
     }
   },
   /* 🃏 Pair Match — 8 BBQ conversation phrases from Day 04 v3 (includes 조금 더 구워 드세요.) */
@@ -49,5 +54,10 @@ window.SEOUL_QUEST = {
     { id: 10, ko: "공깃밥",     rom: "gonggitbap",    en: "Bowl of rice" },
     { id: 11, ko: "탈의실",     rom: "taruisil",      en: "Fitting room" },
     { id: 12, ko: "인생네컷",   rom: "insaengnekeot", en: "Four-cut photos" }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d04-mission-v1 */
+  missions: [
+    { text: "Catch the BBQ tip “조금 더 구워 드세요.”", audioId: 105 },
+    { text: "Watch 1 street busking song and clap!" }
   ]
 };

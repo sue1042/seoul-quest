@@ -115,5 +115,10 @@ window.SEOUL_QUEST = {
       situation: "You see a tester bottle. Ask whether you may try this product.",
       blocks: ["이거", "써 봐도", "돼요?"]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d03-mission-v1 */
+  missions: [
+    { text: "Order coffee & spot “물은 셀프예요.”", audioId: 104 },
+    { text: "At the market, ask “다 해서 얼마예요?”", audioId: 103 }
   ]
 };

@@ -1,6 +1,8 @@
 /* SEOUL QUEST · shared game logic for Day pages
    Games: 🎈 Balloon Pop · 🧩 Sentence Builder · 🃏 Pair Match · 🔤 Word Path
-   Each Day picks its games through SEOUL_QUEST.games (default: balloon + build). */
+          🎁 Open the Box (Day 04 · 12) · 🎡 Spin the Wheel (Day 07) · 🃏 Flash Cards (Day 10)
+   Each Day picks its games through SEOUL_QUEST.games (default: balloon + build),
+   plus its 🎯 Real Seoul Mission check-list through SEOUL_QUEST.missions. */
 "use strict";
 (function () {
   const D = window.SEOUL_QUEST;
@@ -106,7 +108,14 @@
   const SENTENCES = D.sentences || [];
   const PAIRS = D.pairs || [];
   const WORDPATH = D.wordpath || [];
-  const TOTAL = { balloon: WORDS.length, build: SENTENCES.length, match: PAIRS.length, wordpath: WORDPATH.length };
+  /* Bonus Wordwall-style games — Day 04 & 12 open the box, Day 07 spin the wheel, Day 10 flash cards */
+  const OPENBOX = (D.openbox || (WORDS.length ? WORDS : PAIRS)).slice(0, 12);
+  const WHEEL = (D.wheel || (WORDS.length ? WORDS : PAIRS)).slice(0, 12);
+  const FLASHCARDS = (D.flashcards || WORDS).slice(0, 12);
+  const WHEEL_GOAL = 3;
+  const MISSIONS = D.missions || [];
+  const ALL_ITEMS = [...WORDS, ...SENTENCES, ...PAIRS];
+  const TOTAL = { balloon: WORDS.length, build: SENTENCES.length, match: PAIRS.length, wordpath: WORDPATH.length, openbox: OPENBOX.length, wheel: WHEEL_GOAL, flashcards: FLASHCARDS.length };
   const NUM = { 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
 
   const META = {
@@ -149,6 +158,36 @@
       sideText: "Drag across neighbouring tiles to build each Korean word from its syllables.",
       review: "Words to review",
       perfect: "Perfect run — every word connected on the first try! 🔤"
+    },
+    openbox: {
+      name: "Open the Box", icon: "🎁", unit: "boxes",
+      tileTitle: "Open the mystery boxes",
+      tileText: "Tap a numbered box to reveal a word: Korean, audio, romanisation and English.",
+      setupHand: "Open the boxes",
+      sideTitle: "Open & listen",
+      sideText: "Tap a numbered box, hear the Korean, and read what is inside.",
+      review: "Words to review",
+      perfect: "All boxes opened! 🎁"
+    },
+    wheel: {
+      name: "Spin the Wheel", icon: "🎡", unit: "spins",
+      tileTitle: "Spin the wheel",
+      tileText: "Spin the pastel wheel and win a Korean word — hear it and read its meaning.",
+      setupHand: "Spin & win",
+      sideTitle: "Spin & listen",
+      sideText: "Give the wheel a spin, then listen to the word it lands on.",
+      review: "Words to review",
+      perfect: "Three spins done! 🎡"
+    },
+    flashcards: {
+      name: "Flash Cards", icon: "🃏", unit: "cards",
+      tileTitle: "Flip the flash cards",
+      tileText: "Read the Korean, tap the card to flip, and check the romanisation and English.",
+      setupHand: "Flip & check",
+      sideTitle: "Flip & remember",
+      sideText: "Tap a card to flip it over, then mark the cards you know.",
+      review: "Cards to review",
+      perfect: "Perfect run — you know every card! 🃏"
     }
   };
   const COPY = D.copy || {};
@@ -163,14 +202,26 @@
           ? `${NUM[n] || n} Day ${D.day} sentences from your book. Read the situation, then tap the word blocks in order to finish the sentence.`
           : kind === "match"
             ? `${NUM[n] || n} Day ${D.day} pairs from your book. Flip two cards and match each Hangul card with its English meaning.`
-            : `${NUM[n] || n} Day ${D.day} words from your book. Read the meaning, then drag across neighbouring tiles — or tap them one by one — to spell the Korean word.`,
+            : kind === "wordpath"
+              ? `${NUM[n] || n} Day ${D.day} words from your book. Read the meaning, then drag across neighbouring tiles — or tap them one by one — to spell the Korean word.`
+              : kind === "openbox"
+                ? `${NUM[OPENBOX.length] || OPENBOX.length} Day ${D.day} words from your book. Tap a numbered box to reveal a word: hear it, then read the romanisation and English.`
+                : kind === "wheel"
+                  ? `${NUM[WHEEL.length] || WHEEL.length} Day ${D.day} words from your book. Spin the wheel to win a word, listen to it, then read the romanisation and English. Three spins complete the game.`
+                  : `${NUM[FLASHCARDS.length] || FLASHCARDS.length} Day ${D.day} cards from your book. Read the Korean, tap the card to flip it over, then check the romanisation and English. Mark each card you know.`,
       noteTitle: kind === "balloon"
         ? `${n} words from your Day ${D.day} book`
         : kind === "build"
           ? `${n} sentences from your Day ${D.day} book`
           : kind === "match"
             ? `${n} pairs from your Day ${D.day} book`
-            : `${n} words from your Day ${D.day} book`,
+            : kind === "wordpath"
+              ? `${n} words from your Day ${D.day} book`
+              : kind === "openbox"
+                ? `${OPENBOX.length} words from your Day ${D.day} book`
+                : kind === "wheel"
+                  ? `${WHEEL.length} words from your Day ${D.day} book`
+                  : `${FLASHCARDS.length} cards from your Day ${D.day} book`,
       noteText: kind === "build" && D.day === "01"
         ? "T-money, the airport train, hotel check-in, food delivery and the convenience store."
         : "Everyday Korean from your travel book."
@@ -290,15 +341,86 @@
         }).join("")}
       </div>
       <section class="done-note">
-        <div><b>${allDone ? "Day " + D.day + " complete ✓" : "Day " + D.day + " progress"}</b><p>Complete each game to mark it done ✓. Best scores stay on this device.</p></div>
+        <div><b>${allDone ? "Day " + D.day + " complete ✓" : "Day " + D.day + " progress"}</b><p>Complete each game to mark it done ✓. Best scores and mission checks stay on this device.</p></div>
         <div class="score-chips">
           ${GAMES.map(g => {
             const m = META[g], done = !!p[g + "Done"], best = p[g + "Best"];
             return `<span class="score-chip ${done ? "ok" : ""}">${m.icon} ${done ? "Best: " + best + "/" + TOTAL[g] + " ✓" : "Not played yet"}</span>`;
           }).join("")}
         </div>
-      </section>`);
+      </section>
+      ${missionCard()}`);
     app.querySelectorAll("[data-game]").forEach(b => { b.onclick = () => setup(b.dataset.game); });
+    bindMissions();
+  }
+
+  /* ---------- 🎯 Real Seoul Mission (saved in localStorage as sq-dXX-mission-v1) ---------- */
+  const MISSION_KEY = "sq-d" + D.day + "-mission-v1";
+  let missionState = [];
+  try { missionState = JSON.parse(localStorage.getItem(MISSION_KEY) || "[]"); } catch (e) {}
+  if (!Array.isArray(missionState)) missionState = [];
+  const findItem = id => ALL_ITEMS.find(it => Number(it.id) === Number(id));
+
+  function missionCard() {
+    if (!MISSIONS.length) return "";
+    return `<section class="mission-card" id="missionCard" aria-label="Real Seoul Mission">
+      <div class="mission-head">
+        <div>
+          <div class="eyebrow">Day ${D.day} · Real Seoul Mission</div>
+          <h3>🎯 Real Seoul Mission</h3>
+        </div>
+        <span class="mission-count" id="missionCount"></span>
+      </div>
+      <ul class="mission-list">
+        ${MISSIONS.map((m, i) => {
+          const ai = m.audioId != null ? findItem(m.audioId) : null;
+          return `<li class="mission-item" data-m="${i}">
+            <button type="button" class="mission-check" role="checkbox" aria-checked="false" data-m="${i}" aria-label="Mark mission ${i + 1} done"><span aria-hidden="true">✓</span></button>
+            <div class="mission-body" data-toggle="${i}">${esc(m.text)}</div>
+            ${ai ? `<button type="button" class="mission-listen" data-listen="${i}" aria-label="Play Korean for mission ${i + 1}" title="${esc(ai.ko)}">▶</button>` : ""}
+          </li>`;
+        }).join("")}
+      </ul>
+      <div class="audio-status" role="status" data-audio-status></div>
+    </section>`;
+  }
+
+  function saveMissions() { try { localStorage.setItem(MISSION_KEY, JSON.stringify(missionState)); } catch (e) {} }
+
+  function syncMissions() {
+    if (!MISSIONS.length) return;
+    app.querySelectorAll(".mission-item").forEach(li => {
+      const i = Number(li.dataset.m);
+      const on = !!missionState[i];
+      li.classList.toggle("done", on);
+      const c = li.querySelector(".mission-check");
+      if (c) c.setAttribute("aria-checked", String(on));
+    });
+    const done = MISSIONS.filter((_, i) => !!missionState[i]).length;
+    const card = $("#missionCard");
+    if (card) card.classList.toggle("complete", done === MISSIONS.length);
+    const mc = $("#missionCount");
+    if (mc) mc.textContent = done + "/" + MISSIONS.length + " done" + (done === MISSIONS.length ? " ✓" : "");
+  }
+
+  function bindMissions() {
+    if (!MISSIONS.length) return;
+    app.querySelectorAll(".mission-check, .mission-body").forEach(el => {
+      el.onclick = () => {
+        const i = Number(el.dataset.m != null ? el.dataset.m : el.dataset.toggle);
+        missionState[i] = !missionState[i];
+        saveMissions();
+        syncMissions();
+      };
+    });
+    app.querySelectorAll("[data-listen]").forEach(btn => {
+      btn.onclick = () => {
+        const m = MISSIONS[Number(btn.dataset.listen)];
+        const ai = m && m.audioId != null ? findItem(m.audioId) : null;
+        if (ai) play(ai);
+      };
+    });
+    syncMissions();
   }
 
   function frame(title, kicker, body, kind) {
@@ -357,7 +479,7 @@
           <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
           <button class="primary" id="start">Start game →</button>
         </div>`, "match"));
-    } else {
+    } else if (kind === "wordpath") {
       screen(frame("Word Path", kickerFor("wordpath"), `
         <div class="setup">
           <div class="hand">${esc(m.setupHand)}</div>
@@ -365,6 +487,14 @@
           <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
           <button class="primary" id="start">Start game →</button>
         </div>`, "wordpath"));
+    } else {
+      screen(frame(m.name, kickerFor(kind), `
+        <div class="setup">
+          <div class="hand">${esc(m.setupHand)}</div>
+          <p>${esc(cp.setupText)}</p>
+          <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
+          <button class="primary" id="start">Start game →</button>
+        </div>`, kind));
     }
     $("#back").onclick = home;
     $("#start").onclick = () => start(kind);
@@ -372,8 +502,11 @@
   function start(kind) {
     if (kind === "balloon") startBalloon();
     else if (kind === "build") startBuild();
+    else if (kind === "match") startMatch();
     else if (kind === "wordpath") startWordpath();
-    else startMatch();
+    else if (kind === "openbox") startOpenbox();
+    else if (kind === "wheel") startWheel();
+    else if (kind === "flashcards") startFlashcards();
   }
 
   /* ================= 🎈 Balloon Pop ================= */
@@ -874,6 +1007,275 @@
   window.addEventListener("pointerup", wpEndDrag);
   window.addEventListener("pointercancel", wpEndDrag);
   window.addEventListener("resize", () => { if (state && state.kind === "wordpath") wpDraw(); });
+
+  /* ================= 🎁 Open the Box (Day 04 · Day 12) ================= */
+  function startOpenbox() {
+    state = { kind: "openbox", items: shuffle(OPENBOX), opened: new Set(), current: -1, score: 0, review: [] };
+    questionOpenbox();
+  }
+
+  function questionOpenbox() {
+    const items = state.items;
+    const body = `
+      <div class="status-row"><span>Boxes opened <b id="obCount">0</b> of ${items.length}</span><span id="obHint">Tap a box to open it</span></div>
+      <div class="track" aria-label="Progress"><div id="obTrack" style="width:0%"></div></div>
+      <div class="ob-grid" id="obGrid" role="group" aria-label="Mystery boxes">
+        ${items.map((it, i) => `<button type="button" class="obox" data-i="${i}" aria-label="Open box ${i + 1}"><span class="obox-inner"><span class="obox-num">${i + 1}</span></span></button>`).join("")}
+      </div>
+      <div class="ob-stage" id="obStage" aria-live="polite"></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>Done ✓</button></div>`;
+
+    screen(frame("Open the Box", kickerFor("openbox"), body, "openbox"));
+    bindCommon("openbox");
+    app.querySelectorAll(".obox").forEach(b => { b.onclick = () => openBox(Number(b.dataset.i)); });
+    $("#next").onclick = () => {
+      state.score = state.items.length;
+      state.review = [];
+      finishGame("openbox");
+    };
+  }
+
+  function openBox(i) {
+    if (!state || state.kind !== "openbox") return;
+    const it = state.items[i];
+    const btn = app.querySelector(`.obox[data-i="${i}"]`);
+    if (!it || !btn) return;
+    const first = !state.opened.has(i);
+    if (first) {
+      state.opened.add(i);
+      btn.classList.add("opened");
+      btn.innerHTML = `<span class="obox-inner"><span class="obox-ko" lang="ko">${esc(it.ko)}</span></span>`;
+      btn.setAttribute("aria-label", `Box ${i + 1}, opened: ${it.ko}`);
+    }
+    btn.classList.remove("pop");
+    void btn.offsetWidth;
+    btn.classList.add("pop");
+    state.current = i;
+    app.querySelectorAll(".obox").forEach(b => b.classList.toggle("current", b === btn));
+    const count = $("#obCount"); if (count) count.textContent = state.opened.size;
+    const tr = $("#obTrack"); if (tr) tr.style.width = (state.opened.size / state.items.length) * 100 + "%";
+    const allOpen = state.opened.size === state.items.length;
+    const hint = $("#obHint"); if (hint) hint.textContent = allOpen ? "All boxes opened ✓" : "Tap a box to open it";
+    const next = $("#next"); if (next) next.disabled = !allOpen;
+    const stage = $("#obStage");
+    if (stage) {
+      stage.innerHTML = `<div class="ob-card" role="status">
+        <div class="ob-badge">Box ${i + 1}</div>
+        <div class="ob-ko" lang="ko">${esc(it.ko)}</div>
+        <button class="listen" id="obPlay">▶ Hear it</button>
+        <div class="ob-rom"><span class="rom">${esc(romH(it.rom))}</span></div>
+        <div class="ob-en">${esc(it.en)}</div>
+        <div class="audio-status" role="status" data-audio-status></div>
+      </div>`;
+      const pb = $("#obPlay");
+      if (pb) pb.onclick = () => play(it);
+    }
+    play(it);
+  }
+
+  /* ================= 🎡 Spin the Wheel (Day 07) ================= */
+  const WHEEL_COLORS = ["#e3e9d0", "#f5d582", "#e8e1ee", "#f6cfdc", "#cfe8e4", "#f9e7bf"];
+  const WHEEL_SPIN_MS = 3600;
+
+  function wheelSvgMarkup(items) {
+    const n = items.length, seg = 360 / n, R = 190, C = 200;
+    const pol = (deg, r) => { const a = (deg * Math.PI) / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+    let s = `<circle cx="${C}" cy="${C}" r="${R}" fill="#fffdf8"/>`;
+    items.forEach((it, i) => {
+      const a0 = -90 + i * seg, a1 = a0 + seg;
+      const [x0, y0] = pol(a0, R), [x1, y1] = pol(a1, R);
+      s += `<path d="M${C} ${C} L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WHEEL_COLORS[i % WHEEL_COLORS.length]}" stroke="#fffdf8" stroke-width="2.5"/>`;
+      const mid = a0 + seg / 2;
+      const [tx, ty] = pol(mid, R * 0.68);
+      const rot = Math.cos((mid * Math.PI) / 180) >= 0 ? mid : mid + 180;
+      const len = String(it.ko).replace(/\s+/g, "").length;
+      const fs = len >= 5 ? 12.5 : len === 4 ? 13.5 : 15;
+      s += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" transform="rotate(${rot.toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)})" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="#272629" font-family="Nunito, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">${esc(it.ko)}</text>`;
+    });
+    s += `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#c9c0c7" stroke-width="3"/><circle cx="${C}" cy="${C}" r="${R - 5}" fill="none" stroke="#fff" stroke-width="3"/>`;
+    return s;
+  }
+
+  function startWheel() {
+    state = { kind: "wheel", items: WHEEL, rotation: 0, spins: 0, used: new Set(), spinning: false, current: null, score: 0, review: [], token: 0 };
+    const body = `
+      <div class="status-row"><span>Spins <b id="whSpins">0</b> / ${WHEEL_GOAL}</span><span id="whHint">Tap SPIN! to win a word</span></div>
+      <div class="track" aria-label="Progress"><div id="whTrack" style="width:0%"></div></div>
+      <div class="wheel-area">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 400 400" role="img" aria-label="Word wheel with ${state.items.length} Korean words">${wheelSvgMarkup(state.items)}</svg>
+          <div class="wheel-hub" aria-hidden="true">🎯</div>
+        </div>
+        <button class="primary spin-btn" id="spinBtn">SPIN!</button>
+      </div>
+      <div class="wheel-result" id="wheelResult" hidden></div>
+      <div class="audio-status" role="status" data-audio-status></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>Done ✓</button></div>`;
+
+    screen(frame("Spin the Wheel", kickerFor("wheel"), body, "wheel"));
+    bindCommon("wheel");
+    $("#spinBtn").onclick = spinWheel;
+    $("#next").onclick = () => {
+      state.score = Math.min(state.spins, WHEEL_GOAL);
+      state.review = [];
+      finishGame("wheel");
+    };
+  }
+
+  function spinWheel() {
+    if (!state || state.kind !== "wheel" || state.spinning) return;
+    const items = state.items, n = items.length, seg = 360 / n;
+    let pool = items.map((_, i) => i).filter(i => !state.used.has(i));
+    if (!pool.length) { state.used.clear(); pool = items.map((_, i) => i); }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    state.used.add(pick);
+    state.current = items[pick];
+    state.spins++;
+    state.spinning = true;
+    const token = ++state.token;
+    const svg = $("#wheelSvg"), btn = $("#spinBtn");
+    if (!svg) return;
+    const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const r0 = ((state.rotation % 360) + 360) % 360;
+    const want = ((360 - (pick * seg + seg / 2)) % 360 + 360) % 360;
+    const delta = (want - r0 + 360) % 360;
+    const jitter = (Math.random() - 0.5) * seg * 0.5;     /* land inside the segment, not dead centre */
+    const target = state.rotation + 5 * 360 + delta + jitter;
+    state.rotation = target;
+    if (btn) { btn.disabled = true; btn.textContent = "Spinning…"; }
+    const hint = $("#whHint"); if (hint) hint.textContent = "Spinning…";
+    const next = $("#next"); if (next) next.disabled = true;
+    if (reduce) {
+      svg.style.transition = "none";
+      svg.style.transform = `rotate(${target}deg)`;
+      setTimeout(() => finishSpin(token), 80);
+    } else {
+      svg.style.transition = `transform ${WHEEL_SPIN_MS}ms cubic-bezier(.14,.72,.16,1)`;
+      svg.style.transform = `rotate(${target}deg)`;
+      const onEnd = e => { if (e.propertyName === "transform") { svg.removeEventListener("transitionend", onEnd); finishSpin(token); } };
+      svg.addEventListener("transitionend", onEnd);
+      setTimeout(() => { svg.removeEventListener("transitionend", onEnd); finishSpin(token); }, WHEEL_SPIN_MS + 350);
+    }
+  }
+
+  function finishSpin(token) {
+    if (!state || state.kind !== "wheel" || token !== state.token || !state.spinning) return;
+    state.spinning = false;
+    const it = state.current;
+    const btn = $("#spinBtn"); if (btn) { btn.disabled = false; btn.textContent = "SPIN!"; }
+    const spinsEl = $("#whSpins"); if (spinsEl) spinsEl.textContent = state.spins;
+    const tr = $("#whTrack"); if (tr) tr.style.width = (Math.min(state.spins, WHEEL_GOAL) / WHEEL_GOAL) * 100 + "%";
+    const done = state.spins >= WHEEL_GOAL;
+    const hint = $("#whHint"); if (hint) hint.textContent = done ? "Ready — tap Done ✓ or keep spinning" : "Tap SPIN! to win a word";
+    const next = $("#next"); if (next) next.disabled = !done;
+    const box = $("#wheelResult");
+    if (box && it) {
+      box.hidden = false;
+      box.innerHTML = `<div class="ob-badge">Spin ${state.spins} · You got</div>
+        <div class="ob-ko" lang="ko">${esc(it.ko)}</div>
+        <button class="listen" id="wrPlay">▶ Hear it</button>
+        <div class="ob-rom"><span class="rom">${esc(romH(it.rom))}</span></div>
+        <div class="ob-en">${esc(it.en)}</div>`;
+      const pb = $("#wrPlay"); if (pb) pb.onclick = () => play(it);
+      box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
+    }
+    if (it) play(it);
+  }
+
+  /* ================= 🃏 Flash Cards (Day 10) ================= */
+  function startFlashcards() {
+    state = { kind: "flashcards", items: shuffle(FLASHCARDS), idx: 0, known: new Set(), seen: new Set(), flipped: false, score: 0, review: [] };
+    questionFlashcards();
+  }
+
+  function questionFlashcards() {
+    const { items, idx, known, seen } = state;
+    const it = items[idx];
+    const isKnown = known.has(it.id);
+    const body = `
+      <div class="status-row"><span>Card ${idx + 1} of ${items.length}</span><span><b id="fcKnown">${known.size}</b> known ✓</span></div>
+      <div class="track" aria-label="Progress"><div id="fcTrack" style="width:${(seen.size / items.length) * 100}%"></div></div>
+      <div class="fc-stage">
+        <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-pressed="false" aria-label="Flash card: tap to flip">
+          <div class="fc-face fc-front">
+            <span class="fc-tag">Korean</span>
+            <span class="fc-ko" lang="ko">${esc(it.ko)}</span>
+            <button type="button" class="fc-listen" id="fcListen">▶ Hear it</button>
+            <span class="fc-tip">Tap the card to flip</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-tag">Romanisation &amp; English</span>
+            <span class="fc-rom rom">${esc(romH(it.rom))}</span>
+            <span class="fc-en">${esc(it.en)}</span>
+            <span class="fc-tip">Tap the card to see the Korean again</span>
+          </div>
+        </div>
+      </div>
+      <div class="fc-bar">
+        <button class="outline" id="fcPrev" ${idx === 0 ? "disabled" : ""}>← Prev</button>
+        <button class="outline fc-know${isKnown ? " known" : ""}" id="fcKnow" aria-pressed="${isKnown}">I know it ✓</button>
+        <button class="outline" id="fcNext" ${idx === items.length - 1 ? "disabled" : ""}>Next →</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="audio-status" role="status" data-audio-status></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" ${seen.size === items.length ? "" : "disabled"}>Done ✓</button></div>`;
+
+    screen(frame("Flash Cards", kickerFor("flashcards"), body, "flashcards"));
+    bindCommon("flashcards");
+    const card = $("#fcCard");
+    card.onclick = e => { if (e.target.closest("#fcListen")) return; flipFlashcard(); };
+    card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipFlashcard(); } };
+    $("#fcListen").onclick = e => { e.stopPropagation(); play(it); };
+    $("#fcPrev").onclick = () => { if (state.idx > 0) { state.idx--; state.flipped = false; questionFlashcards(); } };
+    $("#fcNext").onclick = () => { if (state.idx < state.items.length - 1) { state.idx++; state.flipped = false; questionFlashcards(); } };
+    $("#fcKnow").onclick = () => toggleKnown(it);
+    $("#next").onclick = () => {
+      state.score = state.known.size;
+      state.review = state.items.filter(x => !state.known.has(x.id)).map(x => ({ item: x }));
+      finishGame("flashcards");
+    };
+    if (seen.size === items.length) syncFlashcards();
+  }
+
+  function flipFlashcard() {
+    if (!state || state.kind !== "flashcards") return;
+    const card = $("#fcCard"); if (!card) return;
+    const it = state.items[state.idx];
+    if (state.flipped) {
+      state.flipped = false;
+      card.classList.remove("flipped");
+      card.setAttribute("aria-pressed", "false");
+      return;
+    }
+    state.flipped = true;
+    state.seen.add(it.id);
+    card.classList.add("flipped");
+    card.setAttribute("aria-pressed", "true");
+    syncFlashcards();
+  }
+
+  function toggleKnown(it) {
+    if (!state || state.kind !== "flashcards") return;
+    if (state.known.has(it.id)) state.known.delete(it.id);
+    else { state.known.add(it.id); state.seen.add(it.id); }
+    const btn = $("#fcKnow");
+    if (btn) { const on = state.known.has(it.id); btn.classList.toggle("known", on); btn.setAttribute("aria-pressed", String(on)); }
+    syncFlashcards();
+  }
+
+  function syncFlashcards() {
+    if (!state || state.kind !== "flashcards") return;
+    const total = state.items.length;
+    const k = $("#fcKnown"); if (k) k.textContent = state.known.size;
+    const t = $("#fcTrack"); if (t) t.style.width = (state.seen.size / total) * 100 + "%";
+    const d = $("#next"); if (d) d.disabled = state.seen.size < total;
+    const f = $("#feedback");
+    if (f) {
+      if (state.seen.size === total) { f.className = "feedback"; f.innerHTML = `<strong>All cards seen ✓</strong><p>Tap “Done ✓” to finish — or keep reviewing.</p>`; }
+      else { f.className = "feedback"; f.innerHTML = ""; }
+    }
+  }
 
   /* ================= results ================= */
   function finishGame(kind) {

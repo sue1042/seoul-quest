@@ -104,5 +104,10 @@ window.SEOUL_QUEST = {
       situation: "At the car park counter. Show your ticket and ask for parking validation.",
       blocks: ["주차", "등록해", "주세요."]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d08-mission-v1 */
+  missions: [
+    { text: "Find your KTX로 platform on the station board!", audioId: 103 },
+    { text: "Spot 1 Korean sign you can read without Google Translate" }
   ]
 };

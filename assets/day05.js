@@ -104,5 +104,10 @@ window.SEOUL_QUEST = {
     { id: 10, ko: "매워요",     rom: "maewoyo",           en: "Spicy" },
     { id: 11, ko: "대기 번호",  rom: "daegi beonho",      en: "Queue number" },
     { id: 12, ko: "사은품",     rom: "saeunpum",          en: "Free gift" }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d05-mission-v1 */
+  missions: [
+    { text: "Try saying “두 개 사면 좀 깎아 주세요.” politely at a stall", audioId: 101 },
+    { text: "Pick 3 cute socks or keyrings" }
   ]
 };

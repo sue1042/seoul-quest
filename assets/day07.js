@@ -10,7 +10,7 @@ window.SEOUL_QUEST = {
     blurb: "Practice the signs and phrases for a Korean day of leisure: sauna, karaoke, arcade and a film.",
     route: "Jjimjilbang → Karaoke → Arcade → PC bang → Cinema"
   },
-  games: ["balloon", "match"],
+  games: ["balloon", "match", "wheel"],
   copy: {
     balloon: {
       sideText: "Look for these words on leisure signs, lockers and cinema boards.",
@@ -21,6 +21,11 @@ window.SEOUL_QUEST = {
       sideText: "Tap a Hangul card to hear it, then find its English match.",
       noteTitle: "8 pairs from your Day 07 book",
       noteText: "What you ask and what staff say at a jjimjilbang, noraebang, arcade and cinema."
+    },
+    wheel: {
+      sideText: "Give the wheel a spin, then listen to the word it lands on.",
+      noteTitle: "12 words from your Day 07 book",
+      noteText: "Sauna, karaoke, arcade and cinema words — spin, listen and read."
     }
   },
   /* 🎈 Balloon Pop words (12) — Day 07 v3 */
@@ -48,5 +53,10 @@ window.SEOUL_QUEST = {
     { id: 106, who: "you",   ko: "마이크 소리가 안 나와요.",   rom: "maikeu soriga an nawayo.",       en: "The microphone has no sound." },
     { id: 107, who: "you",   ko: "동전은 어디서 바꿔요?",      rom: "dongjeoneun eodiseo bakkwoyo?",  en: "Where can I exchange coins?" },
     { id: 108, who: "you",   ko: "영어 자막 있어요?",          rom: "yeongeo jamak isseoyo?",         en: "Are there English subtitles?" }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d07-mission-v1 */
+  missions: [
+    { text: "Fold a lamb-head towel at the jjimjilbang & try sikhye + egg", audioId: 9 },
+    { text: "Sing 1 song at a coin noraebang", audioId: 107 }
   ]
 };

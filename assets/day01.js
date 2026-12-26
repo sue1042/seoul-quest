@@ -91,5 +91,10 @@ window.SEOUL_QUEST = {
       situation: "You bought snacks at the convenience store and want to eat them there.",
       blocks: ["여기서", "먹을", "거예요."]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d01-mission-v1 */
+  missions: [
+    { text: "Buy a 1+1 new snack or banana milk — ask “다른 맛으로 해도 돼요?”", audioId: 106 },
+    { text: "Charge your T-money card — “만 원 충전해 주세요.”", audioId: 102 }
   ]
 };

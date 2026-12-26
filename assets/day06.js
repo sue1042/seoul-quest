@@ -115,5 +115,10 @@ window.SEOUL_QUEST = {
       situation: "At Seokchon Lake. Ask a passer-by to take one photo of you.",
       blocks: ["사진", "한 장", "찍어", "주실래요?"]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d06-mission-v1 */
+  missions: [
+    { text: "Grab a new or limited snack (신상 과자) at GS25 or CU & rate it!" },
+    { text: "Try instant ramyeon by the Han River — “용기에 스프를 넣어요.”", audioId: 104 }
   ]
 };

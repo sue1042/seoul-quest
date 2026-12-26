@@ -104,5 +104,10 @@ window.SEOUL_QUEST = {
       situation: "At your accommodation. Ask your host where to put out this rubbish.",
       blocks: ["이건", "어디에", "버려요?"]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d11-mission-v1 */
+  missions: [
+    { text: "Check the total & change on a printed receipt", audioId: 9 },
+    { text: "Decline a bag politely — “아니요, 괜찮아요.”" }
   ]
 };

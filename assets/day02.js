@@ -104,5 +104,10 @@ window.SEOUL_QUEST = {
       situation: "At a hanok café in Ikseondong. Order one cup of sweet rice drink.",
       blocks: ["식혜", "한 잔", "주세요."]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d02-mission-v1 */
+  missions: [
+    { text: "Take a photo at Gyeongbokgung Palace with hanbok views", audioId: 105 },
+    { text: "Ask someone “화장실이 어디예요?”" }
   ]
 };

@@ -10,7 +10,7 @@ window.SEOUL_QUEST = {
     blurb: "Practice reporting a lost item, describing how you feel and asking for help at a clinic, pharmacy or police station.",
     route: "Clinic → Pharmacy → Police station → Insurance desk"
   },
-  games: ["match", "build"],
+  games: ["match", "build", "openbox"],
   copy: {
     match: {
       sideText: "Match the clinic, pharmacy and police words you need when something goes wrong.",
@@ -21,6 +21,11 @@ window.SEOUL_QUEST = {
       sideText: "Read the situation and build what you would really say when you need help.",
       noteTitle: "8 sentences from your Day 12 book",
       noteText: "Reporting a lost passport, describing symptoms and asking about insurance."
+    },
+    openbox: {
+      sideText: "Open each box, hear the Korean, and read the romanisation and English.",
+      noteTitle: "12 pairs from your Day 12 book",
+      noteText: "Clinics, pharmacy words, police station and insurance terms — tap a box to open it."
     }
   },
   /* 🃏 Pair Match — 12 words from Day 12 v3 */
@@ -104,5 +109,10 @@ window.SEOUL_QUEST = {
       situation: "At the clinic. You asked for medical records in English, and the staff answers.",
       blocks: ["네,", "영어로", "드릴 수", "있어요."]
     }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d12-mission-v1 */
+  missions: [
+    { text: "Spot a pharmacy “약” sign on the street", audioId: 5 },
+    { text: "Spot emergency numbers 112 · 119 · 1330 once so you feel prepared!" }
   ]
 };

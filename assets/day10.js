@@ -10,7 +10,7 @@ window.SEOUL_QUEST = {
     blurb: "Practice asking about a consultation, a haircut, the total cost and aftercare in a Korean beauty salon or clinic.",
     route: "Appointment → Skin & hair → Hair salon → Personal colour → Nail studio"
   },
-  games: ["match", "balloon"],
+  games: ["match", "balloon", "flashcards"],
   copy: {
     match: {
       sideText: "Tap a Hangul card to hear it, then find its English match.",
@@ -21,6 +21,11 @@ window.SEOUL_QUEST = {
       sideText: "Look for these words at a beauty clinic, hair salon and nail studio.",
       noteTitle: "12 words from your Day 10 book",
       noteText: "Beauty services, consultations, costs and preferences from your K-beauty day."
+    },
+    flashcards: {
+      sideText: "Tap a card to flip it over, then mark the cards you know.",
+      noteTitle: "12 cards from your Day 10 book",
+      noteText: "Beauty clinics, hair salons, consultation phrases and costs — flip and check."
     }
   },
   /* 🃏 Pair Match — 8 phrases from Day 10 v3 (includes 전체 비용이 얼마예요?) */
@@ -48,5 +53,10 @@ window.SEOUL_QUEST = {
     { id: 10, ko: "앞머리",       rom: "apmeori",             en: "Fringe / bangs" },
     { id: 11, ko: "웜톤",         rom: "womton",              en: "Warm tone" },
     { id: 12, ko: "젤네일",       rom: "jelneil",             en: "Gel nails" }
+  ],
+  /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d10-mission-v1 */
+  missions: [
+    { text: "Pick 1 bestseller sheet mask at Olive Young" },
+    { text: "Ask staff “전체 비용이 얼마예요?”", audioId: 107 }
   ]
 };

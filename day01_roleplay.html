@@ -3,314 +3,406 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fffcf5">
+<meta name="theme-color" content="#101318">
 <title>SEOUL QUEST · Day 01 · 편의점 상황극 Roleplay</title>
-<meta name="description" content="A 4-turn branching audio roleplay at a Seoul GS25 convenience store — practice before your trip, or drop in from home.">
+<meta name="description" content="A photorealistic first-person convenience store roleplay in Seoul — a 4-turn branching Korean conversation with real audio and live lip-sync, practice before your trip or drop in from home.">
+<link rel="preload" as="image" href="assets/img/rp_gs25_idle.jpg">
 <style>
-/* SEOUL QUEST · Day 01 roleplay sample (standalone page) */
+/* SEOUL QUEST · Day 01 roleplay — live first-person POV stage (standalone page) */
 @font-face{font-family:Nunito;src:url("assets/fonts/nunito-400.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Nunito;src:url("assets/fonts/nunito-700.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:Caveat;src:url("assets/fonts/caveat-700.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:Bebas;src:url("assets/fonts/bebas-400.ttf") format("truetype");font-display:swap}
 :root{
-  --paper:#fffcf5;--ink:#272629;--muted:#68616b;--teal:#0c7786;--teal-d:#095b66;
-  --pink:#d14779;--pink-d:#a82f5b;--pink-soft:#fbe8ef;--lav:#e8e1ee;--lav-soft:#f5f0f9;
-  --cream:#fff6e6;--line:#c9c0c7;--white:#fff;
+  --teal:#0e7c8c;--teal-l:#7fe9f5;--teal-b:#12a0b3;--teal-d:#064e59;
+  --pink:#e0527f;--pink-d:#b23a63;--gold:#ffd166;
+  --ink:#14161c;--white:#fff;
+  --glass:rgba(12,15,21,.60);--stroke:rgba(255,255,255,.17);
+  --ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",sans-serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0d11}
 body{
-  margin:0;color:var(--ink);font-family:Nunito,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  line-height:1.5;font-size:16px;min-height:100vh;
-  background:
-    radial-gradient(900px 430px at 6% -8%,#efe5f7 0%,rgba(239,229,247,0) 62%),
-    radial-gradient(760px 380px at 103% -2%,#ffeede 0%,rgba(255,238,222,0) 58%),
-    var(--paper);
+  color:var(--white);font-family:Nunito,var(--ko);line-height:1.45;font-size:16px;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none;
 }
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.shell{max-width:720px;margin:0 auto;padding:0 16px 34px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal-l);outline-offset:3px}
 
-/* ── header ── */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;border-bottom:1px solid var(--line)}
-.wordmark{text-decoration:none;font-family:Bebas,sans-serif;font-size:27px;letter-spacing:1px;color:var(--teal);line-height:1.05}
-.wordmark small{display:block;font:700 10px Nunito,"Noto Sans KR",sans-serif;letter-spacing:1.7px;color:var(--muted);margin-top:1px}
-.hint-toggle{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px dashed #8fa6a8;background:#fff;color:var(--teal);
-  font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:12px;min-height:44px;line-height:1.12;text-align:left;
-  transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
-.hint-toggle:before{content:"💡";font-size:15px;line-height:1}
-.hint-toggle small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.2px}
-.hint-toggle:hover{background:#f2f9f9}
-.hint-toggle[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);border-style:solid;color:#fff;box-shadow:0 2px 0 var(--teal-d)}
-.hint-toggle[aria-pressed="true"] small{color:#cde8eb}
-.tagline{display:flex;align-items:flex-start;gap:8px;margin:11px 2px 15px;font-size:14px;line-height:1.45;color:#5d5560}
-.tagline .tag-ico{font-size:15px;line-height:1.35}
-.tagline b{color:var(--teal)}
-
-/* ── stage card ── */
-.stage{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 16px 36px rgba(39,38,41,.09)}
-.awning{height:15px;background:repeating-linear-gradient(90deg,var(--teal) 0 24px,#fff8ec 24px 48px,var(--pink) 48px 72px,#fff8ec 72px 96px)}
-.scene-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,var(--lav-soft) 0%,#fffaf0 100%);border-bottom:1px solid var(--line)}
-.store-id{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.gs{flex:none;display:grid;place-items:center;width:50px;height:38px;border-radius:10px;background:var(--teal);color:#fff;
-  font-family:Bebas;font-size:22px;letter-spacing:.5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
-.store-id strong{display:block;font-size:16.5px;line-height:1.2;white-space:nowrap}
-.store-id small{display:block;font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.turn-meter{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.turn-label{font-size:10.5px;font-weight:700;letter-spacing:.7px;color:var(--teal);text-transform:uppercase;white-space:nowrap}
-.tdots{display:flex;gap:5px}
-.tdots i{width:9px;height:9px;border-radius:50%;background:#e6dee5;border:1px solid #d5c9d2;transition:background .25s,border-color .25s,box-shadow .25s}
-.tdots i.done{background:var(--teal);border-color:var(--teal)}
-.tdots i.now{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 3px rgba(209,71,121,.2);animation:dotpulse 1.3s ease-in-out infinite}
-@keyframes dotpulse{0%,100%{box-shadow:0 0 0 2px rgba(209,71,121,.22)}50%{box-shadow:0 0 0 5px rgba(209,71,121,.05)}}
-.resetbtn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--teal);font-size:17px;line-height:1;
-  display:grid;place-items:center;transition:transform .18s,border-color .15s}
-.resetbtn:hover{border-color:var(--teal)}
-.resetbtn:active{transform:rotate(-90deg)}
-
-/* ── welcome ── */
-.welcome-art{background:var(--lav);border-bottom:1px solid var(--line);overflow:hidden}
-.welcome-art img{display:block;width:100%;height:clamp(128px,31vw,210px);object-fit:cover;object-position:center 46%}
-.welcome-copy{padding:17px 18px 19px}
-.eyebrow{font-weight:700;color:var(--teal);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
-.wtitle{font-family:Bebas,Arial,sans-serif;font-weight:400;font-size:clamp(38px,9.5vw,54px);line-height:1;letter-spacing:.5px;margin:6px 0 4px;color:var(--ink)}
-.welcome-copy .hand{font-family:Caveat,cursive;font-weight:700;font-size:26px;color:var(--pink);line-height:1.15}
-.wdesc{margin-top:10px;font-size:15px;line-height:1.5;color:#4f4852}
-.wchips{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 16px}
-.wchips span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--cream);border:1px solid #e6d4b4;border-radius:20px;padding:6px 11px}
-.wchips span:nth-child(2){background:var(--lav-soft);border-color:#d6c7e2}
-.wchips span:nth-child(3){background:var(--pink-soft);border-color:#edbfd0}
-.startbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--teal);
-  color:#fff;font-weight:700;font-size:18px;padding:10px 16px;box-shadow:0 5px 0 var(--teal-d);transition:transform .12s,box-shadow .12s,background .15s}
-.startbtn:hover{background:#0b6f7d}
-.startbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal-d)}
-.startbtn .play-ico{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:13px;padding-left:3px}
-.start-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
-.start-txt b{font-size:18px}
-.start-txt small{font-size:11px;font-weight:700;opacity:.88;letter-spacing:.2px}
-.wtip{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
-
-/* ── chat ── */
-.chat{display:flex;flex-direction:column;gap:13px;padding:15px 12px 16px;background:#fffdf8;
-  background-image:radial-gradient(#eee6ed 1px,transparent 1.2px);background-size:18px 18px}
-.chat-sep{display:flex;justify-content:center}
-.chat-sep span{background:var(--lav-soft);border:1px solid #d9cde3;color:#6d6475;font-size:11px;font-weight:700;letter-spacing:.3px;border-radius:20px;padding:4px 12px}
-.row{display:flex;align-items:flex-end;gap:8px;max-width:100%;scroll-margin-bottom:16px;animation:bubbleIn .32s cubic-bezier(.2,.9,.3,1.18) both}
-.row.user{flex-direction:row-reverse}
-.avatar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:1.5px solid;box-shadow:0 2px 0 rgba(39,38,41,.06)}
-.avatar.staff{background:var(--lav-soft);border-color:#b9a9c9}
-.avatar.user{background:var(--pink-soft);border-color:#e6a6bf}
-.bubble{position:relative;max-width:calc(100% - 52px);min-width:0;padding:9px 12px 11px;border-radius:16px;border:1.5px solid;
-  box-shadow:0 2px 0 rgba(39,38,41,.06);transition:border-color .18s,box-shadow .18s}
-.bubble.staff{background:#fff;border-color:#b9d3d6;border-bottom-left-radius:5px}
-.bubble.user{background:var(--pink-soft);border-color:#e9adc4;border-bottom-right-radius:5px;text-align:right}
-.bmeta{display:flex;align-items:center;gap:6px;margin-bottom:3px}
-.bubble.user .bmeta{flex-direction:row-reverse}
-.who{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.playbtn{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--teal);background:#fff;color:var(--teal);
-  display:grid;place-items:center;font-size:11px;padding:0 0 0 2px;line-height:1;transition:transform .1s,background .15s,color .15s,border-color .15s}
-.playbtn:hover{background:#eef7f8}
-.playbtn:active{transform:scale(.9)}
-.ko{font-size:19px;font-weight:700;line-height:1.36;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;margin:0}
-.bubble.user .ko{color:#7a1c43}
-.rom{display:none;font-size:13.5px;font-weight:700;color:var(--teal);margin:3px 0 0;line-height:1.4;overflow-wrap:anywhere}
-.en{display:none;font-size:13px;color:var(--muted);margin:1px 0 0;line-height:1.4}
-body.hints .hint{display:block}
-.tapnote{display:none;margin-top:5px;font-size:11px;font-weight:700;color:var(--pink)}
-.bubble.blocked .tapnote{display:inline-block;animation:blink 1.1s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
-.eq{display:none;align-items:flex-end;gap:2px;height:13px}
-.eq i{display:block;width:3px;border-radius:2px;background:var(--teal);transform-origin:bottom;animation:eq .8s ease-in-out infinite}
-.eq i:nth-child(1){height:6px;animation-delay:-.2s}
-.eq i:nth-child(2){height:13px;animation-delay:-.5s}
-.eq i:nth-child(3){height:9px;animation-delay:-.05s}
-@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-.playing .eq{display:inline-flex}
-.bubble.user .eq i{background:var(--pink)}
-.bubble.playing{border-color:var(--teal);box-shadow:0 0 0 4px rgba(12,119,134,.15),0 2px 0 rgba(39,38,41,.06)}
-.bubble.user.playing{border-color:var(--pink);box-shadow:0 0 0 4px rgba(209,71,121,.16),0 2px 0 rgba(39,38,41,.06)}
-.playing .playbtn{background:var(--teal);border-color:var(--teal);color:#fff}
-.bubble.user.playing .playbtn{background:var(--pink);border-color:var(--pink)}
-.bubble.typing{padding:13px 15px;border-bottom-left-radius:5px}
-.tdots{display:inline-flex;gap:5px;align-items:center}
-.tdots i{width:7px;height:7px;border-radius:50%;background:var(--teal);opacity:.5;animation:tdot 1s infinite}
-.tdots i:nth-child(2){animation-delay:.16s}
-.tdots i:nth-child(3){animation-delay:.32s}
-@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
-
-/* ── choices ── */
-.choices{padding:2px 12px 16px;background:#fffdf8;background-image:radial-gradient(#eee6ed 1px,transparent 1.2px);background-size:18px 18px;
-  scroll-margin-bottom:14px;animation:choicesIn .3s ease both}
-.choices-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:10px 2px 10px;padding-top:12px;border-top:1px dashed #d9cfd8}
-.choices-head .hand{font-family:Caveat,cursive;font-weight:700;font-size:25px;color:var(--pink);line-height:1.05;white-space:nowrap}
-.choices-head small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.2px;text-align:right}
-.choice-list{display:grid;gap:10px}
-.choice{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--teal);border-radius:14px;
-  padding:11px 11px 11px 11px;min-height:60px;box-shadow:0 3px 0 rgba(12,119,134,.28);transition:transform .1s,box-shadow .1s,background .15s}
-.choice:hover{background:#f1f9f9}
-.choice:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(12,119,134,.28)}
-.ckey{flex:none;width:32px;height:32px;border-radius:10px;background:var(--lav);color:var(--teal);display:grid;place-items:center;
-  font-family:Bebas;font-size:20px;border:1px solid #cbbcd9}
-.choice:nth-child(2) .ckey{background:var(--pink-soft);color:var(--pink);border-color:#eab5c8}
-.ctext{flex:1;min-width:0;display:flex;flex-direction:column}
-.cko{font-size:18px;font-weight:700;line-height:1.3;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-.crom{display:none;font-size:12.5px;font-weight:700;color:var(--teal);margin-top:2px;line-height:1.35;overflow-wrap:anywhere}
-.cen{display:none;font-size:12.5px;color:var(--muted);line-height:1.35}
-.cspeak{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;padding-left:2px}
-
-/* ── completion ── */
-.complete{margin-top:18px;background:linear-gradient(180deg,#f5effa 0%,#fffaf0 100%);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  box-shadow:0 16px 36px rgba(39,38,41,.09);animation:cardIn .45s cubic-bezier(.2,.9,.3,1.15) both;scroll-margin-top:12px}
-.comp-art{height:96px;overflow:hidden;background:var(--lav);border-bottom:1px solid var(--line)}
-.comp-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%}
-.comp-body{padding:0 18px 20px;text-align:center}
-.comp-emoji{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--pink);
-  font-size:28px;margin-top:-28px;box-shadow:0 4px 10px rgba(209,71,121,.22);position:relative}
-.comp-title{font-family:Bebas,Arial,sans-serif;font-weight:400;font-size:clamp(38px,9vw,52px);line-height:1;letter-spacing:.5px;margin:8px 0 4px;color:var(--teal)}
-.comp-hand{font-family:Caveat,cursive;font-weight:700;font-size:25px;color:var(--pink);line-height:1.15}
-.comp-stats{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
-.cstat{flex:1;max-width:160px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 8px}
-.cstat b{display:block;font:400 34px/1 Bebas,sans-serif;color:var(--teal)}
-.cstat span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.3;margin-top:3px}
-.recap{text-align:left;margin:14px 0 16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px 5px}
-.recap h3{font-size:15px;margin:0 0 6px;font-weight:700}
-.recap h3 small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-left:4px}
-.recap ul{list-style:none;margin:0;padding:0}
-.recap-item{display:flex;align-items:center;gap:9px;padding:7px 2px;border-top:1px dashed #e4dbe3;border-radius:8px}
-.recap-item:first-child{border-top:0;padding-top:2px}
-.recap-item.playing{background:#f0f8f9}
-.rnum{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lav);color:var(--teal);font:400 13px/22px Bebas,sans-serif;text-align:center}
-.rtext{flex:1;min-width:0;display:flex;flex-direction:column}
-.rko{font-size:15.5px;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
-.ren{font-size:12px;color:var(--muted);line-height:1.3}
-.comp-actions{display:grid;gap:10px}
-.primary{border:0;background:var(--teal);color:#fff;font-weight:700;padding:12px 18px;min-height:52px;border-radius:13px;box-shadow:0 4px 0 var(--teal-d);
-  transition:transform .12s,box-shadow .12s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:17px}
-.primary:hover{background:#0b6f7d}
-.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-d)}
-.primary small{font-size:11.5px;font-weight:700;opacity:.85;letter-spacing:.3px}
-.outline{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:13px;padding:11px 16px;font-weight:700;min-height:48px;
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;transition:background .15s}
-.outline:hover{background:#f2f9f9}
-.comp-note{margin:14px 4px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-
-.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-
-@keyframes bubbleIn{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
-@keyframes choicesIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-@keyframes cardIn{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:none}}
-
-@media(max-width:420px){
-  .shell{padding:0 12px 28px}
-  .wordmark{font-size:24px}
-  .wordmark small{font-size:9px;letter-spacing:1.3px}
-  .tagline{font-size:13px}
-  .welcome-copy{padding:15px 14px 17px}
-  .wdesc{font-size:14.5px}
-  .ko{font-size:18px}
-  .cko{font-size:17px}
-  .choices-head .hand{font-size:23px}
-  .comp-body{padding:0 14px 18px}
-  .scene-head{padding:11px 12px;gap:8px}
-  .store-id strong{font-size:15.5px}
+/* ── phone frame ── */
+.phone{
+  position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;
+  overflow:hidden;background:#14161b;isolation:isolate;
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+@media (min-width:560px){
+  body{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(900px 620px at 50% 8%,#242a35 0%,#0b0d11 72%)}
+  .phone{height:min(calc(100dvh - 32px),940px);border-radius:32px;
+    box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09)}
+}
+
+/* ── stage & image layers ── */
+.stage{position:absolute;inset:0;overflow:hidden;background:#1a1d24}
+.scene{position:absolute;inset:0;transform-origin:50% 46%;will-change:transform}
+.scene.pulse{animation:turnPulse 1.05s cubic-bezier(.22,.8,.3,1) both}
+@keyframes turnPulse{0%{transform:scale(1.05) translateY(5px)}100%{transform:scale(1) translateY(0)}}
+.inner{position:absolute;inset:0;transform-origin:50% 62%;animation:breathe 5.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.009) translateY(-3px)}}
+.shots{position:absolute;inset:0;transform-origin:50% 72%;will-change:transform}
+.stage[data-speaking="true"] .shots{animation:speakBob .46s ease-in-out infinite}
+@keyframes speakBob{0%,100%{transform:translateY(0) scale(1.004)}50%{transform:translateY(-4px) scale(1.015)}}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+.shot.idle{z-index:1}
+.shot.blink{z-index:2;opacity:0;transition:opacity .05s linear}
+.shot.blink.on{opacity:1}
+.shot.happy{z-index:3;opacity:0;transition:opacity .3s ease}
+.shot.happy.on{opacity:1}
+.shot.talk{z-index:4;opacity:0;transition:opacity 60ms linear}
+.shot.talk.on{opacity:1}
+.shade{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,10,14,.58) 0%,rgba(8,10,14,.16) 12%,rgba(8,10,14,0) 24%,
+      rgba(8,10,14,0) 54%,rgba(8,10,14,.34) 72%,rgba(8,10,14,.78) 100%);
+}
+
+/* ── top HUD ── */
+.hud-top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:7px;
+  padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+.pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;
+  background:rgba(12,16,22,.60);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid var(--stroke);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.1px;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.scene-pill .live{flex:none;width:8px;height:8px;border-radius:50%;background:#37e0a1;
+  box-shadow:0 0 0 4px rgba(55,224,161,.22);animation:live 1.9s ease-in-out infinite}
+@keyframes live{0%,100%{box-shadow:0 0 0 3px rgba(55,224,161,.24)}50%{box-shadow:0 0 0 6px rgba(55,224,161,.04)}}
+.scene-pill .sep{opacity:.55;margin:0 -2px}
+.scene-pill b{font-family:Bebas,sans-serif;font-weight:400;font-size:19px;letter-spacing:.7px;color:var(--teal-l);line-height:1}
+.spacer{flex:1}
+button.pill{cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+button.pill:active{transform:scale(.93)}
+.pill.hintbtn{padding:0 11px 0 10px}
+.pill.hintbtn .bulb{font-size:14px;line-height:1}
+.pill.hintbtn small{font-size:9.5px;font-weight:700;opacity:.74;margin-left:1px;letter-spacing:.1px}
+.pill.hintbtn[aria-pressed="true"]{background:rgba(14,124,140,.94);border-color:rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 3px rgba(127,233,245,.22)}
+.pill.icon{width:38px;padding:0;justify-content:center;font-size:17px;line-height:1}
+
+/* ── bottom HUD ── */
+.hud-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;gap:9px;
+  padding:0 11px calc(13px + env(safe-area-inset-bottom));pointer-events:none}
+.hud-bottom > *{pointer-events:auto}
+.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid var(--stroke);border-radius:22px;color:#fff;
+  box-shadow:0 16px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13)}
+
+/* welcome */
+.welcome{padding:13px 13px 12px;animation:rise .55s cubic-bezier(.2,.9,.3,1.05) both}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal-l);margin:0}
+.welcome h1{font-family:var(--ko);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin:3px 0 0;color:#fff}
+.welcome .hand{font-family:Caveat,cursive;font-weight:700;font-size:21px;color:#ffb3c9;line-height:1.1;margin:0 0 4px}
+.welcome .desc{font-size:13px;line-height:1.42;color:rgba(255,255,255,.88);margin:0 0 8px}
+.wchips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.wchips span{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff}
+.startbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#14a8bc,#0b7a8c);color:#fff;font-weight:700;font-size:18px;padding:8px 14px;
+  box-shadow:0 5px 0 var(--teal-d),0 14px 26px rgba(0,0,0,.36);transition:transform .12s,box-shadow .12s,filter .15s}
+.startbtn:hover{filter:brightness(1.07)}
+.startbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal-d)}
+.startbtn .play-ico{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;padding-left:2px}
+.startbtn small{font-size:11.5px;font-weight:700;opacity:.88}
+.wtip{margin:7px 0 0;font-size:11px;color:rgba(255,255,255,.66);text-align:center;line-height:1.35}
+
+/* subtitle box */
+.sub{padding:11px 13px 12px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:rise .3s cubic-bezier(.2,.9,.3,1.05) both}
+.sub .shead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sub .who{font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--teal-l);text-transform:uppercase}
+.sub .eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px;opacity:.3;transition:opacity .2s}
+.sub.playing .eq{opacity:1}
+.sub .eq i{display:block;width:3px;border-radius:2px;background:var(--teal-l);height:14px;transform-origin:bottom;transform:scaleY(.3)}
+.sub.playing .eq i{animation:eq .68s ease-in-out infinite}
+.sub .eq i:nth-child(1){height:7px}
+.sub .eq i:nth-child(2){height:14px;animation-delay:-.28s}
+.sub .eq i:nth-child(3){height:10px;animation-delay:-.5s}
+.sub .eq i:nth-child(4){height:12px;animation-delay:-.12s}
+@keyframes eq{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
+.sub .replay{flex:none;margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(127,233,245,.62);
+  background:rgba(127,233,245,.12);color:var(--teal-l);display:grid;place-items:center;font-size:10.5px;padding:0 0 0 2px;line-height:1;
+  cursor:pointer;transition:transform .1s,background .15s,color .15s,border-color .15s}
+.sub .replay:hover{background:rgba(127,233,245,.22)}
+.sub .replay:active{transform:scale(.9)}
+.sub.playing .replay{background:var(--teal-b);border-color:var(--teal-b);color:#fff}
+.sub.blocked .replay{border-color:var(--gold);color:var(--gold);animation:ring 1.15s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.5)}50%{box-shadow:0 0 0 7px rgba(255,209,102,0)}}
+.sub .ko{font-family:var(--ko);font-size:22px;font-weight:800;line-height:1.34;margin:0;color:#fff;letter-spacing:-.015em;
+  word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.sub .rom{display:none;font-size:13px;font-weight:700;color:var(--teal-l);margin:5px 0 0;line-height:1.35;overflow-wrap:anywhere}
+.sub .en{display:none;font-size:12.5px;color:rgba(255,255,255,.76);margin:2px 0 0;line-height:1.35}
+body.hints .hint{display:block}
+.sub .tapnote{display:none;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--gold)}
+.sub.blocked .tapnote{display:inline-block;animation:blink 1.15s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* user echo chip */
+.echo{display:flex;align-items:center;gap:9px;align-self:flex-end;max-width:94%;padding:8px 13px 8px 11px;
+  border-radius:18px 18px 7px 18px;background:rgba(224,82,127,.94);border:1px solid rgba(255,255,255,.28);color:#fff;
+  box-shadow:0 10px 24px rgba(0,0,0,.34);font-size:14.5px;font-weight:700;cursor:pointer;text-align:left;
+  animation:echoIn .3s cubic-bezier(.2,.9,.3,1.18) both;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.echo:active{transform:scale(.97)}
+.echo .elabel{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.9px;padding:3px 7px;border-radius:999px;
+  background:rgba(255,255,255,.22);line-height:1.2}
+.echo .etext{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.echo .eko{word-break:keep-all;overflow-wrap:anywhere}
+.echo .erom{display:none;font-size:11.5px;font-weight:700;opacity:.9;margin-top:1px}
+.echo .een{display:none;font-size:11px;font-weight:600;opacity:.86}
+body.hints .echo .erom,body.hints .echo .een{display:block}
+.echo .eq{flex:none;display:inline-flex;align-items:flex-end;gap:2.5px;height:14px;opacity:.45}
+.echo.playing .eq{opacity:1}
+.echo .eq i{display:block;width:3px;border-radius:2px;background:#fff;height:14px;transform-origin:bottom;transform:scaleY(.3)}
+.echo.playing .eq i{animation:eq .68s ease-in-out infinite}
+.echo .eq i:nth-child(1){height:7px}
+.echo .eq i:nth-child(2){height:14px;animation-delay:-.28s}
+.echo .eq i:nth-child(3){height:10px;animation-delay:-.5s}
+.echo.blocked{border-color:var(--gold);animation:ring 1.15s ease-in-out infinite}
+.echo .etap{display:none;font-size:11px;font-weight:700;color:var(--gold)}
+.echo.blocked .etap{display:inline}
+@keyframes echoIn{0%{opacity:0;transform:translateY(10px) scale(.94)}100%{opacity:1;transform:none}}
+
+/* typing pill */
+.typingpill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;
+  background:rgba(12,15,21,.64);border:1px solid var(--stroke);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--teal-l);box-shadow:0 8px 22px rgba(0,0,0,.32);
+  animation:rise .25s ease both}
+.typingpill i{width:6px;height:6px;border-radius:50%;background:var(--teal-l);animation:tdot 1s infinite}
+.typingpill i:nth-child(2){animation-delay:.16s}
+.typingpill i:nth-child(3){animation-delay:.32s}
+@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+/* choices */
+.choices{display:grid;gap:9px;animation:choicesUp .34s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes choicesUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.choice{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:58px;padding:9px 12px 9px 10px;
+  border-radius:17px;background:rgba(255,255,255,.95);border:1.5px solid rgba(255,255,255,.95);color:var(--ink);
+  box-shadow:0 4px 0 rgba(0,0,0,.3),0 14px 28px rgba(0,0,0,.32);transition:transform .1s,box-shadow .1s,background .15s}
+.choice:hover{background:#fff}
+.choice:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.28)}
+.choice .ckey{flex:none;width:34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;font-family:Bebas,sans-serif;
+  font-size:22px;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);letter-spacing:.5px}
+.choice:nth-child(2) .ckey{background:var(--pink)}
+.choice .ctext{flex:1;min-width:0;display:flex;flex-direction:column}
+.choice .cko{font-family:var(--ko);font-size:18px;font-weight:800;line-height:1.28;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.choice .crom{display:none;font-size:12px;font-weight:700;color:var(--teal);margin-top:2px;line-height:1.3;overflow-wrap:anywhere}
+.choice .cen{display:none;font-size:12px;color:#5b606b;line-height:1.3}
+.choice .cspeak{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:10px;padding-left:2px}
+.choice:nth-child(2) .cspeak{background:var(--pink)}
+
+/* completion card */
+.done{padding:13px 14px 12px;text-align:center;max-height:68vh;max-height:68dvh;overflow:auto;animation:rise .5s cubic-bezier(.2,.9,.3,1.05) both}
+.done h2{font-family:Bebas,sans-serif;font-weight:400;font-size:37px;line-height:.95;letter-spacing:.6px;margin:4px 0 0;color:#fff}
+.done .hand{font-family:Caveat,cursive;font-weight:700;font-size:21px;color:#ffb3c9;line-height:1.1;margin:0 0 7px}
+.dstats{display:flex;gap:7px;margin:0 0 8px}
+.dstat{flex:1;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:6px 6px 5px}
+.dstat b{display:block;font-family:Bebas,sans-serif;font-weight:400;font-size:28px;line-height:1;color:var(--teal-l)}
+.dstat > span{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.82);line-height:1.3;margin-top:2px;white-space:nowrap}
+.dstat > span > span{display:inline}
+.dlabel{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,.68);margin:0 0 5px;text-align:left}
+.rpills{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+.rpill{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14px;
+  transition:background .15s,border-color .15s,transform .1s}
+.rpill:active{transform:scale(.985)}
+.rpill .rn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--pink);font:400 13px/20px Bebas,sans-serif;text-align:center}
+.rpill .rko{flex:1;min-width:0;font-family:var(--ko);word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.rpill .rpico{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:9px;padding-left:2px}
+.rpill.playing{background:rgba(18,160,179,.85);border-color:var(--teal-l)}
+.ractions{display:grid;gap:8px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:15px;
+  background:linear-gradient(180deg,#14a8bc,#0b7a8c);color:#fff;font-weight:700;font-size:17px;padding:9px 14px;
+  box-shadow:0 4px 0 var(--teal-d),0 12px 22px rgba(0,0,0,.32);transition:transform .12s,box-shadow .12s}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-d)}
+.primary small{font-size:11.5px;font-weight:700;opacity:.86}
+.outline{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14.5px;
+  text-decoration:none;transition:background .15s}
+.outline:hover{background:rgba(255,255,255,.16)}
+.dnote{margin:7px 0 0;font-size:11px;color:rgba(255,255,255,.62);line-height:1.4}
+
+/* history drawer */
+.drawer{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;background:rgba(8,10,14,.76);
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);color:#fff;
+  animation:fadeIn .22s ease both}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 11px;border-bottom:1px solid rgba(255,255,255,.13)}
+.drawer-head h3{margin:0;font-size:17px;font-weight:700}
+.drawer-head small{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--teal-l);text-transform:uppercase}
+.drawer-head .close{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.1);color:#fff;font-size:17px;display:grid;place-items:center}
+.hist{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch}
+.hempty{margin:24px 4px;font-size:14px;color:rgba(255,255,255,.7);line-height:1.5;text-align:center}
+.hitem{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:16px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.11)}
+.hitem.user{background:rgba(224,82,127,.22);border-color:rgba(224,82,127,.42)}
+.hitem .hwho{flex:none;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(127,233,245,.18);color:var(--teal-l);line-height:1.2}
+.hitem.user .hwho{background:rgba(255,255,255,.22);color:#ffd0df}
+.hitem .htext{flex:1;min-width:0}
+.hitem .hko{font-family:var(--ko);margin:0;font-size:15.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.hitem .hrom{display:none;margin:4px 0 0;font-size:12px;font-weight:700;color:var(--teal-l);line-height:1.3}
+.hitem .hen{display:none;margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.74);line-height:1.3}
+.hitem .hplay{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(127,233,245,.6);background:rgba(127,233,245,.12);
+  color:var(--teal-l);display:grid;place-items:center;font-size:10.5px;padding:0 0 0 2px;transition:transform .1s,background .15s}
+.hitem .hplay:active{transform:scale(.9)}
+.hitem .hplay.playing{background:var(--teal-b);border-color:var(--teal-b);color:#fff}
+.drawer-foot{padding:11px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.13);display:flex;gap:8px}
+.drawer-foot .outline{min-height:46px}
+
+@keyframes rise{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
+
+@media (max-width:370px){
+  .welcome h1{font-size:25px}
+  .welcome .desc{font-size:12.5px}
+  .sub .ko{font-size:20px}
+  .choice .cko{font-size:16.5px}
+  .pill.hintbtn small{display:none}
+}
+@media (max-height:720px){
+  .welcome{padding:12px 14px}
+  .welcome .desc{margin-bottom:8px}
+  .wchips{margin-bottom:9px}
+  .done h2{font-size:34px}
+  .done{max-height:74dvh}
+}
+@media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<div class="shell">
-  <header>
-    <div class="top">
-      <a class="wordmark" href="day01.html" aria-label="Seoul Quest · Day 01">SEOUL QUEST<small>DAY 01 · 편의점 상황극</small></a>
-      <button class="hint-toggle" id="hintBtn" type="button" aria-pressed="false">Hint<small>로마자 + English</small></button>
+<div class="phone">
+  <div class="stage" id="stage" data-mode="welcome" data-speaking="false" data-mouth="closed">
+    <div class="scene" id="scene">
+      <div class="inner" id="inner">
+        <div class="shots" id="shots">
+          <img class="shot idle" id="lyIdle" src="assets/img/rp_gs25_idle.jpg" alt="First-person view of a friendly young Korean convenience store clerk smiling at the checkout counter in Seoul" decoding="async" fetchpriority="high">
+          <img class="shot blink" id="lyBlink" src="assets/img/rp_gs25_blink.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot happy" id="lyHappy" src="assets/img/rp_gs25_happy.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot talk" id="lyTalk" src="assets/img/rp_gs25_talk.jpg" alt="" aria-hidden="true" decoding="async">
+        </div>
+      </div>
+      <div class="shade" aria-hidden="true"></div>
     </div>
-    <p class="tagline"><span class="tag-ico" aria-hidden="true">🏪</span><span>Practice before your trip — or drop into a <b>Seoul GS25</b> right from home.</span></p>
-  </header>
 
-  <main>
-    <section class="stage" id="stage" aria-label="GS25 편의점 상황극 — convenience store roleplay">
-      <div class="awning" aria-hidden="true"></div>
-      <div class="scene-head">
-        <div class="store-id">
-          <span class="gs" aria-hidden="true">GS25</span>
-          <div><strong lang="ko">서울 편의점</strong><small>SEOUL STATION · OPEN 24H</small></div>
+    <!-- top floating HUD -->
+    <header class="hud-top">
+      <div class="pill scene-pill" aria-live="polite">
+        <span class="live" aria-hidden="true"></span>
+        <span lang="ko">서울 편의점</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <b id="turnPill">1/4</b>
+      </div>
+      <span class="spacer"></span>
+      <button class="pill hintbtn" id="hintBtn" type="button" aria-pressed="false" aria-label="Hint: show romanization and English">
+        <span class="bulb" aria-hidden="true">💡</span><span>Hint</span><small>로마자 + EN</small>
+      </button>
+      <button class="pill icon" id="histBtn" type="button" aria-label="대화 기록 · Conversation history" title="대화 기록">↺</button>
+    </header>
+
+    <!-- bottom HUD -->
+    <div class="hud-bottom" id="hudBottom">
+
+      <!-- welcome -->
+      <section class="glass welcome" id="welcomeCard" aria-label="Day 01 convenience store roleplay">
+        <p class="eyebrow">SEOUL QUEST · DAY 01 · <span lang="ko">편의점 상황극</span></p>
+        <h1 lang="ko">서울 편의점</h1>
+        <p class="hand">Your first Korean chat in Seoul</p>
+        <p class="desc">Practice before your trip — or drop into a Seoul convenience store right from home.</p>
+        <div class="wchips" aria-label="Day 01 phrases you will use">
+          <span>🍌 <span lang="ko">바나나우유 1+1</span></span>
+          <span>🛍️ <span lang="ko">봉투</span></span>
+          <span>💳 <span lang="ko">T-money 충전</span></span>
         </div>
-        <div class="turn-meter">
-          <span class="turn-label" id="turnLabel" aria-live="polite">4 turns</span>
-          <div class="tdots" id="turnDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <button class="resetbtn" id="resetBtn" type="button" aria-label="Start over" title="처음부터" hidden>↺</button>
+        <button class="startbtn" id="startBtn" type="button">
+          <span class="play-ico" aria-hidden="true">▶</span>
+          <span lang="ko">들어가기</span><small>· Start</small>
+        </button>
+        <p class="wtip">소리를 켜고 들어 보세요 🔊 · Tap ▶ on any line to hear it again</p>
+      </section>
+
+      <!-- your spoken echo chip -->
+      <button class="echo" id="echoChip" type="button" hidden aria-label="내가 한 말 다시 듣기">
+        <span class="elabel" lang="ko">나</span>
+        <span class="etext">
+          <span class="eko" id="echoKo" lang="ko"></span>
+          <span class="erom" id="echoRom"></span>
+          <span class="een" id="echoEn"></span>
+        </span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="etap">🔊 탭</span>
+      </button>
+
+      <!-- clerk typing -->
+      <div class="typingpill" id="typingPill" hidden role="status" aria-label="점원이 말하는 중">
+        <span lang="ko">점원</span><i></i><i></i><i></i>
       </div>
 
-      <!-- Welcome / start -->
-      <div class="welcome" id="welcome">
-        <div class="welcome-art">
-          <img src="assets/img/shop.jpg" alt="Hand-drawn illustration: a traveller pays at a Seoul convenience store counter and taps a T-money card at a station gate">
+      <!-- clerk subtitle box -->
+      <section class="glass sub" id="subBox" hidden aria-live="polite">
+        <div class="shead">
+          <span class="who" id="subWho">점원 · CLERK</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button class="replay" id="subReplay" type="button" aria-label="Replay this line">▶</button>
         </div>
-        <div class="welcome-copy">
-          <p class="eyebrow">DAY 01 · ROLEPLAY · 편의점 상황극</p>
-          <h1 class="wtitle">WELCOME TO GS25!</h1>
-          <p class="hand">Your first Korean chat in Seoul</p>
-          <p class="wdesc">You just hopped off the train at Seoul Station and stepped into a GS25. The clerk greets you in Korean — you're the customer. Tap what you'd like to say and keep the chat going. Four tiny turns, about a minute.</p>
-          <div class="wchips" aria-label="Day 01 phrases you will use">
-            <span>🍌 <span lang="ko">바나나우유 1+1</span></span>
-            <span>🛍️ <span lang="ko">봉투</span></span>
-            <span>💳 <span lang="ko">T-money 충전</span></span>
-          </div>
-          <button class="startbtn" id="startBtn" type="button">
-            <span class="play-ico" aria-hidden="true">▶</span>
-            <span class="start-txt"><b lang="ko">가게 들어가기</b><small>Start the roleplay · sound on 🔊</small></span>
-          </button>
-          <p class="wtip">No wrong answers here 🧡 Tap ▶ on any bubble to hear a line again.</p>
-        </div>
-      </div>
+        <p class="ko" id="subKo" lang="ko"></p>
+        <p class="rom hint" id="subRom"></p>
+        <p class="en hint" id="subEn"></p>
+        <span class="tapnote">🔊 탭해서 듣기 · tap ▶ to hear</span>
+      </section>
 
-      <!-- Chat log -->
-      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with the GS25 clerk" hidden></div>
+      <!-- choices -->
+      <div class="choices" id="choices" hidden aria-label="뭐라고 할까요?"></div>
 
-      <!-- Choices -->
-      <div class="choices" id="choices" hidden></div>
-    </section>
-
-    <!-- Completion card -->
-    <section class="complete" id="complete" hidden aria-live="polite">
-      <div class="comp-art" aria-hidden="true"><img src="assets/img/shop.jpg" alt=""></div>
-      <div class="comp-body">
-        <span class="comp-emoji" aria-hidden="true">🎉</span>
-        <p class="eyebrow">ROLEPLAY COMPLETE · 상황극 완료</p>
-        <h2 class="comp-title">NICE SHOPPING!</h2>
-        <p class="hand comp-hand">You did the whole GS25 run in Korean!</p>
-        <div class="comp-stats">
-          <div class="cstat"><b id="statTurns">4/4</b><span>turns · <span lang="ko">턴</span></span></div>
-          <div class="cstat"><b id="statPhrases">3</b><span>phrases spoken · <span lang="ko">표현</span></span></div>
+      <!-- completion -->
+      <section class="glass done" id="doneCard" hidden aria-live="polite">
+        <p class="eyebrow">ROLEPLAY COMPLETE · <span lang="ko">상황극 완료</span></p>
+        <h2>NICE SHOPPING!</h2>
+        <p class="hand">You did the whole run in Korean!</p>
+        <div class="dstats">
+          <div class="dstat"><b id="statTurns">4/4</b><span>turns · <span lang="ko">턴</span></span></div>
+          <div class="dstat"><b id="statPhrases">3</b><span>phrases spoken · <span lang="ko">표현</span></span></div>
         </div>
-        <div class="recap">
-          <h3><span lang="ko">오늘 내가 한 말</span><small>You said</small></h3>
-          <ul id="recapList"></ul>
-        </div>
-        <div class="comp-actions">
+        <p class="dlabel"><span lang="ko">내가 한 말</span> · You said — tap to replay</p>
+        <div class="rpills" id="recapPills"></div>
+        <div class="ractions">
           <button class="primary" id="replayBtn" type="button"><span aria-hidden="true">🔄</span> <span lang="ko">다시 해 보기</span> <small>Replay</small></button>
           <a class="outline" href="day01.html"><span lang="ko">← Day 01로 돌아가기</span></a>
         </div>
-        <p class="comp-note">Practice before your trip, or just dream of Seoul from home — the GS25 door is always open. 🌙</p>
+        <p class="dnote">Practice before your trip, or just dream of Seoul from home 🌙</p>
+      </section>
+    </div>
+
+    <!-- history drawer -->
+    <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="대화 기록">
+      <div class="drawer-head">
+        <div>
+          <small>HISTORY</small>
+          <h3 lang="ko">대화 기록</h3>
+        </div>
+        <button class="close" id="drawerClose" type="button" aria-label="닫기">✕</button>
       </div>
-    </section>
-
-    <noscript><p style="padding:24px 4px">This roleplay needs JavaScript to play the chat and audio.</p></noscript>
-  </main>
-
-  <footer class="foot"><span>SEOUL QUEST · Companion to Day 01</span><span>Audio: Korean AI voice</span></footer>
+      <div class="hist" id="histList"></div>
+      <div class="drawer-foot">
+        <button class="outline" id="drawerReset" type="button"><span lang="ko">↺ 처음부터 다시</span></button>
+      </div>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">This roleplay needs JavaScript to play the chat and audio.</p></noscript>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ── Scenario data (natural Seoul Korean, Day 01 vocab: 바나나우유 1+1 · 봉투 · T-money 충전) ── */
+  /* ── Scenario data (unchanged Day 01 dialogue: 바나나우유 1+1 · 봉투 · T-money 충전) ── */
   var SCENARIO = {
     1: {
       staff: { ko: "안녕하세요! 이거 1+1 행사인데, 하나 더 가져오실래요?",
@@ -321,7 +413,7 @@ body.hints .hint{display:block}
         { id: "A", ko: "다른 맛으로 해도 돼요?", rom: "dareun maseuro haedo dwaeyo?",
           en: "Can I pick a different flavour?", audio: "audio/rp_d01_u1a.mp3",
           reply: { ko: "네, 딸기나 초코도 가능해요!", rom: "ne, ttalgina chokodo ganeunghaeyo!",
-                   en: "Yes, strawberry or chocolate works too!", audio: "audio/rp_d01_s1a.mp3" } },
+                   en: "Yes, strawberry or chocolate works too!", audio: "audio/rp_d01_s1a.mp3", joy: true } },
         { id: "B", ko: "아, 하나만 살게요!", rom: "a, hanaman salgeyo!",
           en: "Oh, I'll just take one!", audio: "audio/rp_d01_u1b.mp3",
           reply: { ko: "네, 알겠습니다!", rom: "ne, algesseumnida!",
@@ -335,7 +427,7 @@ body.hints .hint{display:block}
         { id: "A", ko: "아니요, 괜찮아요.", rom: "aniyo, gwaenchanayo.",
           en: "No, I'm good.", audio: "audio/rp_d01_u2a.mp3",
           reply: { ko: "네, 잘 챙기셨네요!", rom: "ne, jal chaeng-gisyeonne-yo!",
-                   en: "Nice, you're all set!", audio: "audio/rp_d01_s2a.mp3" } },
+                   en: "Nice, you're all set!", audio: "audio/rp_d01_s2a.mp3", joy: true } },
         { id: "B", ko: "네, 하나 주세요.", rom: "ne, hana juseyo.",
           en: "Yes, one please.", audio: "audio/rp_d01_u2b.mp3",
           reply: { ko: "네, 100원 추가됩니다.", rom: "ne, baeg-won chugadoemnida.",
@@ -358,189 +450,323 @@ body.hints .hint{display:block}
     },
     4: {
       staff: { ko: "감사합니다! 좋은 여행 되세요.", rom: "gamsahamnida! joeun yeohaeng doeseyo.",
-               en: "Thank you! Have a great trip.", audio: "audio/rp_d01_s4.mp3" }
+               en: "Thank you! Have a great trip.", audio: "audio/rp_d01_s4.mp3", joy: true }
     }
   };
 
   /* ── DOM ── */
   var $ = function(id){ return document.getElementById(id); };
-  var chat = $("chat"), choicesEl = $("choices"), welcome = $("welcome"), complete = $("complete"),
-      turnLabel = $("turnLabel"), turnDots = $("turnDots"), resetBtn = $("resetBtn"), hintBtn = $("hintBtn"),
-      recapList = $("recapList");
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stage = $("stage"), scene = $("scene"), inner = $("inner"), shots = $("shots"),
+      lyBlink = $("lyBlink"), lyHappy = $("lyHappy"), lyTalk = $("lyTalk"),
+      turnPill = $("turnPill"), hintBtn = $("hintBtn"), histBtn = $("histBtn"),
+      welcomeCard = $("welcomeCard"), startBtn = $("startBtn"),
+      echoChip = $("echoChip"), echoKo = $("echoKo"), echoRom = $("echoRom"), echoEn = $("echoEn"),
+      typingPill = $("typingPill"), subBox = $("subBox"), subWho = $("subWho"), subKo = $("subKo"),
+      subRom = $("subRom"), subEn = $("subEn"), subReplay = $("subReplay"), choicesEl = $("choices"),
+      doneCard = $("doneCard"), recapPills = $("recapPills"), replayBtn = $("replayBtn"),
+      drawer = $("drawer"), drawerClose = $("drawerClose"), drawerReset = $("drawerReset"), histList = $("histList");
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  var state = { turn: 0, busy: false, done: false, path: [] };
+  var state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
   var runId = 0;
+  var currentSub = null, echoLine = null, current = null, activeBtn = null, unlockSeq = 0;
 
   function esc(s){
-    return String(s).replace(/[&<>"']/g, function(m){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(m){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m];
     });
   }
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-  function scrollToEl(el, block){
-    if (!el) return;
-    setTimeout(function(){
-      try { el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: block || "end" }); }
-      catch(e){ try { el.scrollIntoView(); } catch(_){} }
-    }, 40);
-  }
-
-  /* ── Audio engine: one shared <audio> so a tap unlocks mobile playback ── */
+  /* ── Audio engine: one shared <audio> + Web Audio AnalyserNode for real lip-sync ── */
   var player = new Audio();
   player.preload = "auto";
-  var current = null;   /* { bubble, resolve, promise, timer, done } */
 
-  function startPlayback(targetEl, src, carrier){
-    if (!carrier) {
-      var resolveFn;
-      var promise = new Promise(function(r){ resolveFn = r; });
-      carrier = { resolve: resolveFn, promise: promise };
+  var audioCtx = null, analyser = null, srcNode = null, td = null;
+  var lip = { active: false, owner: null, raf: 0, timer: 0, open: false, lastToggle: 0, closeAt: 0, rms: 0 };
+
+  function ensureAudioCtx(){
+    if (audioCtx) return true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      audioCtx = new AC();
+      srcNode = audioCtx.createMediaElementSource(player);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.3;
+      srcNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      td = new Uint8Array(analyser.fftSize);
+      return true;
+    } catch(e){
+      audioCtx = null; analyser = null; srcNode = null; td = null;
+      return false;
     }
-    if (current) {
-      clearTimeout(current.timer);
-      current.done = true;
-      if (current.bubble && current.bubble !== targetEl) current.bubble.classList.remove("playing");
-    }
-    targetEl.classList.remove("blocked");
-    targetEl.classList.add("playing");
-
-    var token = { bubble: targetEl, resolve: carrier.resolve, promise: carrier.promise, timer: null, done: false };
-    current = token;
-
-    function finish(){
-      if (token.done) return;
-      token.done = true;
-      clearTimeout(token.timer);
-      targetEl.classList.remove("playing");
-      if (current === token) current = null;
-      token.resolve();
-    }
-
-    player.onended = finish;
-    player.onerror = function(){
-      if (token.done) return;
-      targetEl.classList.add("blocked");
-      clearTimeout(token.timer);
-      token.timer = setTimeout(finish, 1400);
-    };
-
-    try { player.pause(); } catch(e){}
-    player.src = src;
-    try { player.currentTime = 0; } catch(e){}
-
-    var p = null;
-    try { p = player.play(); } catch(e){ p = null; }
-    if (p && typeof p.catch === "function") {
-      p.catch(function(){
-        if (token.done) return;
-        targetEl.classList.add("blocked");
-        clearTimeout(token.timer);
-        token.timer = setTimeout(finish, 1800);
-      });
-    } else if (!p) {
-      targetEl.classList.add("blocked");
-      token.timer = setTimeout(finish, 1800);
-    }
-    clearTimeout(token.timer);
-    token.timer = setTimeout(finish, 20000);   /* absolute safety */
-    return carrier.promise;
+  }
+  function unlockAudio(){
+    if (!ensureAudioCtx()) return;
+    try { if (audioCtx.state === "suspended") audioCtx.resume(); } catch(e){}
+  }
+  /* iOS-safe element unlock: a muted play/pause inside the tap gesture so later programmatic play() works */
+  function kickUnlock(src){
+    var my = ++unlockSeq;
+    try {
+      player.muted = true;
+      player.src = src;
+      var p = player.play();
+      var reset = function(){
+        if (my !== unlockSeq) return;
+        try { player.pause(); player.currentTime = 0; } catch(e){}
+        player.muted = false;
+      };
+      if (p && typeof p.then === "function") p.then(reset).catch(function(){ if (my === unlockSeq) player.muted = false; });
+      else reset();
+    } catch(e){ try { player.muted = false; } catch(_){} }
   }
 
-  function playLine(targetEl, src){ return startPlayback(targetEl, src, null); }
+  function setMouth(open){
+    if (open === lip.open) return;
+    lip.open = open;
+    lyTalk.classList.toggle("on", open);
+    stage.dataset.mouth = open ? "open" : "closed";
+  }
+  function stopLip(){
+    lip.active = false; lip.owner = null;
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    clearTimeout(lip.timer); lip.raf = 0; lip.timer = 0;
+    setMouth(false);
+    stage.dataset.speaking = "false";
+  }
+  function startLip(owner){
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    clearTimeout(lip.timer); lip.raf = 0; lip.timer = 0;
+    setMouth(false);
+    lip.active = true; lip.owner = owner;
+    if (owner !== "clerk"){ stage.dataset.speaking = "false"; return; }
+    stage.dataset.speaking = "true";
 
-  function replayBubble(targetEl, src){
-    if (current && !current.done) {
-      /* keep the pending resolve so an ongoing turn continues after this replay */
-      startPlayback(targetEl, src, { resolve: current.resolve, promise: current.promise });
+    var useAnalyser = !!(analyser && audioCtx && audioCtx.state === "running" && td);
+    if (useAnalyser){
+      var loop = function(){
+        if (!lip.active || lip.owner !== "clerk") return;
+        analyser.getByteTimeDomainData(td);
+        var sum = 0;
+        for (var i = 0; i < td.length; i++){ var x = (td[i] - 128) / 128; sum += x * x; }
+        var rms = Math.sqrt(sum / td.length);
+        lip.rms = rms;
+        var now = performance.now();
+        var loud = rms > 0.055;
+        if (loud){
+          if (!lip.open && now - lip.lastToggle > 55){ setMouth(true); lip.lastToggle = now; lip.closeAt = now + 170; }
+          else if (lip.open && lip.closeAt < now + 110){ lip.closeAt = now + 110; }
+        } else if (lip.open && now > lip.closeAt && now - lip.lastToggle > 45){
+          setMouth(false); lip.lastToggle = now;
+        }
+        lip.raf = requestAnimationFrame(loop);
+      };
+      lip.raf = requestAnimationFrame(loop);
     } else {
-      startPlayback(targetEl, src, null);
+      /* rhythmic syllable fallback (no analyser / suspended context) */
+      var step = function(){
+        if (!lip.active || lip.owner !== "clerk") return;
+        if (lip.open){ setMouth(false); lip.timer = setTimeout(step, 70 + Math.random() * 55); }
+        else { setMouth(true); lip.timer = setTimeout(step, 100 + Math.random() * 90); }
+      };
+      lip.timer = setTimeout(step, 110);
     }
   }
 
-  function stopAudio(){
-    if (current) {
-      clearTimeout(current.timer);
-      current.done = true;
-      if (current.bubble) current.bubble.classList.remove("playing");
-      current.resolve();
+  function setActiveBtn(btn){
+    if (activeBtn && activeBtn !== btn) activeBtn.classList.remove("playing");
+    activeBtn = btn || null;
+    if (activeBtn) activeBtn.classList.add("playing");
+  }
+
+  function playAudio(src, owner, btn){
+    return new Promise(function(resolve){
+      if (current && !current.done) current.finish();
+      var token = { done: false, resolve: resolve, timer: null, finish: null };
+      current = token;
+      function finish(){
+        if (token.done) return;
+        token.done = true;
+        clearTimeout(token.timer);
+        if (current === token) current = null;
+        player.onended = null; player.onerror = null;
+        subBox.classList.remove("playing", "blocked");
+        echoChip.classList.remove("playing", "blocked");
+        stopLip();
+        setActiveBtn(null);
+        token.resolve();
+      }
+      token.finish = finish;
+
+      unlockSeq++;
+      player.muted = false;
+      try { player.pause(); } catch(e){}
+      player.src = src;
+      try { player.currentTime = 0; } catch(e){}
+
+      subBox.classList.remove("blocked");
+      echoChip.classList.remove("blocked");
+      if (owner === "clerk") subBox.classList.add("playing");
+      else if (!echoChip.hidden) echoChip.classList.add("playing");
+      setActiveBtn(btn || null);
+
+      player.onended = finish;
+      player.onerror = function(){
+        if (token.done) return;
+        if (owner === "clerk") subBox.classList.add("blocked");
+        else echoChip.classList.add("blocked");
+        clearTimeout(token.timer);
+        token.timer = setTimeout(finish, 1200);
+      };
+
+      startLip(owner);
+
+      var p = null;
+      try { p = player.play(); } catch(e){ p = null; }
+      if (p && typeof p.then === "function"){
+        p.then(function(){
+          if (token.done) return;
+          try {
+            var dur = isFinite(player.duration) && player.duration > 0 ? player.duration : 12;
+            clearTimeout(token.timer);
+            token.timer = setTimeout(finish, dur * 1000 + 4000);
+          } catch(e){}
+        }).catch(function(){
+          if (token.done) return;
+          if (owner === "clerk") subBox.classList.add("blocked");
+          else echoChip.classList.add("blocked");
+          clearTimeout(token.timer);
+          token.timer = setTimeout(finish, 1300);
+        });
+      } else if (!p){
+        if (owner === "clerk") subBox.classList.add("blocked");
+        else echoChip.classList.add("blocked");
+        token.timer = setTimeout(finish, 1300);
+      }
+      clearTimeout(token.timer);
+      token.timer = setTimeout(finish, 20000);
+    });
+  }
+
+  /* replay a line; if a turn is waiting on audio, keep its promise alive so the flow continues */
+  function replay(src, owner, btn){
+    if (current && !current.done){
+      var t = current;
+      unlockSeq++;
+      player.muted = false;
+      try { player.pause(); } catch(e){}
+      player.src = src;
+      try { player.currentTime = 0; } catch(e){}
+      subBox.classList.remove("blocked");
+      echoChip.classList.remove("blocked");
+      if (owner === "clerk") subBox.classList.add("playing");
+      else if (!echoChip.hidden) echoChip.classList.add("playing");
+      setActiveBtn(btn || null);
+      startLip(owner);
+      var p = null;
+      try { p = player.play(); } catch(e){}
+      if (p && typeof p.catch === "function"){
+        p.catch(function(){
+          if (t.done) return;
+          if (owner === "clerk") subBox.classList.add("blocked");
+          else echoChip.classList.add("blocked");
+        });
+      }
+    } else {
+      playAudio(src, owner, btn);
     }
+  }
+
+  function stopAudioAll(){
+    unlockSeq++;
+    if (current && !current.done) current.finish();
     current = null;
-    try { player.pause(); } catch(e){}
-    player.onended = null;
-    player.onerror = null;
+    try { player.muted = false; player.pause(); } catch(e){}
+    subBox.classList.remove("playing", "blocked");
+    echoChip.classList.remove("playing", "blocked");
+    stopLip();
+    setActiveBtn(null);
   }
 
-  /* ── UI builders ── */
-  function setTurn(n, finished){
-    if (!n) turnLabel.textContent = "4 turns";
-    else if (finished) turnLabel.textContent = "완료 · Done";
-    else turnLabel.textContent = "Turn " + n + " / 4";
-    var dots = turnDots.children;
-    for (var i = 0; i < dots.length; i++) {
-      var cls = "";
-      if (finished || (n && i < n - 1)) cls = "done";
-      else if (n && i === n - 1) cls = "now";
-      dots[i].className = cls;
+  /* ── visual state helpers ── */
+  function setHappy(on){
+    on = !!on;
+    state.happy = on;
+    lyHappy.classList.toggle("on", on);
+  }
+  function pulseTurn(){
+    if (reduceMotion) return;
+    scene.classList.remove("pulse");
+    void scene.offsetWidth;
+    scene.classList.add("pulse");
+  }
+  scene.addEventListener("animationend", function(){ scene.classList.remove("pulse"); });
+
+  /* random natural blink, never while smiling big or talking */
+  var blinkTimer = null;
+  function scheduleBlink(){
+    clearTimeout(blinkTimer);
+    var d = 2800 + Math.random() * 2400;
+    blinkTimer = setTimeout(function(){
+      if (!reduceMotion && !document.hidden && !state.happy && stage.dataset.speaking !== "true" && !lip.open){
+        lyBlink.classList.add("on");
+        setTimeout(function(){ lyBlink.classList.remove("on"); }, 130);
+      }
+      scheduleBlink();
+    }, d);
+  }
+
+  function setTurnPill(txt){ turnPill.textContent = txt; }
+
+  function setMode(mode){
+    state.mode = mode;
+    stage.dataset.mode = mode;
+    welcomeCard.hidden = mode !== "welcome";
+    doneCard.hidden = mode !== "done";
+    if (mode !== "play"){
+      subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+      echoChip.hidden = true; typingPill.hidden = true;
     }
   }
 
-  function addBubble(who, line, audio){
-    var row = document.createElement("div");
-    row.className = "row " + who;
-    row.innerHTML =
-      '<div class="avatar ' + who + '" aria-hidden="true">' + (who === "staff" ? "🧑‍💼" : "🧳") + '</div>' +
-      '<div class="bubble ' + who + '" data-audio="' + esc(audio) + '">' +
-        '<div class="bmeta">' +
-          '<span class="who">' + (who === "staff" ? "점원 · Staff" : "나 · You") + '</span>' +
-          '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-          '<button class="playbtn" type="button" aria-label="Replay this line">▶</button>' +
-        '</div>' +
-        '<p class="ko" lang="ko">' + esc(line.ko) + '</p>' +
-        '<p class="rom hint">' + esc(line.rom) + '</p>' +
-        '<p class="en hint">' + esc(line.en) + '</p>' +
-        '<span class="tapnote">🔊 tap ▶ to hear</span>' +
-      '</div>';
-    var bubble = row.querySelector(".bubble");
-    row.querySelector(".playbtn").addEventListener("click", function(){ replayBubble(bubble, audio); });
-    chat.appendChild(row);
-    scrollToEl(row);
-    return bubble;
+  function showSub(who, line, owner){
+    currentSub = { who: who, line: line, owner: owner };
+    subBox.classList.remove("blocked");
+    subWho.textContent = who === "clerk" ? "점원 · CLERK" : "나 · YOU";
+    subKo.textContent = line.ko;
+    subRom.textContent = line.rom || "";
+    subEn.textContent = line.en || "";
+    subBox.hidden = false;
   }
 
-  function showTyping(){
-    removeTyping();
-    var row = document.createElement("div");
-    row.className = "row staff typing-row";
-    row.id = "typingRow";
-    row.innerHTML =
-      '<div class="avatar staff" aria-hidden="true">🧑‍💼</div>' +
-      '<div class="bubble staff typing" role="status" aria-label="Staff is typing"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
-    chat.appendChild(row);
-    scrollToEl(row);
+  function showEcho(c){
+    echoLine = c;
+    echoKo.textContent = c.ko;
+    echoRom.textContent = c.rom || "";
+    echoEn.textContent = c.en || "";
+    echoChip.classList.remove("blocked");
+    echoChip.hidden = false;
   }
-  function removeTyping(){
-    var t = document.getElementById("typingRow");
-    if (t) t.remove();
+  function hideEcho(){ echoChip.hidden = true; echoChip.classList.remove("playing", "blocked"); }
+
+  function logPush(who, line){
+    state.log.push({ who: who, line: line });
+    if (!drawer.hidden) renderDrawer();
   }
 
   function showChoices(n){
     var t = SCENARIO[n];
-    choicesEl.dataset.turn = String(n);
     choicesEl.innerHTML = "";
-    var head = document.createElement("div");
-    head.className = "choices-head";
-    head.innerHTML = '<span class="hand" lang="ko">뭐라고 할까요?</span><small>What do you say? · tap to speak</small>';
-    choicesEl.appendChild(head);
-    var list = document.createElement("div");
-    list.className = "choice-list";
     t.choices.forEach(function(c, i){
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice";
       btn.dataset.key = c.id;
-      btn.setAttribute("aria-label", c.ko + " — " + c.en);
+      btn.setAttribute("aria-label", c.id + ": " + c.ko + " — " + c.en);
       btn.innerHTML =
         '<span class="ckey" aria-hidden="true">' + c.id + '</span>' +
         '<span class="ctext"><span class="cko" lang="ko">' + esc(c.ko) + '</span>' +
@@ -548,96 +774,38 @@ body.hints .hint{display:block}
         '<span class="cen hint">' + esc(c.en) + '</span></span>' +
         '<span class="cspeak" aria-hidden="true">▶</span>';
       btn.addEventListener("click", function(){ choose(n, i); });
-      list.appendChild(btn);
+      choicesEl.appendChild(btn);
     });
-    choicesEl.appendChild(list);
     choicesEl.hidden = false;
-    scrollToEl(choicesEl);
-  }
-
-  function seoulClock(){
-    try {
-      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "numeric", minute: "2-digit" }).format(new Date());
-    } catch(e){ return ""; }
+    /* re-trigger the rise animation */
+    choicesEl.style.animation = "none";
+    void choicesEl.offsetWidth;
+    choicesEl.style.animation = "";
   }
 
   /* ── Flow ── */
-  function startRoleplay(){
-    runId++;
+  async function clerkTurn(n){
     var run = runId;
-    stopAudio();
-    removeTyping();
-    var stamp = seoulClock();
-    chat.innerHTML = '<div class="chat-sep"><span lang="ko">오늘 · 서울역 GS25' + (stamp ? " · " + esc(stamp) : "") + '</span></div>';
-    chat.hidden = false;
-    choicesEl.hidden = true; choicesEl.innerHTML = "";
-    welcome.hidden = true;
-    complete.hidden = true;
-    resetBtn.hidden = false;
-    state = { turn: 1, busy: true, done: false, path: [] };
-    setTurn(1);
-
-    var t = SCENARIO[1];
-    var b = addBubble("staff", t.staff, t.staff.audio);
-    playLine(b, t.staff.audio).then(function(){
-      if (run !== runId) return;
-      state.busy = false;
-      showChoices(1);
-    });
-  }
-
-  async function choose(n, i){
-    if (state.turn !== n || state.busy) return;
-    var run = runId;
-    var c = SCENARIO[n].choices[i];
-    state.busy = true;
-    state.path.push({ turn: n, key: c.id, user: c });
-    choicesEl.hidden = true;
-    choicesEl.innerHTML = "";
-
-    var ub = addBubble("user", c, c.audio);
-    await playLine(ub, c.audio);
+    state.turn = n; state.busy = true;
+    setTurnPill(n + "/4");
+    pulseTurn();
+    if (n > 1) setHappy(false);
+    subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+    typingPill.hidden = false;
+    await wait(n === 1 ? 680 : 560);
     if (run !== runId) return;
+    typingPill.hidden = true;
 
-    showTyping();
-    await wait(300);
-    if (run !== runId) return;
-    removeTyping();
-
-    var rb = addBubble("staff", c.reply, c.reply.audio);
-    await playLine(rb, c.reply.audio);
+    var line = SCENARIO[n].staff;
+    showSub("clerk", line, "clerk");
+    logPush("clerk", line);
+    if (line.joy) setHappy(true);
+    await playAudio(line.audio, "clerk");
     if (run !== runId) return;
     state.busy = false;
 
-    if (n < 4) {
-      await wait(480);
-      if (run !== runId) return;
-      beginTurn(n + 1);
-    } else {
-      await wait(380);
-      if (run !== runId) return;
-      showCompletion();
-    }
-  }
-
-  async function beginTurn(n){
-    var run = runId;
-    state.turn = n;
-    state.busy = true;
-    setTurn(n);
-    showTyping();
-    await wait(620);
-    if (run !== runId) return;
-    removeTyping();
-
-    var t = SCENARIO[n];
-    var b = addBubble("staff", t.staff, t.staff.audio);
-    await playLine(b, t.staff.audio);
-    if (run !== runId) return;
-    state.busy = false;
-
-    if (n === 4) {
-      await wait(380);
+    if (n === 4){
+      await wait(420);
       if (run !== runId) return;
       showCompletion();
     } else {
@@ -645,44 +813,120 @@ body.hints .hint{display:block}
     }
   }
 
-  function showCompletion(){
-    state.busy = false;
-    state.done = true;
-    setTurn(4, true);
+  async function choose(n, i){
+    if (state.turn !== n || state.busy || state.done) return;
+    var run = runId;
+    var c = SCENARIO[n].choices[i];
+    state.busy = true;
+    state.path.push({ turn: n, key: c.id, user: c });
+    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    setHappy(false);
+    showEcho(c);
+    logPush("user", c);
+    unlockAudio();
+    await playAudio(c.audio, "user");
+    if (run !== runId) return;
+    hideEcho();
+    typingPill.hidden = false;
+    await wait(380);
+    if (run !== runId) return;
+    typingPill.hidden = true;
 
+    var reply = c.reply;
+    showSub("clerk", reply, "clerk");
+    logPush("clerk", reply);
+    if (reply.joy) setHappy(true);
+    await playAudio(reply.audio, "clerk");
+    if (run !== runId) return;
+    state.busy = false;
+
+    await wait(460);
+    if (run !== runId) return;
+    clerkTurn(n + 1);
+  }
+
+  function showCompletion(){
+    state.busy = false; state.done = true;
+    setTurnPill("4/4");
+    setHappy(true);
+    setMode("done");
     var phrases = state.path.map(function(p, i){
-      return { n: i + 1, ko: p.user.ko, en: p.user.en, audio: p.user.audio };
+      return { n: i + 1, ko: p.user.ko, rom: p.user.rom, en: p.user.en, audio: p.user.audio };
     });
     $("statTurns").textContent = "4/4";
     $("statPhrases").textContent = String(phrases.length);
-    recapList.innerHTML = phrases.map(function(p){
-      return '<li class="recap-item">' +
-        '<span class="rnum" aria-hidden="true">' + p.n + '</span>' +
-        '<span class="rtext"><span class="rko" lang="ko">' + esc(p.ko) + '</span><span class="ren">' + esc(p.en) + '</span></span>' +
-        '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<button class="playbtn" type="button" aria-label="Replay: ' + esc(p.ko) + '">▶</button>' +
-        '</li>';
+    recapPills.innerHTML = phrases.map(function(p, i){
+      return '<button class="rpill" type="button" data-i="' + i + '" aria-label="' + esc(p.ko) + ' — 다시 듣기">' +
+        '<span class="rn" aria-hidden="true">' + p.n + '</span>' +
+        '<span class="rko" lang="ko">' + esc(p.ko) + '</span>' +
+        '<span class="rpico" aria-hidden="true">▶</span></button>';
     }).join("");
-    Array.prototype.forEach.call(recapList.querySelectorAll(".recap-item"), function(li, i){
-      li.querySelector(".playbtn").addEventListener("click", function(){ replayBubble(li, phrases[i].audio); });
+    Array.prototype.forEach.call(recapPills.querySelectorAll(".rpill"), function(b){
+      b.addEventListener("click", function(){
+        var p = phrases[+b.dataset.i];
+        unlockAudio();
+        replay(p.audio, "user", b);
+      });
     });
-    complete.hidden = false;
-    scrollToEl(complete, "start");
+  }
+
+  function startRoleplay(){
+    runId++;
+    unlockAudio();
+    stopAudioAll();
+    kickUnlock(SCENARIO[1].staff.audio);
+    closeDrawer();
+    state = { turn: 1, busy: true, done: false, path: [], log: [], happy: false, mode: "play" };
+    setHappy(false);
+    setMode("play");
+    echoChip.hidden = true; typingPill.hidden = true; subBox.hidden = true;
+    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    renderDrawer();
+    clerkTurn(1);
   }
 
   function resetToWelcome(){
     runId++;
-    stopAudio();
-    removeTyping();
-    chat.hidden = true; chat.innerHTML = "";
-    choicesEl.hidden = true; choicesEl.innerHTML = "";
-    complete.hidden = true;
-    welcome.hidden = false;
-    resetBtn.hidden = true;
-    state = { turn: 0, busy: false, done: false, path: [] };
-    setTurn(0);
-    try { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); } catch(e){ window.scrollTo(0, 0); }
+    stopAudioAll();
+    setHappy(false);
+    state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
+    setMode("welcome");
+    setTurnPill("1/4");
+    renderDrawer();
   }
+
+  /* ── History drawer ── */
+  function renderDrawer(){
+    if (!state.log.length){
+      histList.innerHTML = '<p class="hempty"><span lang="ko">아직 대화가 없어요.</span><br>Tap 들어가기 to start talking with the clerk.</p>';
+      return;
+    }
+    histList.innerHTML = state.log.map(function(e, i){
+      return '<div class="hitem ' + e.who + '">' +
+        '<span class="hwho" lang="ko">' + (e.who === "clerk" ? "점원" : "나") + '</span>' +
+        '<div class="htext">' +
+          '<p class="hko" lang="ko">' + esc(e.line.ko) + '</p>' +
+          '<p class="hrom hint">' + esc(e.line.rom || "") + '</p>' +
+          '<p class="hen hint">' + esc(e.line.en || "") + '</p>' +
+        '</div>' +
+        '<button class="hplay" type="button" data-i="' + i + '" aria-label="다시 듣기">▶</button>' +
+      '</div>';
+    }).join("");
+    Array.prototype.forEach.call(histList.querySelectorAll(".hplay"), function(b){
+      b.addEventListener("click", function(){
+        var e = state.log[+b.dataset.i];
+        if (!e) return;
+        unlockAudio();
+        replay(e.line.audio, e.who === "clerk" ? "clerk" : "user", b);
+      });
+    });
+    histList.scrollTop = histList.scrollHeight;
+  }
+  function openDrawer(){
+    renderDrawer();
+    drawer.hidden = false;
+  }
+  function closeDrawer(){ drawer.hidden = true; }
 
   /* ── Hint toggle (로마자 + English) ── */
   var HINT_KEY = "sq-d01-rp-hint";
@@ -700,14 +944,46 @@ body.hints .hint{display:block}
   });
 
   /* ── Bind ── */
-  $("startBtn").addEventListener("click", startRoleplay);
-  $("replayBtn").addEventListener("click", startRoleplay);
-  resetBtn.addEventListener("click", resetToWelcome);
+  startBtn.addEventListener("click", startRoleplay);
+  replayBtn.addEventListener("click", startRoleplay);
+  subReplay.addEventListener("click", function(){
+    if (!currentSub) return;
+    unlockAudio();
+    replay(currentSub.line.audio, currentSub.owner, subReplay);
+  });
+  echoChip.addEventListener("click", function(){
+    if (!echoLine) return;
+    unlockAudio();
+    replay(echoLine.audio, "user", echoChip);
+  });
+  histBtn.addEventListener("click", openDrawer);
+  drawerClose.addEventListener("click", closeDrawer);
+  drawer.addEventListener("click", function(e){ if (e.target === drawer) closeDrawer(); });
+  drawerReset.addEventListener("click", function(){ closeDrawer(); resetToWelcome(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ closeDrawer(); return; }
+    if (state.mode === "play" && !choicesEl.hidden && !state.busy){
+      var k = e.key.toLowerCase();
+      if (k === "a" || k === "1") { var b = choicesEl.querySelector('[data-key="A"]'); if (b) b.click(); }
+      if (k === "b" || k === "2") { var b2 = choicesEl.querySelector('[data-key="B"]'); if (b2) b2.click(); }
+    }
+  });
 
-  setTurn(0);
+  setTurnPill("1/4");
+  scheduleBlink();
 
   /* tiny debug hook (used by the QA script) */
-  window.SEOUL_QUEST_ROLEPLAY = { player: player, getState: function(){ return state; } };
+  window.SEOUL_QUEST_ROLEPLAY = {
+    player: player,
+    getState: function(){ return state; },
+    getLip: function(){
+      return {
+        speaking: stage.dataset.speaking, mouth: stage.dataset.mouth, rms: lip.rms,
+        happy: state.happy, context: audioCtx ? audioCtx.state : "none",
+        mode: state.mode, turn: state.turn, busy: state.busy, done: state.done
+      };
+    }
+  };
 })();
 </script>
 </body>

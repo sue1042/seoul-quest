@@ -7,6 +7,7 @@
 <title>SEOUL QUEST · Day 07 · 한국 찜질방 상황극 🎤 마이크 Roleplay</title>
 <meta name="description" content="A photorealistic first-person Seoul Korean jjimjilbang (sauna) front-desk roleplay — a 5-turn full course branching Korean conversation with real audio, live lip-sync and live Korean microphone speech recognition (ko-KR): speak your reply out loud to the jjimjilbang staff member, or tap an option anytime.">
 <link rel="preload" as="image" href="assets/img/rp_d07_idle.jpg">
+<link rel="preload" as="image" href="assets/img/rp_d07_snack_idle.jpg">
 <style>
 /* SEOUL QUEST · Day 07 roleplay — live first-person POV stage (standalone page) */
 @font-face{font-family:Nunito;src:url("assets/fonts/nunito-400.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -59,11 +60,26 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--teal-l);outline-off
 .shot.happy.on{opacity:1}
 .shot.talk{z-index:4;opacity:0;transition:opacity 60ms linear}
 .shot.talk.on{opacity:1}
+/* 🥚 Turn 3 snack-bar scene sits above the reception photos and only opacity-crossfades in/out */
+.shots.snack{z-index:5;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.shots.snack.on{opacity:1}
 .shade{position:absolute;inset:0;z-index:6;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(8,10,14,.58) 0%,rgba(8,10,14,.16) 12%,rgba(8,10,14,0) 24%,
       rgba(8,10,14,0) 54%,rgba(8,10,14,.34) 72%,rgba(8,10,14,.78) 100%);
 }
+
+/* brief scene-change badge (🥚 매점 · Snack Bar / 🚪 퇴실 정산 · Checkout) — fades out after ~1.8s, never over the face */
+.scenebadge{position:absolute;top:calc(54px + env(safe-area-inset-top));left:12px;z-index:16;
+  display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 140px);padding:6px 13px 7px;border-radius:999px;white-space:nowrap;
+  background:rgba(12,15,21,.80);border:1.5px solid rgba(255,209,102,.74);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  color:#fff;font-family:var(--ko);font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  box-shadow:0 10px 26px rgba(0,0,0,.44);pointer-events:none;user-select:none;
+  opacity:0;visibility:hidden;transform:translateY(-7px);
+  transition:opacity .32s ease,transform .32s ease,visibility 0s linear .32s}
+.scenebadge.show{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease,transform .32s ease}
+.scenebadge em{font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.3px;color:var(--gold)}
 
 /* ── top HUD ── */
 .hud-top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:7px;
@@ -116,6 +132,9 @@ button.pill:active{transform:scale(.93)}
 .sub{padding:11px 13px 12px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:rise .3s cubic-bezier(.2,.9,.3,1.05) both}
 .sub .shead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .sub .who{font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--teal-l);text-transform:uppercase}
+.sub .subtag{flex:none;display:inline-flex;align-items:center;padding:2px 7px 3px;border-radius:999px;
+  background:rgba(255,209,102,.2);border:1px solid rgba(255,209,102,.62);color:var(--gold);
+  font-family:var(--ko);font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.25;white-space:nowrap}
 .sub .eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px;opacity:.3;transition:opacity .2s}
 .sub.playing .eq{opacity:1}
 .sub .eq i{display:block;width:3px;border-radius:2px;background:var(--teal-l);height:14px;transform-origin:bottom;transform:scaleY(.3)}
@@ -410,7 +429,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 </head>
 <body>
 <div class="phone">
-  <div class="stage" id="stage" data-mode="welcome" data-speaking="false" data-mouth="closed">
+  <div class="stage" id="stage" data-mode="welcome" data-speaking="false" data-mouth="closed" data-scene="reception">
     <div class="scene" id="scene">
       <div class="inner" id="inner">
         <div class="shots" id="shots">
@@ -419,9 +438,18 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
           <img class="shot happy" id="lyHappy" src="assets/img/rp_d07_happy.jpg" alt="" aria-hidden="true" decoding="async">
           <img class="shot talk" id="lyTalk" src="assets/img/rp_d07_talk.jpg" alt="" aria-hidden="true" decoding="async">
         </div>
+        <div class="shots snack" id="shotsSnack">
+          <img class="shot idle" id="lyIdle2" src="assets/img/rp_d07_snack_idle.jpg" alt="First-person view of a friendly, warmly smiling Korean jjimjilbang snack bar staff member in her mid-40s wearing a clean beige linen apron over a plain navy polo shirt, standing behind a light wood snack bar counter with a neat stainless tray, a glass beverage cooler, stacked paper cups, a basket of roasted eggs and a warm steamer softly blurred behind her" decoding="async">
+          <img class="shot blink" id="lyBlink2" src="assets/img/rp_d07_snack_blink.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot happy" id="lyHappy2" src="assets/img/rp_d07_snack_happy.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot talk" id="lyTalk2" src="assets/img/rp_d07_snack_talk.jpg" alt="" aria-hidden="true" decoding="async">
+        </div>
       </div>
       <div class="shade" aria-hidden="true"></div>
     </div>
+
+    <!-- brief scene-change badge: 🥚 매점 · Snack Bar / 🚪 퇴실 정산 · Checkout -->
+    <div class="scenebadge" id="sceneBadge" hidden role="status" aria-live="polite"></div>
 
     <!-- 🧖 floating photoreal jjimjilbang cards beside the staff (큰 찜질복 · 작은 찜질복 · 팔찌 키 · 수건 · 식혜 · 계란 · 라면 · 팔찌 찍기 · 매점 정산 · 카드 · 영수증) -->
     <aside class="itempop" id="itemPop" aria-hidden="true">
@@ -441,10 +469,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     <header class="hud-top">
       <div class="pill scene-pill" aria-live="polite">
         <span class="live" aria-hidden="true"></span>
-        <span lang="ko">찜질방</span>
+        <span id="pillPlace" lang="ko">찜질방 입장</span>
         <span class="sep" aria-hidden="true">·</span>
         <span class="micword" lang="ko">마이크</span>
-        <b id="turnPill">1/4</b>
+        <b id="turnPill">1/5</b>
       </div>
       <span class="spacer"></span>
       <button class="pill hintbtn" id="hintBtn" type="button" aria-pressed="false" aria-label="Hint: show romanization and English">
@@ -497,6 +525,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       <section class="glass sub" id="subBox" hidden aria-live="polite">
         <div class="shead">
           <span class="who" id="subWho">직원 · STAFF</span>
+          <span class="subtag" id="subTag" hidden>퇴실 정산 · CHECKOUT</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <button class="replay" id="subReplay" type="button" aria-label="Replay this line">▶</button>
         </div>
@@ -629,7 +658,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     4: {
       staff: { ko: "팔찌 찍고 계산해 주세요.",
                rom: "Paljji jjikgo gyesanhae juseyo.",
-               en: "Please tap your wristband and pay.",
+               en: "Checkout: Tap your wristband and pay.",
                audio: "audio/rp_d07_mic_s4.mp3", item: "band", itemCap: "팔찌 찍기 · Tap" },
       choices: [
         { id: "A", ko: "여기서 계산해요?", rom: "Yeogiseo gyesanhaeyo?",
@@ -654,6 +683,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   var $ = function(id){ return document.getElementById(id); };
   var stage = $("stage"), scene = $("scene"), inner = $("inner"), shots = $("shots"),
       lyBlink = $("lyBlink"), lyHappy = $("lyHappy"), lyTalk = $("lyTalk"),
+      lyBlink2 = $("lyBlink2"), lyHappy2 = $("lyHappy2"), lyTalk2 = $("lyTalk2"),
+      shotsSnack = $("shotsSnack"), sceneBadge = $("sceneBadge"), pillPlace = $("pillPlace"), subTag = $("subTag"),
       turnPill = $("turnPill"), hintBtn = $("hintBtn"), histBtn = $("histBtn"),
       welcomeCard = $("welcomeCard"), startBtn = $("startBtn"),
       echoChip = $("echoChip"), echoKo = $("echoKo"), echoRom = $("echoRom"), echoEn = $("echoEn"),
@@ -725,6 +756,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     if (open === lip.open) return;
     lip.open = open;
     lyTalk.classList.toggle("on", open);
+    lyTalk2.classList.toggle("on", open);
     stage.dataset.mouth = open ? "open" : "closed";
   }
   function stopLip(){
@@ -893,6 +925,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     on = !!on;
     state.happy = on;
     lyHappy.classList.toggle("on", on);
+    lyHappy2.classList.toggle("on", on);
   }
 
   /* random natural blink, never while smiling big or talking */
@@ -902,14 +935,46 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     var d = 2800 + Math.random() * 2400;
     blinkTimer = setTimeout(function(){
       if (!reduceMotion && !document.hidden && !state.happy && stage.dataset.speaking !== "true" && !lip.open){
-        lyBlink.classList.add("on");
-        setTimeout(function(){ lyBlink.classList.remove("on"); }, 130);
+        lyBlink.classList.add("on"); lyBlink2.classList.add("on");
+        setTimeout(function(){ lyBlink.classList.remove("on"); lyBlink2.classList.remove("on"); }, 130);
       }
       scheduleBlink();
     }, d);
   }
 
   function setTurnPill(txt){ turnPill.textContent = txt; }
+
+  /* ── 🥚 scene: reception counter (welcome, T1, T2, T4, T5, end) ↔ snack bar (T3) ── */
+  var PILL_PLACE = { 1: "찜질방 입장", 2: "찜질방 입장", 3: "매점", 4: "퇴실 정산", 5: "퇴실" };
+  var sceneNow = "reception", badgeT = 0;
+  function setPill(n){
+    var k = (n >= 1 && n <= TOTAL_TURNS) ? n : 1;
+    pillPlace.textContent = PILL_PLACE[k] || "찜질방 입장";
+    turnPill.textContent = k + "/" + TOTAL_TURNS;
+  }
+  function showBadge(emoji, ko, en){
+    clearTimeout(badgeT);
+    sceneBadge.innerHTML = '<span aria-hidden="true">' + emoji + '</span><span lang="ko">' + ko + '</span><em>· ' + en + '</em>';
+    sceneBadge.setAttribute("aria-label", ko + " · " + en);
+    sceneBadge.hidden = false;
+    sceneBadge.classList.remove("show");
+    void sceneBadge.offsetWidth;
+    sceneBadge.classList.add("show");
+    badgeT = setTimeout(function(){ sceneBadge.classList.remove("show"); }, 1800);
+  }
+  function hideBadge(){
+    clearTimeout(badgeT);
+    sceneBadge.classList.remove("show");
+  }
+  function setScene(name, badge){
+    sceneNow = (name === "snack") ? "snack" : "reception";
+    stage.dataset.scene = sceneNow;
+    shotsSnack.classList.toggle("on", sceneNow === "snack");
+    if (badge){
+      if (badge.emoji === "🥚") showBadge("🥚", "매점", "Snack Bar");
+      else showBadge("🚪", "퇴실 정산", "Checkout");
+    }
+  }
 
   function setMode(mode){
     state.mode = mode;
@@ -927,6 +992,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     currentSub = { who: who, line: line, owner: owner };
     subBox.classList.remove("blocked");
     subWho.textContent = who === "clerk" ? "직원 · STAFF" : "나 · YOU";
+    subTag.hidden = !(who === "clerk" && state.turn === 4);
     subKo.textContent = line.ko;
     subRom.textContent = line.rom || "";
     subEn.textContent = line.en || "";
@@ -1076,7 +1142,11 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   async function clerkTurn(n){
     var run = runId;
     state.turn = n; state.busy = true;
-    setTurnPill(n + "/" + TOTAL_TURNS);
+    setPill(n);
+    /* scene swap: T3 = jjimjilbang snack bar (매점) · T4 = back to the reception counter for checkout (퇴실 정산) */
+    if (n === 3) setScene("snack", { emoji: "🥚" });
+    else if (n === 4) setScene("reception", { emoji: "🚪" });
+    else setScene("reception");
     if (n > 1) setHappy(false);
     subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
     hideMicDock();
@@ -1150,7 +1220,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   function showCompletion(){
     state.busy = false; state.done = true;
     itemHide();
-    setTurnPill(TOTAL_TURNS + "/" + TOTAL_TURNS);
+    setPill(TOTAL_TURNS);
+    hideBadge();
     setHappy(true);
     setMode("done");
     var phrases = state.path.map(function(p, i){
@@ -1183,6 +1254,9 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     itemHide();
     state = { turn: 1, busy: true, done: false, path: [], log: [], happy: false, mode: "play" };
     setHappy(false);
+    hideBadge();
+    setScene("reception");
+    setPill(1);
     setMode("play");
     echoChip.hidden = true; typingPill.hidden = true; subBox.hidden = true;
     choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
@@ -1198,7 +1272,9 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     setHappy(false);
     state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
     setMode("welcome");
-    setTurnPill("1/" + TOTAL_TURNS);
+    hideBadge();
+    setScene("reception");
+    setPill(1);
     renderDrawer();
   }
 
@@ -1620,6 +1696,14 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   });
 
   setTurnPill("1/" + TOTAL_TURNS);
+  pillPlace.textContent = PILL_PLACE[1];
+  setScene("reception");
+  /* warm the 4 snack-bar frames at startup so the Turn 3 scene switch is instant (zero flicker) */
+  ["assets/img/rp_d07_snack_idle.jpg", "assets/img/rp_d07_snack_blink.jpg", "assets/img/rp_d07_snack_happy.jpg", "assets/img/rp_d07_snack_talk.jpg"].forEach(function(src){
+    var im = new Image();
+    im.src = src;
+    if (im.decode) { try { im.decode().catch(function(){}); } catch(e){} }
+  });
   scheduleBlink();
 
   /* tiny debug hook (used by the QA script) */
@@ -1631,7 +1715,24 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       return {
         speaking: stage.dataset.speaking, mouth: stage.dataset.mouth, rms: lip.rms,
         happy: state.happy, context: audioCtx ? audioCtx.state : "none",
-        mode: state.mode, turn: state.turn, busy: state.busy, done: state.done
+        mode: state.mode, turn: state.turn, busy: state.busy, done: state.done, scene: sceneNow
+      };
+    },
+    getScene: function(){
+      var r = sceneBadge.getBoundingClientRect();
+      return {
+        scene: sceneNow, snackOn: shotsSnack.classList.contains("on"),
+        snackOpacity: parseFloat(getComputedStyle(shotsSnack).opacity) || 0,
+        badgeShown: sceneBadge.classList.contains("show"), badgeText: sceneBadge.textContent.trim(),
+        badgeRect: { x: r.x, y: r.y, w: r.width, h: r.height },
+        pillPlace: pillPlace.textContent, turn: turnPill.textContent,
+        subTagVisible: !subTag.hidden, subTagText: subTag.textContent.trim(),
+        snackImgs: ["lyIdle2", "lyBlink2", "lyHappy2", "lyTalk2"].map(function(id){
+          var el = $(id); return { id: id, ok: !!(el.complete && el.naturalWidth > 0), w: el.naturalWidth, h: el.naturalHeight, src: el.getAttribute("src") };
+        }),
+        talkOn: { reception: lyTalk.classList.contains("on"), snack: lyTalk2.classList.contains("on") },
+        happyOn: { reception: lyHappy.classList.contains("on"), snack: lyHappy2.classList.contains("on") },
+        blinkOn: { reception: lyBlink.classList.contains("on"), snack: lyBlink2.classList.contains("on") }
       };
     },
     getMic: function(){

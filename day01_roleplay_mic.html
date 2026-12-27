@@ -43,15 +43,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--teal-l);outline-off
 }
 
 /* ── stage & image layers ── */
+/* The clerk photo stage is deliberately ROCK-SOLID: no breathe / speakBob / zoom-pulse transforms.
+   Only the photo layers' opacity crossfades (blink, talk, happy) change, so nothing ever sways or bobs. */
 .stage{position:absolute;inset:0;overflow:hidden;background:#1a1d24}
-.scene{position:absolute;inset:0;transform-origin:50% 46%;will-change:transform}
-.scene.pulse{animation:turnPulse 1.05s cubic-bezier(.22,.8,.3,1) both}
-@keyframes turnPulse{0%{transform:scale(1.05) translateY(5px)}100%{transform:scale(1) translateY(0)}}
-.inner{position:absolute;inset:0;transform-origin:50% 62%;animation:breathe 5.8s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.009) translateY(-3px)}}
-.shots{position:absolute;inset:0;transform-origin:50% 72%;will-change:transform}
-.stage[data-speaking="true"] .shots{animation:speakBob .46s ease-in-out infinite}
-@keyframes speakBob{0%,100%{transform:translateY(0) scale(1.004)}50%{transform:translateY(-4px) scale(1.015)}}
+.scene{position:absolute;inset:0}
+.inner{position:absolute;inset:0}
+.shots{position:absolute;inset:0}
+.scene,.inner,.shots{transform:none!important;animation:none!important}
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
   user-select:none;-webkit-user-drag:none;pointer-events:none}
 .shot.idle{z-index:1}
@@ -336,6 +334,46 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 .choice.dimmed{opacity:.5;filter:saturate(.55)}
 @keyframes matchPop{0%{transform:scale(.985)}55%{transform:scale(1.03)}100%{transform:scale(1.015)}}
 
+/* ── 🍌 floating photoreal item cards beside the clerk (banana milk · flavours · bag · payment) ──
+   One-shot pop-in only — no continuous floating / bobbing so nothing distracts or sways. */
+.itempop{position:absolute;top:calc(58px + env(safe-area-inset-top));right:7px;z-index:15;
+  width:clamp(106px,30.5vw,130px);pointer-events:none;user-select:none;-webkit-user-select:none;
+  opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s linear .26s}
+.itempop.show{opacity:1;visibility:visible;transition:opacity .16s ease}
+.ipcard{position:relative;background:linear-gradient(180deg,#fff 0%,#fbf8f1 100%);border-radius:13px;padding:5px 5px 0;
+  box-shadow:0 14px 30px rgba(0,0,0,.44),0 3px 8px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.75)}
+.ipmain{transform:rotate(2deg);transform-origin:50% 60%;z-index:2}
+.ipmain.pop{animation:ipPop .5s cubic-bezier(.22,1.3,.36,1) both}
+@keyframes ipPop{0%{opacity:0;transform:scale(.7) rotate(-4deg)}62%{opacity:1;transform:scale(1.045) rotate(2.4deg)}100%{opacity:1;transform:scale(1) rotate(2deg)}}
+.ipmain.swapping{animation:ipSwap .2s ease-in both}
+@keyframes ipSwap{0%{opacity:1;transform:scale(1) rotate(2deg)}100%{opacity:0;transform:scale(.8) rotate(-4deg)}}
+.ipback{position:absolute;inset:0;z-index:1;opacity:0;filter:brightness(.95) saturate(.95);
+  transform:rotate(-5deg) translateY(9px) scale(.93);transform-origin:52% 62%;transition:opacity .24s ease}
+.ipback.show{opacity:1}
+.ipcard .ipphoto{position:relative;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#f2eee3}
+.ipcard .ipphoto img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ipcap{display:block;padding:5px 0 6px;text-align:center}
+.ipcap span{display:inline-block;max-width:100%;padding:2px 8px 3px;border-radius:999px;background:#151821;color:#fff;
+  font-family:var(--ko);font-weight:800;font-size:clamp(10px,2.75vw,12px);line-height:1.28;letter-spacing:-.01em;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ipbadge{position:absolute;top:10px;left:9px;z-index:3;display:inline-flex;align-items:center;justify-content:center;
+  height:23px;padding:0 8px;border-radius:999px;background:linear-gradient(180deg,#ff5f78,#dc2d4f);color:#fff;
+  font-family:Bebas,Nunito,var(--ko),sans-serif;font-weight:400;font-size:17px;letter-spacing:.6px;line-height:1;
+  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 4px 10px rgba(0,0,0,.34);transform:rotate(-6deg)}
+.ipbadge.single{background:linear-gradient(180deg,#4b93ea,#2163c4)}
+.ipbadge.price{background:linear-gradient(180deg,#22b583,#0c7d5a);font-size:16px}
+.ipbadge.bump{animation:ipBump .42s cubic-bezier(.22,1.4,.4,1) both}
+@keyframes ipBump{0%{transform:rotate(-6deg) scale(1)}45%{transform:rotate(-6deg) scale(1.28)}100%{transform:rotate(-6deg) scale(1)}}
+.ipmain.stamped .ipphoto img{filter:grayscale(.6) brightness(.7);transition:filter .25s ease}
+.ipstamp{position:absolute;left:50%;top:46%;z-index:4;transform:translate(-50%,-50%) rotate(-8deg);
+  display:flex;flex-direction:column;align-items:center;padding:5px 10px 6px;border-radius:12px;
+  background:rgba(18,20,26,.76);border:1.5px solid rgba(255,255,255,.7);color:#fff;text-align:center;
+  font-family:Nunito,var(--ko),sans-serif;font-weight:800;font-size:12.5px;line-height:1.15;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ipstamp .x{font-size:19px;line-height:1;margin-bottom:1px;color:#ffd166}
+.ipstamp.in{animation:stampIn .36s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(1.6)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+
 @keyframes rise{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
 
 @media (max-width:370px){
@@ -381,6 +419,20 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       <div class="shade" aria-hidden="true"></div>
     </div>
 
+    <!-- 🍌 floating photoreal item cards beside the clerk (milk · bag · payment) -->
+    <aside class="itempop" id="itemPop" aria-hidden="true">
+      <div class="ipcard ipback" id="ipBack">
+        <div class="ipphoto"><img id="ipBackImg" src="assets/img/rp_item_banana.jpg" alt="" decoding="async"></div>
+        <div class="ipcap"><span id="ipBackCap" lang="ko"></span></div>
+      </div>
+      <div class="ipcard ipmain" id="ipMain">
+        <span class="ipbadge" id="ipBadge" hidden>1+1</span>
+        <div class="ipphoto"><img id="ipImg" src="assets/img/rp_item_banana.jpg" alt="" decoding="async"></div>
+        <div class="ipstamp" id="ipStamp" hidden><span class="x" aria-hidden="true">✕</span><span id="ipStampTxt">No bag</span></div>
+        <div class="ipcap"><span id="ipCap" lang="ko">바나나우유</span></div>
+      </div>
+    </aside>
+
     <!-- top floating HUD -->
     <header class="hud-top">
       <div class="pill scene-pill" aria-live="polite">
@@ -410,7 +462,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
         <div class="wchips" aria-label="Day 01 phrases you will use">
           <span>🍌 <span lang="ko">바나나우유 1+1</span></span>
           <span>🛍️ <span lang="ko">봉투</span></span>
-          <span>💳 <span lang="ko">T-money 충전</span></span>
+          <span>💳 <span lang="ko">카드 결제</span></span>
         </div>
         <button class="startbtn" id="startBtn" type="button">
           <span class="play-ico" aria-hidden="true">▶</span>
@@ -518,13 +570,13 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 (function(){
   "use strict";
 
-  /* ── Scenario data (unchanged Day 01 dialogue: 바나나우유 1+1 · 봉투 · T-money 충전) ── */
+  /* ── Scenario data (mic version · beginner-friendly Day 01 dialogue: 바나나우유 1+1 · 봉투 · 카드 결제) ── */
   var SCENARIO = {
     1: {
-      staff: { ko: "안녕하세요! 이거 1+1 행사인데, 하나 더 가져오실래요?",
-               rom: "annyeonghaseyo! igeo won-peulleoseu-won haengsainde, hana deo gajyeoosillaeyo?",
-               en: "Hi! This is buy-1-get-1-free — want to grab one more?",
-               audio: "audio/rp_d01_s1.mp3" },
+      staff: { ko: "이게 1+1 행사인데, 하나 더 가져오세요.",
+               rom: "Ige won-peulleoseu-won haengsainde, hana deo gajyeo-oseyo.",
+               en: "This is buy-one-get-one-free, so grab one more!",
+               audio: "audio/rp_d01_mic_s1.mp3" },
       choices: [
         { id: "A", ko: "다른 맛으로 해도 돼요?", rom: "dareun maseuro haedo dwaeyo?",
           en: "Can I pick a different flavour?", audio: "audio/rp_d01_u1a.mp3",
@@ -542,8 +594,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       choices: [
         { id: "A", ko: "아니요, 괜찮아요.", rom: "aniyo, gwaenchanayo.",
           en: "No, I'm good.", audio: "audio/rp_d01_u2a.mp3",
-          reply: { ko: "네, 잘 챙기셨네요!", rom: "ne, jal chaeng-gisyeonne-yo!",
-                   en: "Nice, you're all set!", audio: "audio/rp_d01_s2a.mp3", joy: true } },
+          reply: { ko: "네, 알겠습니다!", rom: "Ne, algetseumnida!",
+                   en: "Okay, got it!", audio: "audio/rp_d01_mic_s2a.mp3", joy: true } },
         { id: "B", ko: "네, 하나 주세요.", rom: "ne, hana juseyo.",
           en: "Yes, one please.", audio: "audio/rp_d01_u2b.mp3",
           reply: { ko: "네, 100원 추가됩니다.", rom: "ne, baeg-won chugadoemnida.",
@@ -554,10 +606,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       staff: { ko: "결제는 어떻게 해 드릴까요?", rom: "gyeoljeneun eotteoke hae deurilkkayo?",
                en: "How would you like to pay?", audio: "audio/rp_d01_s3.mp3" },
       choices: [
-        { id: "A", ko: "카드요. 만 원 충전도 해 주세요.", rom: "kadeuyo. man won chungjeondo hae juseyo.",
-          en: "Card, and please top up 10,000 won.", audio: "audio/rp_d01_u3a.mp3",
-          reply: { ko: "네, T-money 카드 올려 주세요!", rom: "ne, timeoni kadeu ollyeo juseyo!",
-                   en: "Sure, please tap your T-money card!", audio: "audio/rp_d01_s3a.mp3" } },
+        { id: "A", ko: "카드요.", rom: "Kadeuyo.",
+          en: "Card, please.", audio: "audio/rp_d01_mic_c3a.mp3",
+          reply: { ko: "네, 카드 올려 주세요.", rom: "Ne, kadeu ollyeo juseyo.",
+                   en: "Okay, please tap your card.", audio: "audio/rp_d01_mic_s3a.mp3" } },
         { id: "B", ko: "현금으로 할게요.", rom: "hyeongeumeuro halgeyo.",
           en: "I'll pay with cash.", audio: "audio/rp_d01_u3b.mp3",
           reply: { ko: "네, 여기 거스름돈이랑 영수증이에요.", rom: "ne, yeogi geoseureumdonirang yeongsujeung-ieyo.",
@@ -814,13 +866,6 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     state.happy = on;
     lyHappy.classList.toggle("on", on);
   }
-  function pulseTurn(){
-    if (reduceMotion) return;
-    scene.classList.remove("pulse");
-    void scene.offsetWidth;
-    scene.classList.add("pulse");
-  }
-  scene.addEventListener("animationend", function(){ scene.classList.remove("pulse"); });
 
   /* random natural blink, never while smiling big or talking */
   var blinkTimer = null;
@@ -870,6 +915,103 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   }
   function hideEcho(){ echoChip.hidden = true; echoChip.classList.remove("playing", "blocked"); }
 
+  /* ── 🍌 floating photoreal item cards beside the clerk ── */
+  var itemPop = $("itemPop"), ipMain = $("ipMain"), ipImg = $("ipImg"), ipBadge = $("ipBadge"), ipCap = $("ipCap"),
+      ipBack = $("ipBack"), ipBackImg = $("ipBackImg"), ipBackCap = $("ipBackCap"),
+      ipStamp = $("ipStamp"), ipStampTxt = $("ipStampTxt");
+  var ITEM_SRC = {
+    banana: "assets/img/rp_item_banana.jpg",
+    flavors: "assets/img/rp_item_flavors.jpg",
+    bag: "assets/img/rp_item_bag.jpg",
+    reader: "assets/img/rp_item_reader.jpg",
+    tmoney: "assets/img/rp_item_tmoney.jpg",
+    receipt: "assets/img/rp_item_cash_receipt.jpg"
+  };
+  var ITEM_INFO = {
+    banana:  { cap: "바나나우유", badge: "1+1", badgeCls: "", alt: "바나나우유 두 병 — 1+1 행사" },
+    flavors: { cap: "딸기 · 초코 가능!", badge: "1+1", badgeCls: "", alt: "딸기우유와 초코우유" },
+    bag:     { cap: "봉투 · Bag", badge: "", badgeCls: "", alt: "편의점 비닐봉투" },
+    reader:  { cap: "결제 · Pay", badge: "", badgeCls: "", alt: "무선 결제 단말기" },
+    tmoney:  { cap: "카드 · Card", badge: "", badgeCls: "", alt: "카드 결제" },
+    receipt: { cap: "거스름돈 · 영수증", badge: "", badgeCls: "", alt: "거스름돈과 영수증" }
+  };
+  var item = { key: "", swapT: 0, hideT: 0 };
+
+  function itemBadge(txt, cls, bump){
+    if (!item.key) return;
+    if (txt){
+      ipBadge.hidden = false; ipBadge.textContent = txt;
+      ipBadge.className = "ipbadge" + (cls ? " " + cls : "");
+    } else {
+      ipBadge.hidden = true; ipBadge.textContent = ""; ipBadge.className = "ipbadge";
+    }
+    if (bump && txt){ void ipBadge.offsetWidth; ipBadge.classList.add("bump"); }
+  }
+  function itemShow(key, o){
+    o = o || {};
+    var info = ITEM_INFO[key];
+    if (!info || !ITEM_SRC[key]) return;
+    clearTimeout(item.swapT); clearTimeout(item.hideT);
+    var prev = item.key;
+    var badges = o.badge !== undefined ? o.badge : info.badge;
+    var badgeCls = o.badgeCls !== undefined ? o.badgeCls : info.badgeCls;
+    var cap = o.cap !== undefined ? o.cap : info.cap;
+
+    /* little 2-card fan: previous item peeks out behind (e.g. banana behind strawberry/chocolate) */
+    if (o.back && ITEM_SRC[o.back]){
+      ipBackImg.src = ITEM_SRC[o.back];
+      ipBackCap.textContent = o.backCap || (ITEM_INFO[o.back] && ITEM_INFO[o.back].cap) || "";
+      ipBack.classList.add("show");
+    } else {
+      ipBack.classList.remove("show");
+    }
+    ipStamp.hidden = true; ipStamp.classList.remove("in");
+    ipMain.classList.remove("stamped");
+
+    function paint(){
+      item.key = key;
+      ipImg.src = ITEM_SRC[key];
+      ipImg.alt = info.alt || "";
+      ipCap.textContent = cap;
+      itemBadge(badges, badgeCls, false);
+      ipMain.classList.remove("swapping");
+      ipMain.classList.remove("pop"); void ipMain.offsetWidth; ipMain.classList.add("pop");
+      itemPop.classList.add("show");
+      itemPop.setAttribute("aria-hidden", "false");
+    }
+
+    if (prev && prev !== key && itemPop.classList.contains("show")){
+      /* quick swap: old card tucks away, new one pops in its place */
+      ipMain.classList.remove("pop");
+      ipMain.classList.add("swapping");
+      item.swapT = setTimeout(paint, 200);
+    } else {
+      paint();
+    }
+  }
+  function itemNoBag(){
+    if (!item.key) return;
+    ipStampTxt.textContent = "No bag";
+    ipStamp.hidden = false;
+    ipStamp.classList.remove("in"); void ipStamp.offsetWidth; ipStamp.classList.add("in");
+    ipMain.classList.add("stamped");
+    clearTimeout(item.hideT);
+    item.hideT = setTimeout(itemHide, 1450);
+  }
+  function itemHide(){
+    clearTimeout(item.swapT); clearTimeout(item.hideT);
+    item.key = "";
+    itemPop.classList.remove("show");
+    itemPop.setAttribute("aria-hidden", "true");
+    ipMain.classList.remove("pop", "swapping", "stamped");
+    ipBack.classList.remove("show");
+    ipStamp.hidden = true; ipStamp.classList.remove("in");
+  }
+  /* warm the item photos once the page has settled so swaps are instant */
+  ["banana", "flavors", "bag", "reader", "tmoney", "receipt"].forEach(function(k){
+    var im = new Image(); im.src = ITEM_SRC[k];
+  });
+
   function logPush(who, line){
     state.log.push({ who: who, line: line });
     if (!drawer.hidden) renderDrawer();
@@ -907,7 +1049,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     var run = runId;
     state.turn = n; state.busy = true;
     setTurnPill(n + "/4");
-    pulseTurn();
+    if (n >= 4) itemHide();
     if (n > 1) setHappy(false);
     subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
     hideMicDock();
@@ -919,6 +1061,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     var line = SCENARIO[n].staff;
     showSub("clerk", line, "clerk");
     logPush("clerk", line);
+    /* photoreal item pop-ups beside the clerk, timed to each line */
+    if (n === 1) itemShow("banana");
+    else if (n === 2) itemShow("bag");
+    else if (n === 3) itemShow("reader");
     if (line.joy) setHappy(true);
     await playAudio(line.audio, "clerk");
     if (run !== runId) return;
@@ -959,6 +1105,12 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     var reply = c.reply;
     showSub("clerk", reply, "clerk");
     logPush("clerk", reply);
+    if (n === 1 && c.id === "A") itemShow("flavors", { back: "banana" });
+    else if (n === 1 && c.id === "B") itemBadge("1개", "single", true);
+    else if (n === 2 && c.id === "A") itemNoBag();
+    else if (n === 2 && c.id === "B") itemBadge("+100원", "price", true);
+    else if (n === 3 && c.id === "A") itemShow("tmoney");
+    else if (n === 3 && c.id === "B") itemShow("receipt");
     if (reply.joy) setHappy(true);
     await playAudio(reply.audio, "clerk");
     if (run !== runId) return;
@@ -971,6 +1123,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 
   function showCompletion(){
     state.busy = false; state.done = true;
+    itemHide();
     setTurnPill("4/4");
     setHappy(true);
     setMode("done");
@@ -1001,6 +1154,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     kickUnlock(SCENARIO[1].staff.audio);
     closeDrawer();
     hideMicDock();
+    itemHide();
     state = { turn: 1, busy: true, done: false, path: [], log: [], happy: false, mode: "play" };
     setHappy(false);
     setMode("play");
@@ -1014,6 +1168,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     runId++;
     stopAudioAll();
     hideMicDock();
+    itemHide();
     setHappy(false);
     state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
     setMode("welcome");
@@ -1082,7 +1237,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       B: ["네", "예", "응", "넵", "하나", "한 개", "한개", "주세요", "줘요", "필요", "봉투"]
     },
     3: {
-      A: ["카드", "충전", "만 원", "만원", "티머니"],
+      A: ["카드", "카드로", "카드요", "체크", "체크카드", "신용", "신용카드"],
       B: ["현금", "돈", "지폐", "만원짜리"]
     }
   };
@@ -1433,6 +1588,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   window.SEOUL_QUEST_ROLEPLAY = {
     player: player,
     getState: function(){ return state; },
+    getScenario: function(){ return SCENARIO; },
     getLip: function(){
       return {
         speaking: stage.dataset.speaking, mouth: stage.dataset.mouth, rms: lip.rms,
@@ -1456,7 +1612,22 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     micEval: micEval,
     micBest: micBest,
     micNorm: micNorm,
-    MIC_RULES: MIC_RULES
+    MIC_RULES: MIC_RULES,
+    getItem: function(){
+      var r = itemPop.getBoundingClientRect(), m = ipMain.getBoundingClientRect(), b = ipBack.getBoundingClientRect();
+      return {
+        key: item.key, shown: itemPop.classList.contains("show"),
+        badge: ipBadge.hidden ? null : ipBadge.textContent, badgeCls: ipBadge.className,
+        cap: ipCap.textContent, capLines: Math.round((ipCap.getBoundingClientRect().height - 5) / (parseFloat(getComputedStyle(ipCap).lineHeight) || 14)),
+        capOverflow: ipCap.scrollWidth > ipCap.clientWidth + 1,
+        src: ipImg.getAttribute("src"), alt: ipImg.alt, imgOk: !!(ipImg.complete && ipImg.naturalWidth > 0),
+        stamp: ipStamp.hidden ? null : ipStampTxt.textContent,
+        backShown: ipBack.classList.contains("show"), backSrc: ipBackImg.getAttribute("src"),
+        rect: { x: r.x, y: r.y, w: r.width, h: r.height },
+        mainRect: { x: m.x, y: m.y, w: m.width, h: m.height },
+        backRect: { x: b.x, y: b.y, w: b.width, h: b.height }
+      };
+    }
   };
 })();
 </script>

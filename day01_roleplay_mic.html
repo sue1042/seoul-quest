@@ -179,6 +179,15 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 .typingpill i:nth-child(3){animation-delay:.32s}
 @keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
 
+/* English instruction line right above the A/B choices */
+.choosehint{margin:0;padding:6px 11px;border-radius:14px;text-align:center;
+  background:rgba(12,15,21,.74);border:1px solid rgba(127,233,245,.5);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  color:#fff;font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:.1px;
+  box-shadow:0 8px 22px rgba(0,0,0,.32);animation:rise .2s ease both}
+.choosehint b{font-family:Bebas,sans-serif;font-weight:400;font-size:16px;line-height:1;color:var(--gold);letter-spacing:.6px;padding:0 1px}
+.choosehint .he{font-size:14.5px;line-height:1;vertical-align:-1px}
+
 /* choices */
 .choices{display:grid;gap:9px;animation:choicesUp .34s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes choicesUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
@@ -309,9 +318,9 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 .micwrap.listening .mic-orb::after{animation:micRing 1.5s ease-out .55s infinite}
 @keyframes micRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.15);opacity:0}}
 .mic-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
-.mic-main{display:flex;align-items:baseline;gap:5px;font-family:var(--ko);font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.mic-main small{font-family:Nunito,sans-serif;font-size:12px;font-weight:700;opacity:.9;letter-spacing:.1px}
-.mic-sub{font-family:var(--ko);font-size:11.5px;font-weight:700;opacity:.84;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic-main{display:flex;align-items:baseline;gap:5px;font-family:Nunito,var(--ko);font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.mic-main small{font-family:Nunito,var(--ko),sans-serif;font-size:11.5px;font-weight:700;opacity:.86;letter-spacing:.1px}
+.mic-sub{font-family:Nunito,var(--ko);font-size:11.5px;font-weight:700;opacity:.86;margin-top:2px;line-height:1.25;overflow-wrap:break-word}
 .micwrap.listening .micbtn{background:linear-gradient(180deg,#f2648a 0%,#c33763 100%);
   box-shadow:0 5px 0 #8a2347,0 12px 30px rgba(224,82,127,.5),0 0 0 3px rgba(255,255,255,.24);
   animation:micGlow 1.25s ease-in-out infinite}
@@ -397,7 +406,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
         <h1 lang="ko">서울 편의점</h1>
         <p class="hand">Your first Korean chat in Seoul</p>
         <p class="desc">Practice before your trip — or drop into a Seoul convenience store right from home.</p>
-        <p class="mictag"><span class="mic-emoji" aria-hidden="true">🎤</span><span>Speak out loud to the clerk — or tap an option anytime.</span></p>
+        <p class="mictag"><span class="mic-emoji" aria-hidden="true">🎤</span><span>Choose A or B and say it out loud to the clerk — or tap an option anytime.</span></p>
         <div class="wchips" aria-label="Day 01 phrases you will use">
           <span>🍌 <span lang="ko">바나나우유 1+1</span></span>
           <span>🛍️ <span lang="ko">봉투</span></span>
@@ -440,6 +449,9 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
         <span class="tapnote">🔊 탭해서 듣기 · tap ▶ to hear</span>
       </section>
 
+      <!-- English instruction line right above the A/B choices -->
+      <p class="choosehint" id="chooseHint" hidden>Choose <b>A</b> or <b>B</b>, then tap <span class="he" aria-hidden="true">🎤</span> and say it out loud!</p>
+
       <!-- choices -->
       <div class="choices" id="choices" hidden aria-label="뭐라고 할까요?"></div>
 
@@ -455,11 +467,11 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
           <p class="mheard" id="micMsgHeard" lang="ko" hidden></p>
           <button class="micretry" id="micRetry" type="button"><span aria-hidden="true">🎤</span> <span lang="ko">한 번 더 말하기</span> <small>Retry</small></button>
         </div>
-        <button class="micbtn" id="micBtn" type="button" aria-pressed="false" aria-label="마이크로 말하기 · Speak your answer">
+        <button class="micbtn" id="micBtn" type="button" aria-pressed="false" aria-label="Tap to Speak — say A or B in Korean, or tap a card above">
           <span class="mic-orb" aria-hidden="true"><span class="mic-orb-ico">🎤</span></span>
           <span class="mic-txt">
-            <span class="mic-main"><span id="micMainKo" lang="ko">말하기</span><small id="micMainEn">· Speak</small></span>
-            <span class="mic-sub" id="micSub" lang="ko">탭하고 말하면 알아들어요</span>
+            <span class="mic-main"><span id="micMainEn">Tap to Speak</span><small id="micMainKo" lang="ko">말하기</small></span>
+            <span class="mic-sub" id="micSub">Say A or B in Korean (or tap a card above)</span>
           </span>
         </button>
         <p class="micnote" id="micNote" hidden lang="ko">이 브라우저는 마이크 인식을 지원하지 않아요 — 위 버튼을 눌러 주세요</p>
@@ -566,7 +578,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       welcomeCard = $("welcomeCard"), startBtn = $("startBtn"),
       echoChip = $("echoChip"), echoKo = $("echoKo"), echoRom = $("echoRom"), echoEn = $("echoEn"),
       typingPill = $("typingPill"), subBox = $("subBox"), subWho = $("subWho"), subKo = $("subKo"),
-      subRom = $("subRom"), subEn = $("subEn"), subReplay = $("subReplay"), choicesEl = $("choices"),
+      subRom = $("subRom"), subEn = $("subEn"), subReplay = $("subReplay"), choicesEl = $("choices"), chooseHint = $("chooseHint"),
       doneCard = $("doneCard"), recapPills = $("recapPills"), replayBtn = $("replayBtn"),
       drawer = $("drawer"), drawerClose = $("drawerClose"), drawerReset = $("drawerReset"), histList = $("histList");
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -832,7 +844,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     welcomeCard.hidden = mode !== "welcome";
     doneCard.hidden = mode !== "done";
     if (mode !== "play"){
-      subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+      subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
       echoChip.hidden = true; typingPill.hidden = true;
       hideMicDock();
     }
@@ -882,6 +894,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       choicesEl.appendChild(btn);
     });
     choicesEl.hidden = false;
+    chooseHint.hidden = false;
     /* re-trigger the rise animation */
     choicesEl.style.animation = "none";
     void choicesEl.offsetWidth;
@@ -896,7 +909,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     setTurnPill(n + "/4");
     pulseTurn();
     if (n > 1) setHappy(false);
-    subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+    subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
     hideMicDock();
     typingPill.hidden = false;
     await wait(n === 1 ? 680 : 560);
@@ -928,7 +941,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     var c = SCENARIO[n].choices[i];
     state.busy = true;
     state.path.push({ turn: n, key: c.id, user: c, via: fromMic ? "mic" : "tap", heard: opt.heard || "" });
-    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
     if (fromMic) micCompact(); else hideMicDock();
     setHappy(false);
     showEcho(c);
@@ -992,7 +1005,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     setHappy(false);
     setMode("play");
     echoChip.hidden = true; typingPill.hidden = true; subBox.hidden = true;
-    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    choicesEl.hidden = true; choicesEl.innerHTML = ""; chooseHint.hidden = true;
     renderDrawer();
     clerkTurn(1);
   }
@@ -1149,10 +1162,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       micBtn.setAttribute("aria-disabled", "true");
       return;
     }
-    micMainKo.textContent = listening ? "듣고 있어요…" : "말하기";
-    micMainEn.textContent = listening ? "· Listening" : "· Speak";
-    micSub.textContent = listening ? "다시 탭하면 멈춰요" : "탭하고 말하면 알아들어요";
-    micBtn.setAttribute("aria-label", listening ? "듣고 있어요 · 탭해서 멈추기" : "마이크로 말하기 · Speak your answer");
+    micMainEn.textContent = listening ? "Listening… Say A or B" : "Tap to Speak";
+    micMainKo.textContent = listening ? "듣는 중" : "말하기";
+    micSub.textContent = listening ? "Tap again to stop" : "Say A or B in Korean (or tap a card above)";
+    micBtn.setAttribute("aria-label", listening ? "Listening… Say A or B — tap to stop" : "Tap to Speak — say A or B in Korean, or tap a card above");
   }
   function showMicChip(kind, label, text){
     micChip.hidden = false;
@@ -1188,8 +1201,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       micBtn.disabled = true;
       micBtn.setAttribute("aria-disabled", "true");
       micBtn.setAttribute("aria-pressed", "false");
-      micMainKo.textContent = "말하기"; micMainEn.textContent = "· Speak";
-      micSub.textContent = "마이크를 사용할 수 없어요";
+      micMainEn.textContent = "Tap to Speak"; micMainKo.textContent = "말하기";
+      micSub.textContent = "Microphone isn't available — tap a card above";
       micNote.textContent = MIC_NOTE_UNSUPPORTED;
       micNote.hidden = false;
     } else {

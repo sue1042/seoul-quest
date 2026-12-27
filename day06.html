@@ -6,6 +6,24 @@
 <meta name="theme-color" content="#fffcf5">
 <title>SEOUL QUEST · Day 06</title>
 <link rel="stylesheet" href="assets/app.css">
+<style>
+/* ✨ Day 06 only · Virtual Roleplay banner (replaces the Real Seoul Mission card in the same spot) */
+.rp-cta{position:relative;margin-top:22px;border:1px solid #e8cfd8;border-radius:16px;padding:20px 22px;background:linear-gradient(135deg,#fff6e5 0%,#fdf0f6 55%,#eef7f4 100%);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;overflow:hidden;box-shadow:0 6px 16px rgba(184,42,106,.07)}
+.rp-cta:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 14%,rgba(245,213,130,.38) 0,transparent 42%),radial-gradient(circle at 4% 100%,rgba(12,119,134,.09) 0,transparent 46%);pointer-events:none}
+.rp-cta-copy{position:relative;flex:1 1 320px;min-width:0}
+.rp-cta .eyebrow{display:block;margin-bottom:5px}
+.rp-cta h3{font-size:22px;font-weight:700;line-height:1.25;color:var(--ink);word-break:keep-all}
+.rp-cta p{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.rp-cta-btn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:14px 24px;min-height:48px;background:var(--teal);color:#fff;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #085a65;transition:transform .14s,box-shadow .14s,background .14s}
+.rp-cta-btn:hover{background:#0a6875}
+.rp-cta-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #085a65}
+@media(max-width:560px){
+  .rp-cta{padding:16px 15px;gap:13px;margin-top:18px}
+  .rp-cta h3{font-size:19px}
+  .rp-cta p{font-size:14px}
+  .rp-cta-btn{width:100%;font-size:16px;padding:13px 18px}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -14,11 +32,36 @@
     <div class="topr"><span class="progress-chip"><span class="dot"></span><span id="progress">0/3 games</span></span></div>
   </header>
   <main id="app"></main>
-  <noscript><p style="padding:24px">SEOUL QUEST Day 06 needs JavaScript to run the games.</p></noscript>
+  <noscript><p style="padding:24px">SEOUL QUEST Day 05 needs JavaScript to run the games.</p></noscript>
   <nav class="daynav" aria-label="Day navigation"><a href="day05.html">← Prev Day</a><a class="next" href="day07.html">Next Day →</a></nav>
   <footer class="foot"><span>SEOUL QUEST · Companion to Day 06</span><span>Audio: Korean AI voice · device voice fallback</span></footer>
 </div>
 <script src="assets/day06.js"></script>
+<script>
+/* Day 06 page only: clear the Real Seoul Mission list so assets/app.js does not build that section here. */
+if (window.SEOUL_QUEST) window.SEOUL_QUEST.missions = [];
+</script>
 <script src="assets/app.js"></script>
+<script>
+/* Day 06 page only: put the Virtual Roleplay banner in the exact spot the mission card used to fill (end of the home screen). */
+(function () {
+  var app = document.getElementById("app");
+  if (!app) return;
+  var card = '<section class="rp-cta" id="rpCta" aria-label="Virtual Roleplay — Day 06 Yeouido Han River cruise ticket booth chat">'
+    + '<div class="rp-cta-copy">'
+    + '<div class="eyebrow">LIVE VOICE ROLEPLAY · DAY 06</div>'
+    + '<h3>🚢 Try Real Han River Cruise Chat!</h3>'
+    + '<p>Check tickets, pick adult &amp; child seats, show your passport &amp; enjoy the night view!</p>'
+    + '</div>'
+    + '<a class="rp-cta-btn" href="./day06_roleplay_mic.html">Start Chat →</a>'
+    + '</section>';
+  function placeBanner() {
+    if (!app.querySelector(".done-note") || app.querySelector("#rpCta")) return;
+    app.insertAdjacentHTML("beforeend", card);
+  }
+  new MutationObserver(placeBanner).observe(app, { childList: true });
+  placeBanner();
+})();
+</script>
 </body>
 </html>

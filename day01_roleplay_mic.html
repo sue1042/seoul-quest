@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<title>SEOUL QUEST · Day 01 · 편의점 상황극 🎤 마이크 Roleplay</title>
+<meta name="description" content="A photorealistic first-person convenience store roleplay in Seoul — a 4-turn branching Korean conversation with real audio, live lip-sync and live Korean microphone speech recognition (ko-KR): speak your reply out loud to the clerk, or tap an option anytime.">
+<link rel="preload" as="image" href="assets/img/rp_gs25_idle.jpg">
+<style>
+/* SEOUL QUEST · Day 01 roleplay — live first-person POV stage (standalone page) */
+@font-face{font-family:Nunito;src:url("assets/fonts/nunito-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url("assets/fonts/nunito-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url("assets/fonts/caveat-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Bebas;src:url("assets/fonts/bebas-400.ttf") format("truetype");font-display:swap}
+:root{
+  --teal:#0e7c8c;--teal-l:#7fe9f5;--teal-b:#12a0b3;--teal-d:#064e59;
+  --pink:#e0527f;--pink-d:#b23a63;--gold:#ffd166;
+  --ink:#14161c;--white:#fff;
+  --glass:rgba(12,15,21,.60);--stroke:rgba(255,255,255,.17);
+  --ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0d11}
+body{
+  color:var(--white);font-family:Nunito,var(--ko);line-height:1.45;font-size:16px;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal-l);outline-offset:3px}
+
+/* ── phone frame ── */
+.phone{
+  position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;
+  overflow:hidden;background:#14161b;isolation:isolate;
+}
+@media (min-width:560px){
+  body{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(900px 620px at 50% 8%,#242a35 0%,#0b0d11 72%)}
+  .phone{height:min(calc(100dvh - 32px),940px);border-radius:32px;
+    box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09)}
+}
+
+/* ── stage & image layers ── */
+.stage{position:absolute;inset:0;overflow:hidden;background:#1a1d24}
+.scene{position:absolute;inset:0;transform-origin:50% 46%;will-change:transform}
+.scene.pulse{animation:turnPulse 1.05s cubic-bezier(.22,.8,.3,1) both}
+@keyframes turnPulse{0%{transform:scale(1.05) translateY(5px)}100%{transform:scale(1) translateY(0)}}
+.inner{position:absolute;inset:0;transform-origin:50% 62%;animation:breathe 5.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.009) translateY(-3px)}}
+.shots{position:absolute;inset:0;transform-origin:50% 72%;will-change:transform}
+.stage[data-speaking="true"] .shots{animation:speakBob .46s ease-in-out infinite}
+@keyframes speakBob{0%,100%{transform:translateY(0) scale(1.004)}50%{transform:translateY(-4px) scale(1.015)}}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+.shot.idle{z-index:1}
+.shot.blink{z-index:2;opacity:0;transition:opacity .05s linear}
+.shot.blink.on{opacity:1}
+.shot.happy{z-index:3;opacity:0;transition:opacity .3s ease}
+.shot.happy.on{opacity:1}
+.shot.talk{z-index:4;opacity:0;transition:opacity 60ms linear}
+.shot.talk.on{opacity:1}
+.shade{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,10,14,.58) 0%,rgba(8,10,14,.16) 12%,rgba(8,10,14,0) 24%,
+      rgba(8,10,14,0) 54%,rgba(8,10,14,.34) 72%,rgba(8,10,14,.78) 100%);
+}
+
+/* ── top HUD ── */
+.hud-top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:7px;
+  padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+.pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;
+  background:rgba(12,16,22,.60);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid var(--stroke);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.1px;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.scene-pill .live{flex:none;width:8px;height:8px;border-radius:50%;background:#37e0a1;
+  box-shadow:0 0 0 4px rgba(55,224,161,.22);animation:live 1.9s ease-in-out infinite}
+@keyframes live{0%,100%{box-shadow:0 0 0 3px rgba(55,224,161,.24)}50%{box-shadow:0 0 0 6px rgba(55,224,161,.04)}}
+.scene-pill .sep{opacity:.55;margin:0 -2px}
+.scene-pill b{font-family:Bebas,sans-serif;font-weight:400;font-size:19px;letter-spacing:.7px;color:var(--teal-l);line-height:1}
+.spacer{flex:1}
+button.pill{cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+button.pill:active{transform:scale(.93)}
+.pill.hintbtn{padding:0 11px 0 10px}
+.pill.hintbtn .bulb{font-size:14px;line-height:1}
+.pill.hintbtn small{font-size:9.5px;font-weight:700;opacity:.74;margin-left:1px;letter-spacing:.1px}
+.pill.hintbtn[aria-pressed="true"]{background:rgba(14,124,140,.94);border-color:rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 3px rgba(127,233,245,.22)}
+.pill.icon{width:38px;padding:0;justify-content:center;font-size:17px;line-height:1}
+
+/* ── bottom HUD ── */
+.hud-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;gap:9px;
+  padding:0 11px calc(13px + env(safe-area-inset-bottom));pointer-events:none}
+.hud-bottom > *{pointer-events:auto}
+.glass{background:var(--glass);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid var(--stroke);border-radius:22px;color:#fff;
+  box-shadow:0 16px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13)}
+
+/* welcome */
+.welcome{padding:13px 13px 12px;animation:rise .55s cubic-bezier(.2,.9,.3,1.05) both}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal-l);margin:0}
+.welcome h1{font-family:var(--ko);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.12;margin:3px 0 0;color:#fff}
+.welcome .hand{font-family:Caveat,cursive;font-weight:700;font-size:21px;color:#ffb3c9;line-height:1.1;margin:0 0 4px}
+.welcome .desc{font-size:13px;line-height:1.42;color:rgba(255,255,255,.88);margin:0 0 8px}
+.wchips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.wchips span{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff}
+.startbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#14a8bc,#0b7a8c);color:#fff;font-weight:700;font-size:18px;padding:8px 14px;
+  box-shadow:0 5px 0 var(--teal-d),0 14px 26px rgba(0,0,0,.36);transition:transform .12s,box-shadow .12s,filter .15s}
+.startbtn:hover{filter:brightness(1.07)}
+.startbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal-d)}
+.startbtn .play-ico{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;padding-left:2px}
+.startbtn small{font-size:11.5px;font-weight:700;opacity:.88}
+.wtip{margin:7px 0 0;font-size:11px;color:rgba(255,255,255,.66);text-align:center;line-height:1.35}
+
+/* subtitle box */
+.sub{padding:11px 13px 12px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:rise .3s cubic-bezier(.2,.9,.3,1.05) both}
+.sub .shead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sub .who{font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--teal-l);text-transform:uppercase}
+.sub .eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px;opacity:.3;transition:opacity .2s}
+.sub.playing .eq{opacity:1}
+.sub .eq i{display:block;width:3px;border-radius:2px;background:var(--teal-l);height:14px;transform-origin:bottom;transform:scaleY(.3)}
+.sub.playing .eq i{animation:eq .68s ease-in-out infinite}
+.sub .eq i:nth-child(1){height:7px}
+.sub .eq i:nth-child(2){height:14px;animation-delay:-.28s}
+.sub .eq i:nth-child(3){height:10px;animation-delay:-.5s}
+.sub .eq i:nth-child(4){height:12px;animation-delay:-.12s}
+@keyframes eq{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
+.sub .replay{flex:none;margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(127,233,245,.62);
+  background:rgba(127,233,245,.12);color:var(--teal-l);display:grid;place-items:center;font-size:10.5px;padding:0 0 0 2px;line-height:1;
+  cursor:pointer;transition:transform .1s,background .15s,color .15s,border-color .15s}
+.sub .replay:hover{background:rgba(127,233,245,.22)}
+.sub .replay:active{transform:scale(.9)}
+.sub.playing .replay{background:var(--teal-b);border-color:var(--teal-b);color:#fff}
+.sub.blocked .replay{border-color:var(--gold);color:var(--gold);animation:ring 1.15s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.5)}50%{box-shadow:0 0 0 7px rgba(255,209,102,0)}}
+.sub .ko{font-family:var(--ko);font-size:22px;font-weight:800;line-height:1.34;margin:0;color:#fff;letter-spacing:-.015em;
+  word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.sub .rom{display:none;font-size:13px;font-weight:700;color:var(--teal-l);margin:5px 0 0;line-height:1.35;overflow-wrap:anywhere}
+.sub .en{display:none;font-size:12.5px;color:rgba(255,255,255,.76);margin:2px 0 0;line-height:1.35}
+body.hints .hint{display:block}
+.sub .tapnote{display:none;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--gold)}
+.sub.blocked .tapnote{display:inline-block;animation:blink 1.15s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* user echo chip */
+.echo{display:flex;align-items:center;gap:9px;align-self:flex-end;max-width:94%;padding:8px 13px 8px 11px;
+  border-radius:18px 18px 7px 18px;background:rgba(224,82,127,.94);border:1px solid rgba(255,255,255,.28);color:#fff;
+  box-shadow:0 10px 24px rgba(0,0,0,.34);font-size:14.5px;font-weight:700;cursor:pointer;text-align:left;
+  animation:echoIn .3s cubic-bezier(.2,.9,.3,1.18) both;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.echo:active{transform:scale(.97)}
+.echo .elabel{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.9px;padding:3px 7px;border-radius:999px;
+  background:rgba(255,255,255,.22);line-height:1.2}
+.echo .etext{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.echo .eko{word-break:keep-all;overflow-wrap:anywhere}
+.echo .erom{display:none;font-size:11.5px;font-weight:700;opacity:.9;margin-top:1px}
+.echo .een{display:none;font-size:11px;font-weight:600;opacity:.86}
+body.hints .echo .erom,body.hints .echo .een{display:block}
+.echo .eq{flex:none;display:inline-flex;align-items:flex-end;gap:2.5px;height:14px;opacity:.45}
+.echo.playing .eq{opacity:1}
+.echo .eq i{display:block;width:3px;border-radius:2px;background:#fff;height:14px;transform-origin:bottom;transform:scaleY(.3)}
+.echo.playing .eq i{animation:eq .68s ease-in-out infinite}
+.echo .eq i:nth-child(1){height:7px}
+.echo .eq i:nth-child(2){height:14px;animation-delay:-.28s}
+.echo .eq i:nth-child(3){height:10px;animation-delay:-.5s}
+.echo.blocked{border-color:var(--gold);animation:ring 1.15s ease-in-out infinite}
+.echo .etap{display:none;font-size:11px;font-weight:700;color:var(--gold)}
+.echo.blocked .etap{display:inline}
+@keyframes echoIn{0%{opacity:0;transform:translateY(10px) scale(.94)}100%{opacity:1;transform:none}}
+
+/* typing pill */
+.typingpill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;
+  background:rgba(12,15,21,.64);border:1px solid var(--stroke);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--teal-l);box-shadow:0 8px 22px rgba(0,0,0,.32);
+  animation:rise .25s ease both}
+.typingpill i{width:6px;height:6px;border-radius:50%;background:var(--teal-l);animation:tdot 1s infinite}
+.typingpill i:nth-child(2){animation-delay:.16s}
+.typingpill i:nth-child(3){animation-delay:.32s}
+@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+/* choices */
+.choices{display:grid;gap:9px;animation:choicesUp .34s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes choicesUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.choice{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:58px;padding:9px 12px 9px 10px;
+  border-radius:17px;background:rgba(255,255,255,.95);border:1.5px solid rgba(255,255,255,.95);color:var(--ink);
+  box-shadow:0 4px 0 rgba(0,0,0,.3),0 14px 28px rgba(0,0,0,.32);transition:transform .1s,box-shadow .1s,background .15s}
+.choice:hover{background:#fff}
+.choice:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.28)}
+.choice .ckey{flex:none;width:34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;font-family:Bebas,sans-serif;
+  font-size:22px;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);letter-spacing:.5px}
+.choice:nth-child(2) .ckey{background:var(--pink)}
+.choice .ctext{flex:1;min-width:0;display:flex;flex-direction:column}
+.choice .cko{font-family:var(--ko);font-size:18px;font-weight:800;line-height:1.28;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.choice .crom{display:none;font-size:12px;font-weight:700;color:var(--teal);margin-top:2px;line-height:1.3;overflow-wrap:anywhere}
+.choice .cen{display:none;font-size:12px;color:#5b606b;line-height:1.3}
+.choice .cspeak{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:10px;padding-left:2px}
+.choice:nth-child(2) .cspeak{background:var(--pink)}
+
+/* completion card */
+.done{padding:13px 14px 12px;text-align:center;max-height:68vh;max-height:68dvh;overflow:auto;animation:rise .5s cubic-bezier(.2,.9,.3,1.05) both}
+.done h2{font-family:Bebas,sans-serif;font-weight:400;font-size:37px;line-height:.95;letter-spacing:.6px;margin:4px 0 0;color:#fff}
+.done .hand{font-family:Caveat,cursive;font-weight:700;font-size:21px;color:#ffb3c9;line-height:1.1;margin:0 0 7px}
+.dstats{display:flex;gap:7px;margin:0 0 8px}
+.dstat{flex:1;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:6px 6px 5px}
+.dstat b{display:block;font-family:Bebas,sans-serif;font-weight:400;font-size:28px;line-height:1;color:var(--teal-l)}
+.dstat > span{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.82);line-height:1.3;margin-top:2px;white-space:nowrap}
+.dstat > span > span{display:inline}
+.dlabel{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,.68);margin:0 0 5px;text-align:left}
+.rpills{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+.rpill{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14px;
+  transition:background .15s,border-color .15s,transform .1s}
+.rpill:active{transform:scale(.985)}
+.rpill .rn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--pink);font:400 13px/20px Bebas,sans-serif;text-align:center}
+.rpill .rko{flex:1;min-width:0;font-family:var(--ko);word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.rpill .rpico{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:9px;padding-left:2px}
+.rpill.playing{background:rgba(18,160,179,.85);border-color:var(--teal-l)}
+.ractions{display:grid;gap:8px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:15px;
+  background:linear-gradient(180deg,#14a8bc,#0b7a8c);color:#fff;font-weight:700;font-size:17px;padding:9px 14px;
+  box-shadow:0 4px 0 var(--teal-d),0 12px 22px rgba(0,0,0,.32);transition:transform .12s,box-shadow .12s}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-d)}
+.primary small{font-size:11.5px;font-weight:700;opacity:.86}
+.outline{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14.5px;
+  text-decoration:none;transition:background .15s}
+.outline:hover{background:rgba(255,255,255,.16)}
+.dnote{margin:7px 0 0;font-size:11px;color:rgba(255,255,255,.62);line-height:1.4}
+
+/* history drawer */
+.drawer{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;background:rgba(8,10,14,.76);
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);color:#fff;
+  animation:fadeIn .22s ease both}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 11px;border-bottom:1px solid rgba(255,255,255,.13)}
+.drawer-head h3{margin:0;font-size:17px;font-weight:700}
+.drawer-head small{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--teal-l);text-transform:uppercase}
+.drawer-head .close{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.1);color:#fff;font-size:17px;display:grid;place-items:center}
+.hist{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch}
+.hempty{margin:24px 4px;font-size:14px;color:rgba(255,255,255,.7);line-height:1.5;text-align:center}
+.hitem{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:16px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.11)}
+.hitem.user{background:rgba(224,82,127,.22);border-color:rgba(224,82,127,.42)}
+.hitem .hwho{flex:none;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(127,233,245,.18);color:var(--teal-l);line-height:1.2}
+.hitem.user .hwho{background:rgba(255,255,255,.22);color:#ffd0df}
+.hitem .htext{flex:1;min-width:0}
+.hitem .hko{font-family:var(--ko);margin:0;font-size:15.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.hitem .hrom{display:none;margin:4px 0 0;font-size:12px;font-weight:700;color:var(--teal-l);line-height:1.3}
+.hitem .hen{display:none;margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.74);line-height:1.3}
+.hitem .hplay{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(127,233,245,.6);background:rgba(127,233,245,.12);
+  color:var(--teal-l);display:grid;place-items:center;font-size:10.5px;padding:0 0 0 2px;transition:transform .1s,background .15s}
+.hitem .hplay:active{transform:scale(.9)}
+.hitem .hplay.playing{background:var(--teal-b);border-color:var(--teal-b);color:#fff}
+.drawer-foot{padding:11px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.13);display:flex;gap:8px}
+.drawer-foot .outline{min-height:46px}
+
+/* ── 🎤 microphone version: header pill + welcome tagline ── */
+.scene-pill{gap:6px;padding:0 11px;font-size:13px}
+.scene-pill .micword{font-weight:800;color:var(--gold)}
+.scene-pill b{margin-left:1px}
+.welcome .mictag{display:flex;align-items:flex-start;gap:6px;margin:0 0 9px;padding:6px 10px;border-radius:12px;
+  background:rgba(127,233,245,.14);border:1px solid rgba(127,233,245,.42);color:#d4f8ff;
+  font-size:12px;font-weight:700;line-height:1.35;text-align:left}
+.welcome .mictag .mic-emoji{flex:none;font-size:13px;line-height:1.25}
+
+/* ── 🎤 microphone dock (shown together with the A/B choices) ── */
+.micwrap{display:flex;flex-direction:column;gap:7px;animation:choicesUp .34s cubic-bezier(.2,.9,.3,1.1) both}
+.micwrap.compact .micbtn,.micwrap.compact .micnote,.micwrap.compact .micmsg{display:none}
+.mic-chip{display:flex;align-items:center;gap:7px;align-self:stretch;width:100%;padding:8px 12px;border-radius:14px;
+  background:rgba(12,15,21,.76);border:1px solid rgba(127,233,245,.5);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  color:#fff;font-family:var(--ko);font-size:14px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.32);animation:rise .2s ease both}
+.mic-chip .mclabel{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:var(--teal-l);white-space:nowrap}
+.mic-chip .mctext{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.mic-chip .mcdots{flex:none;display:inline-flex;align-items:center;gap:3px;height:14px}
+.mic-chip .mcdots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--teal-l);animation:tdot 1s infinite}
+.mic-chip .mcdots i:nth-child(2){animation-delay:.16s}
+.mic-chip .mcdots i:nth-child(3){animation-delay:.32s}
+.mic-chip.ok{border-color:rgba(55,224,161,.62);background:rgba(9,36,27,.8)}
+.mic-chip.ok .mclabel{color:#8ff3c9}
+.mic-chip.ok .mctext{color:#eafff6}
+.mic-chip.ok .mcdots{display:none}
+.micmsg{padding:10px 12px 11px;border-radius:16px;background:rgba(38,30,10,.86);border:1px solid rgba(255,209,102,.55);color:#fff;
+  font-family:var(--ko);box-shadow:0 12px 28px rgba(0,0,0,.34);animation:rise .22s ease both}
+.micmsg .mmain{margin:0;font-size:13.5px;font-weight:800;line-height:1.4;color:#ffe7a8;word-break:keep-all;overflow-wrap:anywhere}
+.micmsg .mheard{margin:5px 0 0;font-size:12.5px;font-weight:700;line-height:1.4;color:rgba(255,255,255,.92);word-break:keep-all;overflow-wrap:anywhere}
+.micmsg .mheard b{color:#fff}
+.micretry{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-family:var(--ko);font-size:13px;font-weight:800;
+  transition:transform .1s,background .15s}
+.micretry:hover{background:rgba(255,255,255,.22)}
+.micretry:active{transform:scale(.96)}
+.micretry small{font-family:Nunito,sans-serif;font-size:11px;font-weight:700;opacity:.85}
+.micbtn{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:8px 15px 8px 10px;
+  border:0;border-radius:18px;color:#fff;text-align:left;
+  background:linear-gradient(180deg,#1cb2c7 0%,#0c7b8e 100%);
+  box-shadow:0 5px 0 var(--teal-d),0 14px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .1s,box-shadow .1s,filter .15s,background .2s}
+.micbtn:hover{filter:brightness(1.07)}
+.micbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal-d),0 8px 16px rgba(0,0,0,.3)}
+.micbtn:disabled{cursor:not-allowed;filter:grayscale(.7) brightness(.68);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.mic-orb{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42);font-size:20px;line-height:1}
+.mic-orb-ico{position:relative;z-index:1;display:block;transform:translateY(-1px)}
+.mic-orb::before,.mic-orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ffd7e3;opacity:0;pointer-events:none}
+.micwrap.listening .mic-orb::before{animation:micRing 1.5s ease-out infinite}
+.micwrap.listening .mic-orb::after{animation:micRing 1.5s ease-out .55s infinite}
+@keyframes micRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.15);opacity:0}}
+.mic-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.mic-main{display:flex;align-items:baseline;gap:5px;font-family:var(--ko);font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.mic-main small{font-family:Nunito,sans-serif;font-size:12px;font-weight:700;opacity:.9;letter-spacing:.1px}
+.mic-sub{font-family:var(--ko);font-size:11.5px;font-weight:700;opacity:.84;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.micwrap.listening .micbtn{background:linear-gradient(180deg,#f2648a 0%,#c33763 100%);
+  box-shadow:0 5px 0 #8a2347,0 12px 30px rgba(224,82,127,.5),0 0 0 3px rgba(255,255,255,.24);
+  animation:micGlow 1.25s ease-in-out infinite}
+@keyframes micGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+.micwrap.listening .micnote{display:none}
+.micnote{margin:0;padding:0 4px;text-align:center;font-family:var(--ko);font-size:11.5px;font-weight:700;line-height:1.4;
+  color:#ffe7a8;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* matched choice highlight */
+.choice.matched{background:#fff;border-color:#37e0a1;z-index:1;
+  box-shadow:0 0 0 3px rgba(55,224,161,.6),0 4px 0 rgba(0,0,0,.3),0 14px 28px rgba(0,0,0,.32);
+  animation:matchPop .6s cubic-bezier(.2,.9,.3,1.2) both}
+.choice.matched .ckey{background:#0d9b68}
+.choice.dimmed{opacity:.5;filter:saturate(.55)}
+@keyframes matchPop{0%{transform:scale(.985)}55%{transform:scale(1.03)}100%{transform:scale(1.015)}}
+
+@keyframes rise{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
+
+@media (max-width:370px){
+  .welcome h1{font-size:25px}
+  .welcome .desc{font-size:12.5px}
+  .sub .ko{font-size:20px}
+  .choice .cko{font-size:16.5px}
+  .pill.hintbtn small{display:none}
+}
+@media (max-width:430px){
+  .pill.hintbtn small{display:none}
+  .scene-pill{gap:5px;padding:0 10px;font-size:12.5px}
+}
+@media (max-width:340px){
+  .scene-pill{gap:4px;padding:0 8px;font-size:11.5px}
+  .scene-pill b{font-size:16px}
+  .mic-main{font-size:16.5px}
+}
+@media (max-height:720px){
+  .welcome{padding:12px 14px}
+  .welcome .desc{margin-bottom:8px}
+  .wchips{margin-bottom:9px}
+  .done h2{font-size:34px}
+  .done{max-height:74dvh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="stage" id="stage" data-mode="welcome" data-speaking="false" data-mouth="closed">
+    <div class="scene" id="scene">
+      <div class="inner" id="inner">
+        <div class="shots" id="shots">
+          <img class="shot idle" id="lyIdle" src="assets/img/rp_gs25_idle.jpg" alt="First-person view of a friendly young Korean convenience store clerk smiling at the checkout counter in Seoul" decoding="async" fetchpriority="high">
+          <img class="shot blink" id="lyBlink" src="assets/img/rp_gs25_blink.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot happy" id="lyHappy" src="assets/img/rp_gs25_happy.jpg" alt="" aria-hidden="true" decoding="async">
+          <img class="shot talk" id="lyTalk" src="assets/img/rp_gs25_talk.jpg" alt="" aria-hidden="true" decoding="async">
+        </div>
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+    </div>
+
+    <!-- top floating HUD -->
+    <header class="hud-top">
+      <div class="pill scene-pill" aria-live="polite">
+        <span class="live" aria-hidden="true"></span>
+        <span lang="ko">서울 편의점</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="micword" lang="ko">마이크</span>
+        <b id="turnPill">1/4</b>
+      </div>
+      <span class="spacer"></span>
+      <button class="pill hintbtn" id="hintBtn" type="button" aria-pressed="false" aria-label="Hint: show romanization and English">
+        <span class="bulb" aria-hidden="true">💡</span><span>Hint</span><small>로마자 + EN</small>
+      </button>
+      <button class="pill icon" id="histBtn" type="button" aria-label="대화 기록 · Conversation history" title="대화 기록">↺</button>
+    </header>
+
+    <!-- bottom HUD -->
+    <div class="hud-bottom" id="hudBottom">
+
+      <!-- welcome -->
+      <section class="glass welcome" id="welcomeCard" aria-label="Day 01 convenience store roleplay">
+        <p class="eyebrow">SEOUL QUEST · DAY 01 · <span lang="ko">편의점 상황극</span></p>
+        <h1 lang="ko">서울 편의점</h1>
+        <p class="hand">Your first Korean chat in Seoul</p>
+        <p class="desc">Practice before your trip — or drop into a Seoul convenience store right from home.</p>
+        <p class="mictag"><span class="mic-emoji" aria-hidden="true">🎤</span><span>Speak out loud to the clerk — or tap an option anytime.</span></p>
+        <div class="wchips" aria-label="Day 01 phrases you will use">
+          <span>🍌 <span lang="ko">바나나우유 1+1</span></span>
+          <span>🛍️ <span lang="ko">봉투</span></span>
+          <span>💳 <span lang="ko">T-money 충전</span></span>
+        </div>
+        <button class="startbtn" id="startBtn" type="button">
+          <span class="play-ico" aria-hidden="true">▶</span>
+          <span lang="ko">들어가기</span><small>· Start</small>
+        </button>
+        <p class="wtip">소리를 켜고 들어 보세요 🔊 · Tap ▶ on any line to hear it again</p>
+      </section>
+
+      <!-- your spoken echo chip -->
+      <button class="echo" id="echoChip" type="button" hidden aria-label="내가 한 말 다시 듣기">
+        <span class="elabel" lang="ko">나</span>
+        <span class="etext">
+          <span class="eko" id="echoKo" lang="ko"></span>
+          <span class="erom" id="echoRom"></span>
+          <span class="een" id="echoEn"></span>
+        </span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="etap">🔊 탭</span>
+      </button>
+
+      <!-- clerk typing -->
+      <div class="typingpill" id="typingPill" hidden role="status" aria-label="점원이 말하는 중">
+        <span lang="ko">점원</span><i></i><i></i><i></i>
+      </div>
+
+      <!-- clerk subtitle box -->
+      <section class="glass sub" id="subBox" hidden aria-live="polite">
+        <div class="shead">
+          <span class="who" id="subWho">점원 · CLERK</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button class="replay" id="subReplay" type="button" aria-label="Replay this line">▶</button>
+        </div>
+        <p class="ko" id="subKo" lang="ko"></p>
+        <p class="rom hint" id="subRom"></p>
+        <p class="en hint" id="subEn"></p>
+        <span class="tapnote">🔊 탭해서 듣기 · tap ▶ to hear</span>
+      </section>
+
+      <!-- choices -->
+      <div class="choices" id="choices" hidden aria-label="뭐라고 할까요?"></div>
+
+      <!-- 🎤 microphone dock (shown together with the A/B choices) -->
+      <div class="micwrap" id="micWrap" hidden>
+        <div class="mic-chip" id="micChip" hidden>
+          <span class="mclabel" id="micChipLabel">듣는 중…</span>
+          <span class="mctext" id="micChipText" lang="ko"></span>
+          <span class="mcdots" id="micDots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="micmsg" id="micMsg" hidden role="alert">
+          <p class="mmain" id="micMsgMain" lang="ko"></p>
+          <p class="mheard" id="micMsgHeard" lang="ko" hidden></p>
+          <button class="micretry" id="micRetry" type="button"><span aria-hidden="true">🎤</span> <span lang="ko">한 번 더 말하기</span> <small>Retry</small></button>
+        </div>
+        <button class="micbtn" id="micBtn" type="button" aria-pressed="false" aria-label="마이크로 말하기 · Speak your answer">
+          <span class="mic-orb" aria-hidden="true"><span class="mic-orb-ico">🎤</span></span>
+          <span class="mic-txt">
+            <span class="mic-main"><span id="micMainKo" lang="ko">말하기</span><small id="micMainEn">· Speak</small></span>
+            <span class="mic-sub" id="micSub" lang="ko">탭하고 말하면 알아들어요</span>
+          </span>
+        </button>
+        <p class="micnote" id="micNote" hidden lang="ko">이 브라우저는 마이크 인식을 지원하지 않아요 — 위 버튼을 눌러 주세요</p>
+      </div>
+
+      <!-- completion -->
+      <section class="glass done" id="doneCard" hidden aria-live="polite">
+        <p class="eyebrow">ROLEPLAY COMPLETE · <span lang="ko">상황극 완료</span></p>
+        <h2>NICE SHOPPING!</h2>
+        <p class="hand">You did the whole run in Korean!</p>
+        <div class="dstats">
+          <div class="dstat"><b id="statTurns">4/4</b><span>turns · <span lang="ko">턴</span></span></div>
+          <div class="dstat"><b id="statPhrases">3</b><span>phrases spoken · <span lang="ko">표현</span></span></div>
+        </div>
+        <p class="dlabel"><span lang="ko">내가 한 말</span> · You said — tap to replay</p>
+        <div class="rpills" id="recapPills"></div>
+        <div class="ractions">
+          <button class="primary" id="replayBtn" type="button"><span aria-hidden="true">🔄</span> <span lang="ko">다시 해 보기</span> <small>Replay</small></button>
+          <a class="outline" href="day01.html"><span lang="ko">← Day 01로 돌아가기</span></a>
+        </div>
+        <p class="dnote">Practice before your trip, or just dream of Seoul from home 🌙</p>
+      </section>
+    </div>
+
+    <!-- history drawer -->
+    <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="대화 기록">
+      <div class="drawer-head">
+        <div>
+          <small>HISTORY</small>
+          <h3 lang="ko">대화 기록</h3>
+        </div>
+        <button class="close" id="drawerClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="hist" id="histList"></div>
+      <div class="drawer-foot">
+        <button class="outline" id="drawerReset" type="button"><span lang="ko">↺ 처음부터 다시</span></button>
+      </div>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">This roleplay needs JavaScript to play the chat and audio.</p></noscript>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── Scenario data (unchanged Day 01 dialogue: 바나나우유 1+1 · 봉투 · T-money 충전) ── */
+  var SCENARIO = {
+    1: {
+      staff: { ko: "안녕하세요! 이거 1+1 행사인데, 하나 더 가져오실래요?",
+               rom: "annyeonghaseyo! igeo won-peulleoseu-won haengsainde, hana deo gajyeoosillaeyo?",
+               en: "Hi! This is buy-1-get-1-free — want to grab one more?",
+               audio: "audio/rp_d01_s1.mp3" },
+      choices: [
+        { id: "A", ko: "다른 맛으로 해도 돼요?", rom: "dareun maseuro haedo dwaeyo?",
+          en: "Can I pick a different flavour?", audio: "audio/rp_d01_u1a.mp3",
+          reply: { ko: "네, 딸기나 초코도 가능해요!", rom: "ne, ttalgina chokodo ganeunghaeyo!",
+                   en: "Yes, strawberry or chocolate works too!", audio: "audio/rp_d01_s1a.mp3", joy: true } },
+        { id: "B", ko: "아, 하나만 살게요!", rom: "a, hanaman salgeyo!",
+          en: "Oh, I'll just take one!", audio: "audio/rp_d01_u1b.mp3",
+          reply: { ko: "네, 알겠습니다!", rom: "ne, algesseumnida!",
+                   en: "Okay, got it!", audio: "audio/rp_d01_s1b.mp3" } }
+      ]
+    },
+    2: {
+      staff: { ko: "봉투 필요하세요?", rom: "bongtu piryohaseyo?",
+               en: "Do you need a bag?", audio: "audio/rp_d01_s2.mp3" },
+      choices: [
+        { id: "A", ko: "아니요, 괜찮아요.", rom: "aniyo, gwaenchanayo.",
+          en: "No, I'm good.", audio: "audio/rp_d01_u2a.mp3",
+          reply: { ko: "네, 잘 챙기셨네요!", rom: "ne, jal chaeng-gisyeonne-yo!",
+                   en: "Nice, you're all set!", audio: "audio/rp_d01_s2a.mp3", joy: true } },
+        { id: "B", ko: "네, 하나 주세요.", rom: "ne, hana juseyo.",
+          en: "Yes, one please.", audio: "audio/rp_d01_u2b.mp3",
+          reply: { ko: "네, 100원 추가됩니다.", rom: "ne, baeg-won chugadoemnida.",
+                   en: "Okay, that's 100 won extra.", audio: "audio/rp_d01_s2b.mp3" } }
+      ]
+    },
+    3: {
+      staff: { ko: "결제는 어떻게 해 드릴까요?", rom: "gyeoljeneun eotteoke hae deurilkkayo?",
+               en: "How would you like to pay?", audio: "audio/rp_d01_s3.mp3" },
+      choices: [
+        { id: "A", ko: "카드요. 만 원 충전도 해 주세요.", rom: "kadeuyo. man won chungjeondo hae juseyo.",
+          en: "Card, and please top up 10,000 won.", audio: "audio/rp_d01_u3a.mp3",
+          reply: { ko: "네, T-money 카드 올려 주세요!", rom: "ne, timeoni kadeu ollyeo juseyo!",
+                   en: "Sure, please tap your T-money card!", audio: "audio/rp_d01_s3a.mp3" } },
+        { id: "B", ko: "현금으로 할게요.", rom: "hyeongeumeuro halgeyo.",
+          en: "I'll pay with cash.", audio: "audio/rp_d01_u3b.mp3",
+          reply: { ko: "네, 여기 거스름돈이랑 영수증이에요.", rom: "ne, yeogi geoseureumdonirang yeongsujeung-ieyo.",
+                   en: "Here's your change and receipt.", audio: "audio/rp_d01_s3b.mp3" } }
+      ]
+    },
+    4: {
+      staff: { ko: "감사합니다! 좋은 여행 되세요.", rom: "gamsahamnida! joeun yeohaeng doeseyo.",
+               en: "Thank you! Have a great trip.", audio: "audio/rp_d01_s4.mp3", joy: true }
+    }
+  };
+
+  /* ── DOM ── */
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $("stage"), scene = $("scene"), inner = $("inner"), shots = $("shots"),
+      lyBlink = $("lyBlink"), lyHappy = $("lyHappy"), lyTalk = $("lyTalk"),
+      turnPill = $("turnPill"), hintBtn = $("hintBtn"), histBtn = $("histBtn"),
+      welcomeCard = $("welcomeCard"), startBtn = $("startBtn"),
+      echoChip = $("echoChip"), echoKo = $("echoKo"), echoRom = $("echoRom"), echoEn = $("echoEn"),
+      typingPill = $("typingPill"), subBox = $("subBox"), subWho = $("subWho"), subKo = $("subKo"),
+      subRom = $("subRom"), subEn = $("subEn"), subReplay = $("subReplay"), choicesEl = $("choices"),
+      doneCard = $("doneCard"), recapPills = $("recapPills"), replayBtn = $("replayBtn"),
+      drawer = $("drawer"), drawerClose = $("drawerClose"), drawerReset = $("drawerReset"), histList = $("histList");
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
+  var runId = 0;
+  var currentSub = null, echoLine = null, current = null, activeBtn = null, unlockSeq = 0;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(m){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m];
+    });
+  }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* ── Audio engine: one shared <audio> + Web Audio AnalyserNode for real lip-sync ── */
+  var player = new Audio();
+  player.preload = "auto";
+
+  var audioCtx = null, analyser = null, srcNode = null, td = null;
+  var lip = { active: false, owner: null, raf: 0, timer: 0, open: false, lastToggle: 0, closeAt: 0, rms: 0 };
+
+  function ensureAudioCtx(){
+    if (audioCtx) return true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      audioCtx = new AC();
+      srcNode = audioCtx.createMediaElementSource(player);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.3;
+      srcNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      td = new Uint8Array(analyser.fftSize);
+      return true;
+    } catch(e){
+      audioCtx = null; analyser = null; srcNode = null; td = null;
+      return false;
+    }
+  }
+  function unlockAudio(){
+    if (!ensureAudioCtx()) return;
+    try { if (audioCtx.state === "suspended") audioCtx.resume(); } catch(e){}
+  }
+  /* iOS-safe element unlock: a muted play/pause inside the tap gesture so later programmatic play() works */
+  function kickUnlock(src){
+    var my = ++unlockSeq;
+    try {
+      player.muted = true;
+      player.src = src;
+      var p = player.play();
+      var reset = function(){
+        if (my !== unlockSeq) return;
+        try { player.pause(); player.currentTime = 0; } catch(e){}
+        player.muted = false;
+      };
+      if (p && typeof p.then === "function") p.then(reset).catch(function(){ if (my === unlockSeq) player.muted = false; });
+      else reset();
+    } catch(e){ try { player.muted = false; } catch(_){} }
+  }
+
+  function setMouth(open){
+    if (open === lip.open) return;
+    lip.open = open;
+    lyTalk.classList.toggle("on", open);
+    stage.dataset.mouth = open ? "open" : "closed";
+  }
+  function stopLip(){
+    lip.active = false; lip.owner = null;
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    clearTimeout(lip.timer); lip.raf = 0; lip.timer = 0;
+    setMouth(false);
+    stage.dataset.speaking = "false";
+  }
+  function startLip(owner){
+    if (lip.raf) cancelAnimationFrame(lip.raf);
+    clearTimeout(lip.timer); lip.raf = 0; lip.timer = 0;
+    setMouth(false);
+    lip.active = true; lip.owner = owner;
+    if (owner !== "clerk"){ stage.dataset.speaking = "false"; return; }
+    stage.dataset.speaking = "true";
+
+    var useAnalyser = !!(analyser && audioCtx && audioCtx.state === "running" && td);
+    if (useAnalyser){
+      var loop = function(){
+        if (!lip.active || lip.owner !== "clerk") return;
+        analyser.getByteTimeDomainData(td);
+        var sum = 0;
+        for (var i = 0; i < td.length; i++){ var x = (td[i] - 128) / 128; sum += x * x; }
+        var rms = Math.sqrt(sum / td.length);
+        lip.rms = rms;
+        var now = performance.now();
+        var loud = rms > 0.055;
+        if (loud){
+          if (!lip.open && now - lip.lastToggle > 55){ setMouth(true); lip.lastToggle = now; lip.closeAt = now + 170; }
+          else if (lip.open && lip.closeAt < now + 110){ lip.closeAt = now + 110; }
+        } else if (lip.open && now > lip.closeAt && now - lip.lastToggle > 45){
+          setMouth(false); lip.lastToggle = now;
+        }
+        lip.raf = requestAnimationFrame(loop);
+      };
+      lip.raf = requestAnimationFrame(loop);
+    } else {
+      /* rhythmic syllable fallback (no analyser / suspended context) */
+      var step = function(){
+        if (!lip.active || lip.owner !== "clerk") return;
+        if (lip.open){ setMouth(false); lip.timer = setTimeout(step, 70 + Math.random() * 55); }
+        else { setMouth(true); lip.timer = setTimeout(step, 100 + Math.random() * 90); }
+      };
+      lip.timer = setTimeout(step, 110);
+    }
+  }
+
+  function setActiveBtn(btn){
+    if (activeBtn && activeBtn !== btn) activeBtn.classList.remove("playing");
+    activeBtn = btn || null;
+    if (activeBtn) activeBtn.classList.add("playing");
+  }
+
+  function playAudio(src, owner, btn){
+    return new Promise(function(resolve){
+      if (current && !current.done) current.finish();
+      var token = { done: false, resolve: resolve, timer: null, finish: null };
+      current = token;
+      function finish(){
+        if (token.done) return;
+        token.done = true;
+        clearTimeout(token.timer);
+        if (current === token) current = null;
+        player.onended = null; player.onerror = null;
+        subBox.classList.remove("playing", "blocked");
+        echoChip.classList.remove("playing", "blocked");
+        stopLip();
+        setActiveBtn(null);
+        token.resolve();
+      }
+      token.finish = finish;
+
+      unlockSeq++;
+      player.muted = false;
+      try { player.pause(); } catch(e){}
+      player.src = src;
+      try { player.currentTime = 0; } catch(e){}
+
+      subBox.classList.remove("blocked");
+      echoChip.classList.remove("blocked");
+      if (owner === "clerk") subBox.classList.add("playing");
+      else if (!echoChip.hidden) echoChip.classList.add("playing");
+      setActiveBtn(btn || null);
+
+      player.onended = finish;
+      player.onerror = function(){
+        if (token.done) return;
+        if (owner === "clerk") subBox.classList.add("blocked");
+        else echoChip.classList.add("blocked");
+        clearTimeout(token.timer);
+        token.timer = setTimeout(finish, 1200);
+      };
+
+      startLip(owner);
+
+      var p = null;
+      try { p = player.play(); } catch(e){ p = null; }
+      if (p && typeof p.then === "function"){
+        p.then(function(){
+          if (token.done) return;
+          try {
+            var dur = isFinite(player.duration) && player.duration > 0 ? player.duration : 12;
+            clearTimeout(token.timer);
+            token.timer = setTimeout(finish, dur * 1000 + 4000);
+          } catch(e){}
+        }).catch(function(){
+          if (token.done) return;
+          if (owner === "clerk") subBox.classList.add("blocked");
+          else echoChip.classList.add("blocked");
+          clearTimeout(token.timer);
+          token.timer = setTimeout(finish, 1300);
+        });
+      } else if (!p){
+        if (owner === "clerk") subBox.classList.add("blocked");
+        else echoChip.classList.add("blocked");
+        token.timer = setTimeout(finish, 1300);
+      }
+      clearTimeout(token.timer);
+      token.timer = setTimeout(finish, 20000);
+    });
+  }
+
+  /* replay a line; if a turn is waiting on audio, keep its promise alive so the flow continues */
+  function replay(src, owner, btn){
+    if (current && !current.done){
+      var t = current;
+      unlockSeq++;
+      player.muted = false;
+      try { player.pause(); } catch(e){}
+      player.src = src;
+      try { player.currentTime = 0; } catch(e){}
+      subBox.classList.remove("blocked");
+      echoChip.classList.remove("blocked");
+      if (owner === "clerk") subBox.classList.add("playing");
+      else if (!echoChip.hidden) echoChip.classList.add("playing");
+      setActiveBtn(btn || null);
+      startLip(owner);
+      var p = null;
+      try { p = player.play(); } catch(e){}
+      if (p && typeof p.catch === "function"){
+        p.catch(function(){
+          if (t.done) return;
+          if (owner === "clerk") subBox.classList.add("blocked");
+          else echoChip.classList.add("blocked");
+        });
+      }
+    } else {
+      playAudio(src, owner, btn);
+    }
+  }
+
+  function stopAudioAll(){
+    unlockSeq++;
+    if (current && !current.done) current.finish();
+    current = null;
+    try { player.muted = false; player.pause(); } catch(e){}
+    subBox.classList.remove("playing", "blocked");
+    echoChip.classList.remove("playing", "blocked");
+    stopLip();
+    setActiveBtn(null);
+  }
+
+  /* ── visual state helpers ── */
+  function setHappy(on){
+    on = !!on;
+    state.happy = on;
+    lyHappy.classList.toggle("on", on);
+  }
+  function pulseTurn(){
+    if (reduceMotion) return;
+    scene.classList.remove("pulse");
+    void scene.offsetWidth;
+    scene.classList.add("pulse");
+  }
+  scene.addEventListener("animationend", function(){ scene.classList.remove("pulse"); });
+
+  /* random natural blink, never while smiling big or talking */
+  var blinkTimer = null;
+  function scheduleBlink(){
+    clearTimeout(blinkTimer);
+    var d = 2800 + Math.random() * 2400;
+    blinkTimer = setTimeout(function(){
+      if (!reduceMotion && !document.hidden && !state.happy && stage.dataset.speaking !== "true" && !lip.open){
+        lyBlink.classList.add("on");
+        setTimeout(function(){ lyBlink.classList.remove("on"); }, 130);
+      }
+      scheduleBlink();
+    }, d);
+  }
+
+  function setTurnPill(txt){ turnPill.textContent = txt; }
+
+  function setMode(mode){
+    state.mode = mode;
+    stage.dataset.mode = mode;
+    welcomeCard.hidden = mode !== "welcome";
+    doneCard.hidden = mode !== "done";
+    if (mode !== "play"){
+      subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+      echoChip.hidden = true; typingPill.hidden = true;
+      hideMicDock();
+    }
+  }
+
+  function showSub(who, line, owner){
+    currentSub = { who: who, line: line, owner: owner };
+    subBox.classList.remove("blocked");
+    subWho.textContent = who === "clerk" ? "점원 · CLERK" : "나 · YOU";
+    subKo.textContent = line.ko;
+    subRom.textContent = line.rom || "";
+    subEn.textContent = line.en || "";
+    subBox.hidden = false;
+  }
+
+  function showEcho(c){
+    echoLine = c;
+    echoKo.textContent = c.ko;
+    echoRom.textContent = c.rom || "";
+    echoEn.textContent = c.en || "";
+    echoChip.classList.remove("blocked");
+    echoChip.hidden = false;
+  }
+  function hideEcho(){ echoChip.hidden = true; echoChip.classList.remove("playing", "blocked"); }
+
+  function logPush(who, line){
+    state.log.push({ who: who, line: line });
+    if (!drawer.hidden) renderDrawer();
+  }
+
+  function showChoices(n){
+    var t = SCENARIO[n];
+    choicesEl.innerHTML = "";
+    t.choices.forEach(function(c, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.dataset.key = c.id;
+      btn.setAttribute("aria-label", c.id + ": " + c.ko + " — " + c.en);
+      btn.innerHTML =
+        '<span class="ckey" aria-hidden="true">' + c.id + '</span>' +
+        '<span class="ctext"><span class="cko" lang="ko">' + esc(c.ko) + '</span>' +
+        '<span class="crom hint">' + esc(c.rom) + '</span>' +
+        '<span class="cen hint">' + esc(c.en) + '</span></span>' +
+        '<span class="cspeak" aria-hidden="true">▶</span>';
+      btn.addEventListener("click", function(){ choose(n, i); });
+      choicesEl.appendChild(btn);
+    });
+    choicesEl.hidden = false;
+    /* re-trigger the rise animation */
+    choicesEl.style.animation = "none";
+    void choicesEl.offsetWidth;
+    choicesEl.style.animation = "";
+    showMicDock(n);
+  }
+
+  /* ── Flow ── */
+  async function clerkTurn(n){
+    var run = runId;
+    state.turn = n; state.busy = true;
+    setTurnPill(n + "/4");
+    pulseTurn();
+    if (n > 1) setHappy(false);
+    subBox.hidden = true; choicesEl.hidden = true; choicesEl.innerHTML = "";
+    hideMicDock();
+    typingPill.hidden = false;
+    await wait(n === 1 ? 680 : 560);
+    if (run !== runId) return;
+    typingPill.hidden = true;
+
+    var line = SCENARIO[n].staff;
+    showSub("clerk", line, "clerk");
+    logPush("clerk", line);
+    if (line.joy) setHappy(true);
+    await playAudio(line.audio, "clerk");
+    if (run !== runId) return;
+    state.busy = false;
+
+    if (n === 4){
+      await wait(420);
+      if (run !== runId) return;
+      showCompletion();
+    } else {
+      showChoices(n);
+    }
+  }
+
+  async function choose(n, i, opt){
+    opt = opt || {};
+    var fromMic = !!opt.fromMic;
+    if (state.turn !== n || state.busy || state.done || mic.pending) return;
+    var run = runId;
+    var c = SCENARIO[n].choices[i];
+    state.busy = true;
+    state.path.push({ turn: n, key: c.id, user: c, via: fromMic ? "mic" : "tap", heard: opt.heard || "" });
+    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    if (fromMic) micCompact(); else hideMicDock();
+    setHappy(false);
+    showEcho(c);
+    logPush("user", c);
+    unlockAudio();
+    await playAudio(c.audio, "user");
+    if (run !== runId) return;
+    hideEcho();
+    hideMicDock();
+    typingPill.hidden = false;
+    await wait(380);
+    if (run !== runId) return;
+    typingPill.hidden = true;
+
+    var reply = c.reply;
+    showSub("clerk", reply, "clerk");
+    logPush("clerk", reply);
+    if (reply.joy) setHappy(true);
+    await playAudio(reply.audio, "clerk");
+    if (run !== runId) return;
+    state.busy = false;
+
+    await wait(460);
+    if (run !== runId) return;
+    clerkTurn(n + 1);
+  }
+
+  function showCompletion(){
+    state.busy = false; state.done = true;
+    setTurnPill("4/4");
+    setHappy(true);
+    setMode("done");
+    var phrases = state.path.map(function(p, i){
+      return { n: i + 1, ko: p.user.ko, rom: p.user.rom, en: p.user.en, audio: p.user.audio };
+    });
+    $("statTurns").textContent = "4/4";
+    $("statPhrases").textContent = String(phrases.length);
+    recapPills.innerHTML = phrases.map(function(p, i){
+      return '<button class="rpill" type="button" data-i="' + i + '" aria-label="' + esc(p.ko) + ' — 다시 듣기">' +
+        '<span class="rn" aria-hidden="true">' + p.n + '</span>' +
+        '<span class="rko" lang="ko">' + esc(p.ko) + '</span>' +
+        '<span class="rpico" aria-hidden="true">▶</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(recapPills.querySelectorAll(".rpill"), function(b){
+      b.addEventListener("click", function(){
+        var p = phrases[+b.dataset.i];
+        unlockAudio();
+        replay(p.audio, "user", b);
+      });
+    });
+  }
+
+  function startRoleplay(){
+    runId++;
+    unlockAudio();
+    stopAudioAll();
+    kickUnlock(SCENARIO[1].staff.audio);
+    closeDrawer();
+    hideMicDock();
+    state = { turn: 1, busy: true, done: false, path: [], log: [], happy: false, mode: "play" };
+    setHappy(false);
+    setMode("play");
+    echoChip.hidden = true; typingPill.hidden = true; subBox.hidden = true;
+    choicesEl.hidden = true; choicesEl.innerHTML = "";
+    renderDrawer();
+    clerkTurn(1);
+  }
+
+  function resetToWelcome(){
+    runId++;
+    stopAudioAll();
+    hideMicDock();
+    setHappy(false);
+    state = { turn: 0, busy: false, done: false, path: [], log: [], happy: false, mode: "welcome" };
+    setMode("welcome");
+    setTurnPill("1/4");
+    renderDrawer();
+  }
+
+  /* ── History drawer ── */
+  function renderDrawer(){
+    if (!state.log.length){
+      histList.innerHTML = '<p class="hempty"><span lang="ko">아직 대화가 없어요.</span><br>Tap 들어가기 to start talking with the clerk.</p>';
+      return;
+    }
+    histList.innerHTML = state.log.map(function(e, i){
+      return '<div class="hitem ' + e.who + '">' +
+        '<span class="hwho" lang="ko">' + (e.who === "clerk" ? "점원" : "나") + '</span>' +
+        '<div class="htext">' +
+          '<p class="hko" lang="ko">' + esc(e.line.ko) + '</p>' +
+          '<p class="hrom hint">' + esc(e.line.rom || "") + '</p>' +
+          '<p class="hen hint">' + esc(e.line.en || "") + '</p>' +
+        '</div>' +
+        '<button class="hplay" type="button" data-i="' + i + '" aria-label="다시 듣기">▶</button>' +
+      '</div>';
+    }).join("");
+    Array.prototype.forEach.call(histList.querySelectorAll(".hplay"), function(b){
+      b.addEventListener("click", function(){
+        var e = state.log[+b.dataset.i];
+        if (!e) return;
+        unlockAudio();
+        replay(e.line.audio, e.who === "clerk" ? "clerk" : "user", b);
+      });
+    });
+    histList.scrollTop = histList.scrollHeight;
+  }
+  function openDrawer(){
+    if (mic.listening) stopListen();
+    renderDrawer();
+    drawer.hidden = false;
+  }
+  function closeDrawer(){ drawer.hidden = true; }
+
+  /* ── Hint toggle (로마자 + English) ── */
+  var HINT_KEY = "sq-d01-rp-hint";
+  function applyHint(on){
+    document.body.classList.toggle("hints", on);
+    hintBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  var hintOn = false;
+  try { hintOn = localStorage.getItem(HINT_KEY) === "1"; } catch(e){}
+  applyHint(hintOn);
+  hintBtn.addEventListener("click", function(){
+    hintOn = !document.body.classList.contains("hints");
+    applyHint(hintOn);
+    try { localStorage.setItem(HINT_KEY, hintOn ? "1" : "0"); } catch(e){}
+  });
+
+  /* ══ 🎤 Live Korean microphone recognition (Web Speech API, ko-KR) ══ */
+  var SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var MIC_RULES = {
+    1: {
+      A: ["다른 맛", "다른", "맛", "딸기", "초코", "초콜릿", "바꿔", "바꿀", "돼요", "되요"],
+      B: ["하나만", "하나", "한 개", "한개", "안", "괜찮", "그냥"]
+    },
+    2: {
+      A: ["아니", "아뇨", "괜찮", "필요 없", "필요없", "안 주", "안주", "안 줘", "안줘", "노"],
+      B: ["네", "예", "응", "넵", "하나", "한 개", "한개", "주세요", "줘요", "필요", "봉투"]
+    },
+    3: {
+      A: ["카드", "충전", "만 원", "만원", "티머니"],
+      B: ["현금", "돈", "지폐", "만원짜리"]
+    }
+  };
+  var MIC_UNMATCHED = "잘 못 들었어요 — 한 번 더 말씀하시거나 위 버튼을 탭해 주세요!";
+  var MIC_NOTE_UNSUPPORTED = "이 브라우저는 마이크 인식을 지원하지 않아요 — 위 버튼을 눌러 주세요";
+
+  var micWrap = $("micWrap"), micChip = $("micChip"), micChipLabel = $("micChipLabel"), micChipText = $("micChipText"),
+      micMsg = $("micMsg"), micMsgMain = $("micMsgMain"), micMsgHeard = $("micMsgHeard"), micRetry = $("micRetry"),
+      micBtn = $("micBtn"), micNote = $("micNote"), micMainKo = $("micMainKo"), micMainEn = $("micMainEn"), micSub = $("micSub");
+
+  var mic = {
+    supported: !!SRClass,
+    rec: null, listening: false, turn: 0, handled: true, ignoreEnd: false, pending: false,
+    interim: "", heard: "", lastHeard: "", lastMatch: null, lastError: null, commitTimer: 0
+  };
+
+  /* lenient text normalisation: punctuation, T-money / 만원 / no / 초콜릿 spellings */
+  function micNorm(s){
+    var x = String(s == null ? "" : s).toLowerCase();
+    x = x.replace(/[\u2018\u2019\u201c\u201d"'`.,!?~…·:;()\[\]\-–—_]/g, " ");
+    x = x.replace(/t\s*-?\s*money|tmoney|티\s*머니|t\s*머니/g, " 티머니 ");
+    x = x.replace(/(?:10\s*,?\s*000|10000|일\s*만|1\s*만)\s*원/g, " 만원 ");
+    x = x.replace(/\bno\b/g, " 노 ");
+    x = x.replace(/초콜릿|초콜렛/g, " 초코 ");
+    return x.replace(/\s+/g, " ").trim();
+  }
+
+  /* smart lenient matcher: scores matched keywords by length; a longer phrase on the other side swallows its sub-string */
+  function micEval(turn, text){
+    var rules = MIC_RULES[turn];
+    if (!rules) return null;
+    var t = micNorm(text).replace(/\s+/g, "");
+    if (!t) return null;
+    function hits(list){
+      var out = [], seen = {};
+      for (var i = 0; i < list.length; i++){
+        var k = micNorm(list[i]).replace(/\s+/g, "");
+        if (k && !seen[k] && t.indexOf(k) !== -1){ seen[k] = 1; out.push(k); }
+      }
+      return out;
+    }
+    var ha = hits(rules.A), hb = hits(rules.B);
+    function score(self, other){
+      var s = 0;
+      for (var i = 0; i < self.length; i++){
+        var k = self[i], swallowed = false;
+        for (var j = 0; j < other.length; j++){
+          if (other[j].length > k.length && other[j].indexOf(k) !== -1){ swallowed = true; break; }
+        }
+        if (!swallowed) s += k.length;
+      }
+      return s;
+    }
+    var sa = score(ha, hb), sb = score(hb, ha);
+    if (sa === sb) return null;
+    var key = sa > sb ? "A" : "B";
+    return { key: key, idx: key === "A" ? 0 : 1, score: sa > sb ? sa : sb, other: sa > sb ? sb : sa, matched: key === "A" ? ha : hb };
+  }
+
+  function micBest(turn, candidates){
+    var best = null;
+    for (var i = 0; i < candidates.length; i++){
+      var c = candidates[i];
+      if (c == null || !String(c).trim()) continue;
+      var m = micEval(turn, c);
+      if (m && (!best || m.score > best.score)){ best = { key: m.key, idx: m.idx, score: m.score, heard: String(c).trim() }; }
+    }
+    return best;
+  }
+
+  /* ── mic dock UI ── */
+  function setMicBtnState(listening){
+    micWrap.classList.toggle("listening", listening);
+    micBtn.setAttribute("aria-pressed", listening ? "true" : "false");
+    if (!mic.supported){
+      micBtn.disabled = true;
+      micBtn.setAttribute("aria-disabled", "true");
+      return;
+    }
+    micMainKo.textContent = listening ? "듣고 있어요…" : "말하기";
+    micMainEn.textContent = listening ? "· Listening" : "· Speak";
+    micSub.textContent = listening ? "다시 탭하면 멈춰요" : "탭하고 말하면 알아들어요";
+    micBtn.setAttribute("aria-label", listening ? "듣고 있어요 · 탭해서 멈추기" : "마이크로 말하기 · Speak your answer");
+  }
+  function showMicChip(kind, label, text){
+    micChip.hidden = false;
+    micChip.className = "mic-chip" + (kind ? " " + kind : "");
+    micChipLabel.textContent = label;
+    micChipText.textContent = text || "";
+    micChipText.style.display = text ? "" : "none";
+  }
+  function hideMicChip(){
+    micChip.hidden = true;
+    micChip.className = "mic-chip";
+    micChipText.textContent = "";
+  }
+  function showMicMsg(main, heard, retry){
+    micMsg.hidden = false;
+    micMsgMain.textContent = main;
+    if (heard){ micMsgHeard.hidden = false; micMsgHeard.innerHTML = '들린 말: <b>“' + esc(heard) + '”</b>'; }
+    else { micMsgHeard.hidden = true; micMsgHeard.textContent = ""; }
+    micRetry.hidden = !(retry && mic.supported);
+  }
+  function hideMicMsg(){
+    micMsg.hidden = true;
+    micMsgHeard.hidden = true;
+    micMsgHeard.textContent = "";
+    micMsgMain.textContent = "";
+  }
+  function showMicDock(n){
+    mic.turn = n;
+    micWrap.hidden = false;
+    micWrap.classList.remove("compact", "listening");
+    hideMicChip(); hideMicMsg();
+    if (!mic.supported){
+      micBtn.disabled = true;
+      micBtn.setAttribute("aria-disabled", "true");
+      micBtn.setAttribute("aria-pressed", "false");
+      micMainKo.textContent = "말하기"; micMainEn.textContent = "· Speak";
+      micSub.textContent = "마이크를 사용할 수 없어요";
+      micNote.textContent = MIC_NOTE_UNSUPPORTED;
+      micNote.hidden = false;
+    } else {
+      micBtn.disabled = false;
+      micBtn.removeAttribute("aria-disabled");
+      micNote.hidden = true;
+      setMicBtnState(false);
+    }
+  }
+  function hideMicDock(){
+    clearTimeout(mic.commitTimer);
+    stopRecognition();
+    mic.pending = false;
+    micWrap.hidden = true;
+    micWrap.classList.remove("listening", "compact");
+    hideMicChip(); hideMicMsg();
+  }
+  function micCompact(){
+    clearTimeout(mic.commitTimer);
+    stopRecognition();
+    micWrap.hidden = false;
+    micWrap.classList.remove("listening");
+    micWrap.classList.add("compact");
+    hideMicMsg();
+  }
+
+  /* ── recognition lifecycle ── */
+  function stopRecognition(){
+    mic.handled = true;
+    mic.ignoreEnd = true;
+    mic.listening = false;
+    var rec = mic.rec;
+    mic.rec = null;
+    if (rec){
+      try { rec.onstart = null; rec.onresult = null; rec.onerror = null; rec.onend = null; } catch(e){}
+      try { if (typeof rec.abort === "function") rec.abort(); else if (typeof rec.stop === "function") rec.stop(); } catch(e){}
+    }
+    if (mic.supported) setMicBtnState(false);
+  }
+  function stopListen(){
+    stopRecognition();
+    hideMicChip(); hideMicMsg();
+    micWrap.classList.remove("listening");
+  }
+
+  function startListen(){
+    if (!mic.supported || micBtn.disabled) return;
+    if (mic.listening){ stopListen(); return; }
+    if (state.mode !== "play" || state.done || state.busy || mic.pending) return;
+    if (choicesEl.hidden || !choicesEl.querySelector(".choice")) return;
+    if (state.turn !== mic.turn) mic.turn = state.turn;
+    hideMicMsg();
+    mic.handled = false; mic.ignoreEnd = false; mic.interim = ""; mic.heard = "";
+    mic.lastError = null; mic.lastMatch = null;
+    if (mic.rec){
+      var old = mic.rec; mic.rec = null;
+      try { old.onstart = old.onresult = old.onerror = old.onend = null; old.abort(); } catch(e){}
+    }
+    var rec;
+    try { rec = new SRClass(); }
+    catch(err){
+      mic.lastError = "construct";
+      showMicMsg("마이크 인식을 시작할 수 없어요 — 위 버튼을 눌러 주세요!", "", false);
+      return;
+    }
+    mic.rec = rec;
+    try {
+      rec.lang = "ko-KR";
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+      rec.continuous = false;
+    } catch(e){}
+    rec.onstart = function(){ if (mic.rec === rec){ mic.listening = true; setMicBtnState(true); } };
+    rec.onresult = function(e){ if (mic.rec === rec) onMicResult(e, rec); };
+    rec.onerror = function(e){ if (mic.rec === rec) onMicError(e); };
+    rec.onend = function(){ if (mic.rec === rec) onMicEnd(rec); };
+    mic.listening = true;
+    setMicBtnState(true);
+    showMicChip("interim", "듣는 중…", "말씀해 주세요");
+    try { rec.start(); }
+    catch(err){
+      mic.listening = false; mic.rec = null;
+      mic.lastError = "start:" + ((err && err.name) || err || "");
+      setMicBtnState(false);
+      hideMicChip();
+      showMicMsg("마이크를 켜지 못했어요 — 한 번 더 탭해 보거나 위 버튼을 눌러 주세요!", "", true);
+    }
+  }
+
+  function onMicResult(e, rec){
+    if (mic.rec !== rec || mic.handled) return;
+    var res = e && e.results;
+    if (!res) return;
+    var finalText = "", interimText = "", alts = [], sawFinal = false;
+    for (var i = 0; i < res.length; i++){
+      var r = res[i];
+      if (!r || !r.length) continue;
+      var t0 = (r[0] && r[0].transcript != null) ? String(r[0].transcript) : "";
+      if (r.isFinal){
+        sawFinal = true;
+        if (t0.trim()) finalText += (finalText ? " " : "") + t0.trim();
+        for (var j = 0; j < r.length; j++){
+          var tj = (r[j] && r[j].transcript != null) ? String(r[j].transcript).trim() : "";
+          if (tj) alts.push(tj);
+        }
+      } else if (t0.trim()){
+        interimText += (interimText ? " " : "") + t0.trim();
+      }
+    }
+    mic.interim = interimText;
+    if (sawFinal && finalText){
+      mic.handled = true;
+      mic.heard = finalText;
+      mic.lastHeard = finalText;
+      var candidates = alts.slice();
+      if (candidates.indexOf(finalText) === -1) candidates.unshift(finalText);
+      var m = micBest(mic.turn, candidates);
+      stopRecognition();
+      if (m) commitMicMatch(mic.turn, m); else rejectMicSpeech(finalText);
+      return;
+    }
+    if (interimText) showMicChip("interim", "듣는 중…", interimText);
+  }
+
+  function rejectMicSpeech(text){
+    hideMicChip();
+    showMicMsg(MIC_UNMATCHED, text, true);
+  }
+
+  function commitMicMatch(turn, m){
+    mic.lastMatch = { turn: turn, key: m.key, heard: m.heard, score: m.score };
+    mic.pending = true;
+    var heard = m.heard;
+    showMicChip("ok", "🎤 인식됨:", "“" + heard + "”");
+    Array.prototype.forEach.call(choicesEl.querySelectorAll(".choice"), function(b){
+      var hit = b.dataset.key === m.key;
+      b.classList.toggle("matched", hit);
+      b.classList.toggle("dimmed", !hit);
+    });
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch(e){}
+    clearTimeout(mic.commitTimer);
+    mic.commitTimer = setTimeout(function(){
+      mic.pending = false;
+      if (state.turn !== turn || state.done || state.mode !== "play" || state.busy || choicesEl.hidden){
+        hideMicDock();
+        return;
+      }
+      choose(turn, m.idx, { fromMic: true, heard: heard, key: m.key });
+    }, 900);
+  }
+
+  function onMicError(e){
+    var code = (e && e.error != null) ? String(e.error) : "unknown";
+    mic.lastError = code;
+    if (code === "aborted") return;
+    stopRecognition();
+    hideMicChip();
+    if (code === "no-speech"){ showMicMsg("아무 말도 못 들었어요 — 한 번 더 말씀해 보세요!", "", true); return; }
+    if (code === "not-allowed" || code === "service-not-allowed"){ showMicMsg("마이크 권한이 막혀 있어요 — 주소창의 마이크를 허용하거나 위 버튼을 눌러 주세요!", "", true); return; }
+    if (code === "audio-capture"){ showMicMsg("마이크를 찾지 못했어요 — 위 버튼을 눌러 주세요!", "", false); return; }
+    if (code === "network"){ showMicMsg("음성 인식 서버에 연결하지 못했어요 — 한 번 더 말씀하시거나 위 버튼을 눌러 주세요!", "", true); return; }
+    if (code === "language-not-supported"){ showMicMsg("이 브라우저는 한국어 음성 인식을 지원하지 않아요 — 위 버튼을 눌러 주세요!", "", false); return; }
+    showMicMsg("마이크 인식에 문제가 생겼어요 — 한 번 더 말씀하시거나 위 버튼을 눌러 주세요!", "", true);
+  }
+
+  function onMicEnd(rec){
+    if (mic.rec !== rec) return;
+    mic.rec = null;
+    mic.listening = false;
+    if (mic.handled || mic.ignoreEnd){ if (mic.supported) setMicBtnState(false); return; }
+    mic.handled = true;
+    var text = (mic.interim || "").trim();
+    if (mic.supported) setMicBtnState(false);
+    if (text){
+      mic.heard = text; mic.lastHeard = text;
+      var m = micBest(mic.turn, [text]);
+      if (m) commitMicMatch(mic.turn, m); else rejectMicSpeech(text);
+    } else {
+      hideMicChip();
+      showMicMsg("아무 말도 못 들었어요 — 한 번 더 말씀해 보세요!", "", true);
+    }
+  }
+
+  micBtn.addEventListener("click", function(){
+    if (!mic.supported || micBtn.disabled) return;
+    if (mic.listening) stopListen(); else startListen();
+  });
+  micRetry.addEventListener("click", function(){
+    if (!mic.supported || micBtn.disabled) return;
+    startListen();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && mic.listening) stopListen();
+  });
+
+  /* ── Bind ── */
+  startBtn.addEventListener("click", startRoleplay);
+  replayBtn.addEventListener("click", startRoleplay);
+  subReplay.addEventListener("click", function(){
+    if (!currentSub) return;
+    if (mic.listening) stopListen();
+    unlockAudio();
+    replay(currentSub.line.audio, currentSub.owner, subReplay);
+  });
+  echoChip.addEventListener("click", function(){
+    if (!echoLine) return;
+    unlockAudio();
+    replay(echoLine.audio, "user", echoChip);
+  });
+  histBtn.addEventListener("click", openDrawer);
+  drawerClose.addEventListener("click", closeDrawer);
+  drawer.addEventListener("click", function(e){ if (e.target === drawer) closeDrawer(); });
+  drawerReset.addEventListener("click", function(){ closeDrawer(); resetToWelcome(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ closeDrawer(); return; }
+    if (state.mode === "play" && !choicesEl.hidden && !state.busy){
+      var k = e.key.toLowerCase();
+      if (k === "a" || k === "1") { var b = choicesEl.querySelector('[data-key="A"]'); if (b) b.click(); }
+      if (k === "b" || k === "2") { var b2 = choicesEl.querySelector('[data-key="B"]'); if (b2) b2.click(); }
+      if (k === "m" && mic.supported && !micBtn.disabled) { if (mic.listening) stopListen(); else startListen(); }
+    }
+  });
+
+  setTurnPill("1/4");
+  scheduleBlink();
+
+  /* tiny debug hook (used by the QA script) */
+  window.SEOUL_QUEST_ROLEPLAY = {
+    player: player,
+    getState: function(){ return state; },
+    getLip: function(){
+      return {
+        speaking: stage.dataset.speaking, mouth: stage.dataset.mouth, rms: lip.rms,
+        happy: state.happy, context: audioCtx ? audioCtx.state : "none",
+        mode: state.mode, turn: state.turn, busy: state.busy, done: state.done
+      };
+    },
+    getMic: function(){
+      return {
+        supported: mic.supported, listening: mic.listening, pending: mic.pending, handled: mic.handled,
+        turn: mic.turn, interim: mic.interim, heard: mic.heard, lastMatch: mic.lastMatch, lastError: mic.lastError,
+        dockVisible: !micWrap.hidden, compact: micWrap.classList.contains("compact"),
+        chipVisible: !micChip.hidden, chipLabel: micChipLabel.textContent, chipText: micChipText.textContent,
+        msgVisible: !micMsg.hidden, msgText: micMsgMain.textContent,
+        msgHeard: micMsgHeard.hidden ? "" : micMsgHeard.textContent,
+        retryVisible: !micMsg.hidden && !micRetry.hidden,
+        noteVisible: !micNote.hidden, noteText: micNote.textContent, btnDisabled: micBtn.disabled,
+        matched: (function(){ var m = choicesEl.querySelector(".choice.matched"); return m ? m.dataset.key : null; })()
+      };
+    },
+    micEval: micEval,
+    micBest: micBest,
+    micNorm: micNorm,
+    MIC_RULES: MIC_RULES
+  };
+})();
+</script>
+</body>
+</html>

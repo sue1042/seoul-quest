@@ -10,20 +10,20 @@ window.SEOUL_QUEST = {
     blurb: "Practice train tickets, bus stops, rental cars and parking signs for a trip out of Seoul.",
     route: "Seoul Station → Gangneung (KTX) → Sokcho → Car park"
   },
-  games: ["build", "match"],
+  games: ["build", "listen"],
   copy: {
-    match: {
-      sideText: "Match the travel signs and tickets you will meet on the way out of Seoul.",
-      noteTitle: "12 pairs from your Day 08 book",
+    listen: {
+      sideText: "Hear each word and pick its meaning — travel signs, tickets and road words.",
+      noteTitle: "5 words per round from your Day 08 book",
       noteText: "Train tickets, seats, express buses, tolls and parking words from Day 08."
     },
     build: {
       sideText: "Read the situation and build what you would really say on the road.",
-      noteTitle: "8 sentences from your Day 08 book",
+      noteTitle: "5 sentences per round from your Day 08 book",
       noteText: "Asking about trains, buses, rental cars, fuel and parking."
     }
   },
-  /* 🃏 Pair Match — 12 words from Day 08 v3 (includes KTX로) */
+  /* Day 08 word list (train tickets, seats, buses, tolls, parking) — the 🎧 Quick Listen pool */
   pairs: [
     { id: 1,  ko: "기차표",       rom: "gichapyo",        en: "Train ticket" },
     { id: 2,  ko: "편도로",       rom: "pyeondoro",       en: "One-way" },

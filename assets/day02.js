@@ -10,20 +10,20 @@ window.SEOUL_QUEST = {
     blurb: "Practice the signs, colours and questions you need around the palaces, hanok lanes and cafés of old Seoul.",
     route: "Gwanghwamun → Gyeongbokgung → Bukchon → Insadong → Ikseondong"
   },
-  games: ["match", "build"],
+  games: ["listen", "build"],
   copy: {
-    match: {
-      sideText: "Match the signs you will see around the palaces and hanok lanes.",
-      noteTitle: "12 pairs from your Day 02 book",
+    listen: {
+      sideText: "Hear each word and pick its meaning — palace, station and hanok-lane words.",
+      noteTitle: "5 words per round from your Day 02 book",
       noteText: "Station names, palace signs and hanok-lane words from Gyeongbokgung to Insadong."
     },
     build: {
       sideText: "Read the situation and build what you would really say.",
-      noteTitle: "8 sentences from your Day 02 book",
+      noteTitle: "5 sentences per round from your Day 02 book",
       noteText: "Breakfast, palace permission, souvenir questions and a hanok-café order."
     }
   },
-  /* 🃏 Pair Match — 12 words from Day 02 v3 (signs, stations, hanok lanes) */
+  /* Day 02 word list (signs, stations, hanok lanes) — the 🎧 Quick Listen pool */
   pairs: [
     { id: 1,  ko: "경복궁역",   rom: "gyeongbokgungyeok", en: "Gyeongbokgung Stn." },
     { id: 2,  ko: "광화문역",   rom: "gwanghwamunyeok",   en: "Gwanghwamun Stn." },

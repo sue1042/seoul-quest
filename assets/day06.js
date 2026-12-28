@@ -10,20 +10,20 @@ window.SEOUL_QUEST = {
     blurb: "Practice rental, delivery and facility signs from Yeouido Hangang Park to COEX and Seoul Sky.",
     route: "Yeouido Hangang Park → Cruise pier → COEX → Jamsil & Seoul Sky"
   },
-  games: ["match", "build", "wordpath"],
+  games: ["listen", "build", "wordpath"],
   copy: {
-    match: {
-      sideText: "Match the signs you will see at the rental point, the delivery zone and the ramyeon cooker.",
-      noteTitle: "12 pairs from your Day 06 book",
+    listen: {
+      sideText: "Hear each word and pick its meaning — rental, delivery, ramyeon and cruise words.",
+      noteTitle: "5 words per round from your Day 06 book",
       noteText: "Bike rental, delivery, ramyeon and cruise words from Hangang Park to Seoul Sky."
     },
     build: {
       sideText: "Read the situation and build what you would really say.",
-      noteTitle: "8 sentences from your Day 06 book",
+      noteTitle: "5 sentences per round from your Day 06 book",
       noteText: "Rentals, cooking ramyeon, cruise tickets and photos at Seokchon Lake."
     }
   },
-  /* 🃏 Pair Match — 12 words from Day 06 v3 (rental, delivery, ramyeon, cruise) */
+  /* Day 06 word list (rental, delivery, ramyeon, cruise) — the 🎧 Quick Listen pool */
   pairs: [
     { id: 1,  ko: "대여",         rom: "daeyeo",              en: "Rental" },
     { id: 2,  ko: "반납",         rom: "bannap",              en: "Return" },

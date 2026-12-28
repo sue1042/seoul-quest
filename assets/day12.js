@@ -10,38 +10,38 @@ window.SEOUL_QUEST = {
     blurb: "Practice reporting a lost item, describing how you feel and asking for help at a clinic, pharmacy or police station.",
     route: "Clinic → Pharmacy → Police station → Insurance desk"
   },
-  games: ["match", "build", "openbox"],
+  games: ["ox", "build", "connect"],
   copy: {
-    match: {
-      sideText: "Match the clinic, pharmacy and police words you need when something goes wrong.",
-      noteTitle: "12 pairs from your Day 12 book",
+    ox: {
+      sideText: "Check the Korean word against its meaning — clinic, pharmacy and police words.",
+      noteTitle: "6 quick checks per round from your Day 12 book",
       noteText: "Clinics, emergency services, pharmacy products and insurance words from Day 12."
     },
     build: {
       sideText: "Read the situation and build what you would really say when you need help.",
-      noteTitle: "8 sentences from your Day 12 book",
+      noteTitle: "5 sentences per round from your Day 12 book",
       noteText: "Reporting a lost passport, describing symptoms and asking about insurance."
     },
-    openbox: {
-      sideText: "Open each box, hear the Korean, and read the romanisation and English.",
-      noteTitle: "12 pairs from your Day 12 book",
-      noteText: "Clinics, pharmacy words, police station and insurance terms — tap a box to open it."
+    connect: {
+      sideText: "Match each picture to the Korean word — clinics, pharmacy, police and insurance.",
+      noteTitle: "5 pictures per round from your Day 12 book",
+      noteText: "Clinics, pharmacy words, police station and insurance terms — connect each picture to its word."
     }
   },
-  /* 🃏 Pair Match — 12 words from Day 12 v3 */
+  /* Day 12 word list — the ⭕❌ Speed O/X and 🔗 Picture Connect pool */
   pairs: [
-    { id: 1,  ko: "내과",       rom: "naegwa",        en: "Internal medicine" },
-    { id: 2,  ko: "치과",       rom: "chigwa",        en: "Dental clinic" },
-    { id: 3,  ko: "안과",       rom: "angwa",         en: "Eye clinic" },
-    { id: 4,  ko: "한의원",     rom: "haniwon",       en: "Korean medicine clinic" },
-    { id: 5,  ko: "약국",       rom: "yakguk",        en: "Pharmacy" },
-    { id: 6,  ko: "경찰서",     rom: "gyeongchalseo", en: "Police station" },
-    { id: 7,  ko: "응급실",     rom: "eunggeupsil",   en: "Emergency room" },
-    { id: 8,  ko: "소화제",     rom: "sohwaje",       en: "Digestive aid" },
-    { id: 9,  ko: "감기약",     rom: "gamgiyak",      en: "Cold medicine" },
-    { id: 10, ko: "진통제",     rom: "jintongje",     en: "Pain reliever" },
-    { id: 11, ko: "여행자 보험", rom: "yeohaengja boheom", en: "Travel insurance" },
-    { id: 12, ko: "진료기록",   rom: "jillyogirok",   en: "Medical records" }
+    { id: 1,  ko: "내과",       rom: "naegwa",        en: "Internal medicine", pic: "🩺" },
+    { id: 2,  ko: "치과",       rom: "chigwa",        en: "Dental clinic", pic: "🦷" },
+    { id: 3,  ko: "안과",       rom: "angwa",         en: "Eye clinic", pic: "👁️" },
+    { id: 4,  ko: "한의원",     rom: "haniwon",       en: "Korean medicine clinic", pic: "🌿" },
+    { id: 5,  ko: "약국",       rom: "yakguk",        en: "Pharmacy", pic: "💊" },
+    { id: 6,  ko: "경찰서",     rom: "gyeongchalseo", en: "Police station", pic: "🚓" },
+    { id: 7,  ko: "응급실",     rom: "eunggeupsil",   en: "Emergency room", pic: "🚑" },
+    { id: 8,  ko: "소화제",     rom: "sohwaje",       en: "Digestive aid", pic: "🤢" },
+    { id: 9,  ko: "감기약",     rom: "gamgiyak",      en: "Cold medicine", pic: "🤧" },
+    { id: 10, ko: "진통제",     rom: "jintongje",     en: "Pain reliever", pic: "🩹" },
+    { id: 11, ko: "여행자 보험", rom: "yeohaengja boheom", en: "Travel insurance", pic: "🛡️" },
+    { id: 12, ko: "진료기록",   rom: "jillyogirok",   en: "Medical records", pic: "📋" }
   ],
   /* 🧩 Sentence Builder — 8 real sentences from Day 12 v3 */
   sentences: [

@@ -10,18 +10,13 @@ window.SEOUL_QUEST = {
     blurb: "Practice prices, street snacks and signs from Namdaemun Market to Namsan and N Seoul Tower.",
     route: "Namdaemun Market → Myeongdong → Namsan → N Seoul Tower"
   },
-  games: ["balloon", "build", "wordpath"],
+  games: ["balloon", "wordpath"],
   copy: {
     balloon: {
       sideText: "Look for these words on market signs, menus and at the cable car.",
-      noteTitle: "12 words from your Day 03 book",
+      noteTitle: "6 words per round from your Day 03 book",
       noteText: "Prices, market goods, street snacks, cable cars and night views from Namdaemun to Namsan."
     },
-    build: {
-      sideText: "Read the situation and build what you would really say.",
-      noteTitle: "8 sentences from your Day 03 book",
-      noteText: "Street food, tickets, tax-free shopping and dinner at a Myeongdong table."
-    }
   },
   /* 🎈 Balloon Pop words (12) — Day 03 v3 */
   words: [

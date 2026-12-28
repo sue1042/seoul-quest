@@ -3,6 +3,7 @@ window.SEOUL_QUEST = {
   day: "01",
   storageKey: "sq-d01-v2",
   audioPrefix: "audio/day01_",
+  games: ["balloon", "build"],
   hero: {
     eyebrow: "Day 01 / Arrival",
     heading: "WELCOME<br>TO KOREA!",

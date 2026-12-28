@@ -10,20 +10,20 @@ window.SEOUL_QUEST = {
     blurb: "Practice shopping, answering the cashier and reading everyday signs like a local in Seoul.",
     route: "Supermarket → Checkout → Side-dish shop → Pojangmacha → Home"
   },
-  games: ["build", "match"],
+  games: ["build", "listen"],
   copy: {
-    match: {
-      sideText: "Match the shop labels, receipts and signs you will see every day in Seoul.",
-      noteTitle: "12 pairs from your Day 11 book",
+    listen: {
+      sideText: "Hear each word and pick its meaning — shop labels, receipts and recycling signs.",
+      noteTitle: "5 words per round from your Day 11 book",
       noteText: "Labels, receipts, orders and recycling signs from your local day."
     },
     build: {
       sideText: "Read the situation and build what you would really say at the shop or on the phone.",
-      noteTitle: "8 sentences from your Day 11 book",
+      noteTitle: "5 sentences per round from your Day 11 book",
       noteText: "Trying a sample, answering the cashier, a missing delivery and sorting waste."
     }
   },
-  /* 🃏 Pair Match — 12 words from Day 11 v3 */
+  /* Day 11 word list (shop labels, receipts, orders, recycling) — the 🎧 Quick Listen pool */
   pairs: [
     { id: 1,  ko: "시식",       rom: "sisik",              en: "Food sample" },
     { id: 2,  ko: "할인",       rom: "harin",              en: "Discount" },

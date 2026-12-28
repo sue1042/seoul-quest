@@ -1,6 +1,6 @@
 /* SEOUL QUEST · shared game logic for Day pages
-   Games: 🎈 Balloon Pop · 🧩 Sentence Builder · 🃏 Pair Match · 🔤 Word Path
-          🎁 Open the Box (Day 04 · 12) · 🎡 Spin the Wheel (Day 07) · 🃏 Flash Cards (Day 10)
+   Games (one round = 5–6 items): 🎈 Balloon Pop (6) · 🧩 Sentence Builder (5) · 🎧 Quick Listen (5)
+          ⭕❌ Speed O/X (6) · 🔗 Picture Connect (5) · 🔤 Word Path (5) · 🎡 Spin the Wheel (3 spins)
    Each Day picks its games through SEOUL_QUEST.games (default: balloon + build),
    plus its 🎯 Real Seoul Mission check-list through SEOUL_QUEST.missions. */
 "use strict";
@@ -10,6 +10,24 @@
   const app = $("#app");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shuffle = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+
+  /* One deck per game: each round deals 5–6 items and the “Next” button deals what is left,
+     then a fresh shuffle of the whole Day pool starts over. */
+  const decks = {};
+  function resetDeck(kind) { delete decks[kind]; }
+  function drawRound(kind, pool) {
+    if (!pool || !pool.length) return [];
+    const size = Math.min(ROUND_SIZE[kind] || pool.length, pool.length);
+    let deck = decks[kind] || [];
+    if (deck.length < size) {
+      const inDeck = new Set(deck.map(x => x.id));
+      deck = deck.concat(shuffle(pool.filter(x => !inDeck.has(x.id))));
+      if (deck.length < size) deck = deck.concat(shuffle(pool));
+    }
+    const round = deck.slice(0, size);
+    decks[kind] = deck.slice(size);
+    return round;
+  }
 
   /* Romanisation: break very long words with hyphens (syllable-based), never IPA. */
   const HYPH = {
@@ -103,19 +121,23 @@
   };
   const romH = rom => String(rom).replace(/[A-Za-z]+/g, w => HYPH[w] || w);
 
-  const GAMES = (D.games && D.games.length ? D.games : ["balloon", "build"]).slice(0, 3);
+  /* Every Day page is read from assets/dayNN.js — ignore any game this build no longer offers. */
+  const KNOWN_GAMES = new Set(["balloon", "build", "listen", "ox", "connect", "wordpath", "wheel"]);
+  const GAMES = (D.games && D.games.length ? D.games : ["balloon", "build"]).filter(g => KNOWN_GAMES.has(g)).slice(0, 3);
   const WORDS = D.words || [];
   const SENTENCES = D.sentences || [];
   const PAIRS = D.pairs || [];
   const WORDPATH = D.wordpath || [];
-  /* Bonus Wordwall-style games — Day 04 & 12 open the box, Day 07 spin the wheel, Day 10 flash cards */
-  const OPENBOX = (D.openbox || (WORDS.length ? WORDS : PAIRS)).slice(0, 12);
-  const WHEEL = (D.wheel || (WORDS.length ? WORDS : PAIRS)).slice(0, 12);
-  const FLASHCARDS = (D.flashcards || WORDS).slice(0, 12);
+  /* Word pool for Quick Listen, Speed O/X and Picture Connect — reuses the mp3 clips already recorded for each Day. */
+  const VOCAB = (WORDS.length ? WORDS : PAIRS).slice(0, 12);
+  const WHEEL = (WORDS.length ? WORDS : PAIRS).slice(0, 12);
   const WHEEL_GOAL = 3;
   const MISSIONS = D.missions || [];
   const ALL_ITEMS = [...WORDS, ...SENTENCES, ...PAIRS];
-  const TOTAL = { balloon: WORDS.length, build: SENTENCES.length, match: PAIRS.length, wordpath: WORDPATH.length, openbox: OPENBOX.length, wheel: WHEEL_GOAL, flashcards: FLASHCARDS.length };
+  /* One round is 5–6 items (the wheel keeps its 3 spins). Progress, scores and bests are per round. */
+  const ROUND_SIZE = { balloon: 6, build: 5, listen: 5, ox: 6, connect: 5, wordpath: 5, wheel: WHEEL_GOAL };
+  const TOTAL = { balloon: 6, build: 5, listen: 5, ox: 6, connect: 5, wordpath: 5, wheel: WHEEL_GOAL };
+  const HAS_NEXT_ROUND = new Set(["balloon", "build", "listen", "ox", "connect", "wordpath"]);
   const NUM = { 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
 
   const META = {
@@ -139,15 +161,35 @@
       review: "Sentences to review",
       perfect: "Perfect run — every sentence built on the first try! 🧩"
     },
-    match: {
-      name: "Pair Match", icon: "🃏", unit: "pairs",
-      tileTitle: "Match the pairs",
-      tileText: "Flip two cards and match the Hangul with its English meaning.",
-      setupHand: "Match & listen",
-      sideTitle: "Match & listen",
-      sideText: "Tap a Hangul card to hear it, then find its English match.",
-      review: "Pairs to review",
-      perfect: "Perfect run — every pair matched on the first try! 🃏"
+    listen: {
+      name: "Quick Listen", icon: "🎧", unit: "questions",
+      tileTitle: "Listen and pick the meaning",
+      tileText: "Hear the Korean word with no text, then choose the right English meaning from three choices.",
+      setupHand: "Listen closely",
+      sideTitle: "Listen & choose",
+      sideText: "Hear the Korean word — no Hangul until you answer — then pick its English meaning.",
+      review: "Words to review",
+      perfect: "Perfect run — every word heard on the first try! 🎧"
+    },
+    ox: {
+      name: "Speed O/X", icon: "⭕❌", unit: "questions",
+      tileTitle: "True or false — fast!",
+      tileText: "Read the Korean word and its meaning. Right or wrong? Tap ⭕ 맞다 or ❌ 틀리다.",
+      setupHand: "True or false?",
+      sideTitle: "Think fast",
+      sideText: "Check the Korean word against the English meaning, then tap ⭕ 맞다 or ❌ 틀리다.",
+      review: "Words to review",
+      perfect: "Perfect run — every call was right! ⭕❌"
+    },
+    connect: {
+      name: "Picture Connect", icon: "🔗", unit: "pairs",
+      tileTitle: "Connect the pictures to the words",
+      tileText: "Tap a picture, then tap the Korean word that matches it — a coloured line connects them.",
+      setupHand: "Connect picture & word",
+      sideTitle: "Match & connect",
+      sideText: "Tap a picture on the left and its Korean word on the right — a green line locks them together.",
+      review: "Words to review",
+      perfect: "Perfect run — every picture connected on the first try! 🔗"
     },
     wordpath: {
       name: "Word Path", icon: "🔤", unit: "words",
@@ -159,16 +201,6 @@
       review: "Words to review",
       perfect: "Perfect run — every word connected on the first try! 🔤"
     },
-    openbox: {
-      name: "Open the Box", icon: "🎁", unit: "boxes",
-      tileTitle: "Open the mystery boxes",
-      tileText: "Tap a numbered box to reveal a word: Korean, audio, romanisation and English.",
-      setupHand: "Open the boxes",
-      sideTitle: "Open & listen",
-      sideText: "Tap a numbered box, hear the Korean, and read what is inside.",
-      review: "Words to review",
-      perfect: "All boxes opened! 🎁"
-    },
     wheel: {
       name: "Spin the Wheel", icon: "🎡", unit: "spins",
       tileTitle: "Spin the wheel",
@@ -178,50 +210,39 @@
       sideText: "Give the wheel a spin, then listen to the word it lands on.",
       review: "Words to review",
       perfect: "Three spins done! 🎡"
-    },
-    flashcards: {
-      name: "Flash Cards", icon: "🃏", unit: "cards",
-      tileTitle: "Flip the flash cards",
-      tileText: "Read the Korean, tap the card to flip, and check the romanisation and English.",
-      setupHand: "Flip & check",
-      sideTitle: "Flip & remember",
-      sideText: "Tap a card to flip it over, then mark the cards you know.",
-      review: "Cards to review",
-      perfect: "Perfect run — you know every card! 🃏"
     }
   };
   const COPY = D.copy || {};
   function copyFor(kind) {
     const m = META[kind];
-    const n = TOTAL[kind];
     const def = {
       sideText: m.sideText,
       setupText: kind === "balloon"
-        ? `${NUM[n] || n} Day ${D.day} words from your book. Listen to the word or read the meaning, then pop the right balloon.`
+        ? `Six Day ${D.day} words this round. Listen to the word or read the meaning, then pop the right balloon.`
         : kind === "build"
-          ? `${NUM[n] || n} Day ${D.day} sentences from your book. Read the situation, then tap the word blocks in order to finish the sentence.`
-          : kind === "match"
-            ? `${NUM[n] || n} Day ${D.day} pairs from your book. Flip two cards and match each Hangul card with its English meaning.`
-            : kind === "wordpath"
-              ? `${NUM[n] || n} Day ${D.day} words from your book. Read the meaning, then drag across neighbouring tiles — or tap them one by one — to spell the Korean word.`
-              : kind === "openbox"
-                ? `${NUM[OPENBOX.length] || OPENBOX.length} Day ${D.day} words from your book. Tap a numbered box to reveal a word: hear it, then read the romanisation and English.`
-                : kind === "wheel"
-                  ? `${NUM[WHEEL.length] || WHEEL.length} Day ${D.day} words from your book. Spin the wheel to win a word, listen to it, then read the romanisation and English. Three spins complete the game.`
-                  : `${NUM[FLASHCARDS.length] || FLASHCARDS.length} Day ${D.day} cards from your book. Read the Korean, tap the card to flip it over, then check the romanisation and English. Mark each card you know.`,
+          ? `Five Day ${D.day} sentences this round. Read the situation, then tap the word blocks in order to finish the sentence.`
+          : kind === "listen"
+            ? `Five Day ${D.day} words this round. Listen to the Korean — no text — then choose the right English meaning from three choices.`
+            : kind === "ox"
+              ? `Six Day ${D.day} quick checks this round. Read the Korean word and the meaning, then tap ⭕ 맞다 or ❌ 틀리다.`
+              : kind === "connect"
+                ? `Five Day ${D.day} pictures this round. Tap a picture, then tap the Korean word that matches it to draw a line between them.`
+                : kind === "wordpath"
+                  ? `Five Day ${D.day} words this round. Read the meaning, then drag across neighbouring tiles — or tap them one by one — to spell the Korean word.`
+                  : `${NUM[WHEEL.length] || WHEEL.length} Day ${D.day} words on the wheel. Spin to win a word, listen to it, then read the romanisation and English. Three spins complete the game.`,
       noteTitle: kind === "balloon"
-        ? `${n} words from your Day ${D.day} book`
+        ? `6 words per round from your Day ${D.day} book`
         : kind === "build"
-          ? `${n} sentences from your Day ${D.day} book`
-          : kind === "match"
-            ? `${n} pairs from your Day ${D.day} book`
-            : kind === "wordpath"
-              ? `${n} words from your Day ${D.day} book`
-              : kind === "openbox"
-                ? `${OPENBOX.length} words from your Day ${D.day} book`
-                : kind === "wheel"
-                  ? `${WHEEL.length} words from your Day ${D.day} book`
-                  : `${FLASHCARDS.length} cards from your Day ${D.day} book`,
+          ? `5 sentences per round from your Day ${D.day} book`
+          : kind === "listen"
+            ? `5 words per round from your Day ${D.day} book`
+            : kind === "ox"
+              ? `6 quick checks per round from your Day ${D.day} book`
+              : kind === "connect"
+                ? `5 pictures per round from your Day ${D.day} book`
+                : kind === "wordpath"
+                  ? `5 words per round from your Day ${D.day} book`
+                  : `${WHEEL.length} words on the wheel from your Day ${D.day} book`,
       noteText: kind === "build" && D.day === "01"
         ? "T-money, the airport train, hotel check-in, food delivery and the convenience store."
         : "Everyday Korean from your travel book."
@@ -298,6 +319,29 @@
     audio.addEventListener("error", fail, { once: true });
     try { const p = audio.play(); if (p && p.catch) p.catch(fail); } catch (e) { fail(); }
     setTimeout(() => { if (!started) fail(); }, 4000);   /* only if neither playing nor error fired */
+  }
+
+  /* ---------- tiny sound effects (WebAudio chime — no extra files) ---------- */
+  let sfxCtx = null;
+  function sfx(ok) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      const t = sfxCtx.currentTime;
+      const notes = ok ? [[660, 0], [880, 0.09], [1320, 0.18]] : [[220, 0], [165, 0.12]];
+      notes.forEach(([f, d]) => {
+        const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+        o.type = ok ? "sine" : "triangle";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + d);
+        g.gain.exponentialRampToValueAtTime(ok ? 0.12 : 0.08, t + d + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d + (ok ? 0.18 : 0.16));
+        o.connect(g); g.connect(sfxCtx.destination);
+        o.start(t + d); o.stop(t + d + 0.26);
+      });
+    } catch (e) {}
   }
 
   /* ---------- shell ---------- */
@@ -471,14 +515,6 @@
           <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
           <button class="primary" id="start">Start game →</button>
         </div>`, "build"));
-    } else if (kind === "match") {
-      screen(frame("Pair Match", kickerFor("match"), `
-        <div class="setup">
-          <div class="hand">${esc(m.setupHand)}</div>
-          <p>${esc(cp.setupText)}</p>
-          <div class="prompt cash"><b>${esc(cp.noteTitle)}</b><p>${esc(cp.noteText)}</p></div>
-          <button class="primary" id="start">Start game →</button>
-        </div>`, "match"));
     } else if (kind === "wordpath") {
       screen(frame("Word Path", kickerFor("wordpath"), `
         <div class="setup">
@@ -499,20 +535,21 @@
     $("#back").onclick = home;
     $("#start").onclick = () => start(kind);
   }
-  function start(kind) {
-    if (kind === "balloon") startBalloon();
-    else if (kind === "build") startBuild();
-    else if (kind === "match") startMatch();
-    else if (kind === "wordpath") startWordpath();
-    else if (kind === "openbox") startOpenbox();
+  function start(kind, items) {
+    if (kind === "balloon") startBalloon(items);
+    else if (kind === "build") startBuild(items);
+    else if (kind === "wordpath") startWordpath(items);
+    else if (kind === "listen") startListen(items);
+    else if (kind === "ox") startOx(items);
+    else if (kind === "connect") startConnect(items);
     else if (kind === "wheel") startWheel();
-    else if (kind === "flashcards") startFlashcards();
   }
 
   /* ================= 🎈 Balloon Pop ================= */
-  function startBalloon() {
-    const pool = shuffle(WORDS).map((w, i) => ({ item: w, type: selectedMode === "mixed" ? (i % 2 === 0 ? "listen" : "meaning") : selectedMode }));
-    state = { kind: "balloon", pool, i: 0, score: 0, attempts: 0, solved: false, review: [] };
+  function startBalloon(items) {
+    const round = items && items.length ? items : drawRound("balloon", WORDS);
+    const pool = round.map((w, i) => ({ item: w, type: selectedMode === "mixed" ? (i % 2 === 0 ? "listen" : "meaning") : selectedMode }));
+    state = { kind: "balloon", pool, roundItems: round, i: 0, score: 0, attempts: 0, solved: false, review: [] };
     questionBalloon();
   }
 
@@ -595,8 +632,9 @@
   }
 
   /* ================= 🧩 Sentence Builder ================= */
-  function startBuild() {
-    state = { kind: "build", pool: shuffle(SENTENCES), i: 0, score: 0, attempts: 0, solved: false, review: [], blocks: [], order: [], placed: [], wrongFlash: false };
+  function startBuild(items) {
+    const round = items && items.length ? items : drawRound("build", SENTENCES);
+    state = { kind: "build", pool: round, roundItems: round, i: 0, score: 0, attempts: 0, solved: false, review: [], blocks: [], order: [], placed: [], wrongFlash: false };
     questionBuild();
   }
 
@@ -715,106 +753,163 @@
     }
   }
 
-  /* ================= 🃏 Pair Match ================= */
-  const MATCH_ROUND_SIZE = 4;
-
-  function startMatch() {
-    const pool = shuffle(PAIRS);
-    const rounds = [];
-    for (let k = 0; k < pool.length; k += MATCH_ROUND_SIZE) rounds.push(pool.slice(k, k + MATCH_ROUND_SIZE));
-    state = { kind: "match", rounds, r: 0, score: 0, matchedTotal: 0, mistakes: new Set(), review: [], roundMatched: new Set(), cards: [], flipped: [], lock: false };
-    questionMatch();
+  /* ================= 🎧 Quick Listen (5 questions) ================= */
+  function startListen(items) {
+    const round = items && items.length ? items : drawRound("listen", VOCAB);
+    state = { kind: "listen", pool: round, roundItems: round, i: 0, score: 0, answered: false, review: [] };
+    questionListen();
   }
 
-  function questionMatch() {
-    const { rounds, r, score } = state;
-    const roundPairs = rounds[r];
-    state.cards = shuffle(roundPairs.flatMap(p => [
-      { uid: p.id + "-ko", pid: p.id, side: "ko", item: p },
-      { uid: p.id + "-en", pid: p.id, side: "en", item: p }
-    ]));
-    state.flipped = [];
-    state.roundMatched = new Set();
-    state.lock = false;
+  function questionListen() {
+    const { pool, i, score } = state;
+    const item = pool[i];
+    const distractors = shuffle(VOCAB.filter(w => w.id !== item.id && w.en !== item.en)).slice(0, 2);
+    state.choices = shuffle([item, ...distractors]);
+    state.answered = false;
 
     const body = `
-      <div class="status-row"><span>Round ${r + 1} of ${rounds.length}</span><span>${score} correct</span></div>
-      <div class="track" aria-label="Progress"><div style="width:${(state.matchedTotal / PAIRS.length) * 100}%"></div></div>
-      <div class="prompt build-prompt">
-        <div class="prompt-title">Flip two cards and find a matching pair</div>
-        <p class="context">Match each Hangul card with its English meaning. Tap a Hangul card to hear it.</p>
-        <button class="hint-toggle" id="hintToggle" aria-expanded="false">Show hint (로마자 + English)</button>
-        <div class="hint-box" id="hintBox" hidden>${roundPairs.map(p => `<div class="hint-row"><b lang="ko">${esc(p.ko)}</b> <span class="rom">${esc(romH(p.rom))}</span> · ${esc(p.en)}</div>`).join("")}</div>
+      <div class="status-row"><span>Question ${i + 1} of ${pool.length}</span><span>${score} correct</span></div>
+      <div class="track" aria-label="Progress"><div style="width:${(i / pool.length) * 100}%"></div></div>
+      <div class="prompt listen-prompt">
+        <div class="prompt-title">🎧 Listen and choose the meaning</div>
+        <div class="listen-stage">
+          <button class="listen-big" id="playTarget" aria-label="Play the Korean again"><span class="lb-icon" aria-hidden="true">▶</span><span>Listen again</span></button>
+          <div class="audio-status" role="status" data-audio-status></div>
+        </div>
+        <button class="hint-toggle" id="hintToggle" aria-expanded="false">Show hint (한글 + 로마자)</button>
+        <div class="hint-box" id="hintBox" hidden><b lang="ko">${esc(item.ko)}</b> · <span class="rom">${esc(romH(item.rom))}</span></div>
       </div>
-      <div class="match-board" id="matchBoard" aria-label="Pair cards">
-        ${state.cards.map((c, ci) => `<button class="mcard" data-ci="${ci}" aria-label="Card ${ci + 1}" aria-pressed="false" ${c.side === "ko" ? 'lang="ko"' : ""}><span class="mcard-text">${esc(c.side === "ko" ? c.item.ko : c.item.en)}</span></button>`).join("")}
+      <div class="choice-list" id="choiceList" role="group" aria-label="Choose the meaning">
+        ${state.choices.map(w => `<button class="choice" data-id="${w.id}">${esc(w.en)}</button>`).join("")}
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="audio-status" role="status" data-audio-status></div>
-      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>${r === rounds.length - 1 ? "See results" : "Next round"} →</button></div>`;
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>${i === pool.length - 1 ? "See results" : "Next question"} →</button></div>`;
 
-    screen(frame("Pair Match", kickerFor("match"), body, "match"));
-    bindCommon("match");
+    screen(frame("Quick Listen", kickerFor("listen"), body, "listen"));
+    bindCommon("listen");
+    $("#playTarget").onclick = () => play(item);
     $("#hintToggle").onclick = () => toggleHint();
-    app.querySelectorAll(".mcard").forEach(b => { b.onclick = () => flipCard(Number(b.dataset.ci)); });
-    $("#next").onclick = () => {
-      if (state.r + 1 === state.rounds.length) finishGame("match");
-      else { state.r++; questionMatch(); }
-    };
+    app.querySelectorAll(".choice").forEach(b => { b.onclick = () => chooseListen(Number(b.dataset.id), b); });
+    $("#next").onclick = () => { if (state.i + 1 === state.pool.length) finishGame("listen"); else { state.i++; questionListen(); } };
+    play(item);          /* the Korean is heard first — no Hangul or romanisation on screen */
   }
 
-  function flipCard(ci) {
-    if (!state || state.kind !== "match" || state.lock) return;
-    const card = state.cards[ci];
-    if (!card || state.flipped.includes(ci) || state.roundMatched.has(card.pid)) return;
-    const btn = app.querySelector(`.mcard[data-ci="${ci}"]`);
-    if (!btn || btn.disabled) return;
-    state.flipped.push(ci);
-    btn.classList.add("flipped");
-    btn.setAttribute("aria-pressed", "true");
-    if (card.side === "ko") play(card.item);
-    if (state.flipped.length < 2) return;
-
-    const a = state.cards[state.flipped[0]], b = state.cards[state.flipped[1]];
-    const btnA = app.querySelector(`.mcard[data-ci="${state.flipped[0]}"]`);
-    const btnB = app.querySelector(`.mcard[data-ci="${state.flipped[1]}"]`);
+  function chooseListen(id, btn) {
+    if (!state || state.kind !== "listen" || state.answered) return;
+    state.answered = true;
+    const item = state.pool[state.i];
+    const ok = id === item.id;
     const f = $("#feedback");
-
-    if (a.pid === b.pid && a.side !== b.side) {
-      const item = a.item;
-      state.flipped = [];
-      state.roundMatched.add(a.pid);
-      state.matchedTotal++;
-      if (!state.mistakes.has(a.pid)) state.score++;
-      else state.review.push({ item });
-      [btnA, btnB].forEach(el => { el.classList.add("matched"); el.disabled = true; });
+    app.querySelectorAll(".choice").forEach(b => {
+      b.disabled = true;
+      if (Number(b.dataset.id) === item.id) b.classList.add("correct");
+    });
+    if (ok) {
+      state.score++;
+      sfx(true);
       f.className = "feedback";
-      f.innerHTML = `<strong>✓ Match!</strong>
+      f.innerHTML = `<strong>✓ Correct!</strong>
         <p><b lang="ko">${esc(item.ko)}</b> · <span class="rom">${esc(romH(item.rom))}</span> — ${esc(item.en)}</p>
-        <button class="listen secondary" id="playAudio">▶ Hear it</button>`;
-      $("#playAudio").onclick = () => play(item);
-      const s = app.querySelector(".status-row span:last-child"); if (s) s.textContent = state.score + " correct";
-      const t = app.querySelector(".track div"); if (t) t.style.width = (state.matchedTotal / PAIRS.length) * 100 + "%";
-      if (state.roundMatched.size === state.rounds[state.r].length) {
-        state.lock = true;
-        $("#hintBox").hidden = true;
-        $("#hintToggle").hidden = true;
-        $("#next").disabled = false;
-      }
+        <button class="listen secondary" id="playAudio">▶ Hear it again</button>
+        <div class="audio-status" role="status" data-audio-status></div>`;
     } else {
-      state.lock = true;
-      state.mistakes.add(a.pid);
-      state.mistakes.add(b.pid);
-      [btnA, btnB].forEach(el => el.classList.add("wrong"));
+      btn.classList.add("wrong");
+      state.review.push({ item });
+      sfx(false);
       f.className = "feedback wrong";
-      f.innerHTML = `<strong>Not quite — flip two different cards.</strong>`;
-      setTimeout(() => {
-        if (!state || state.kind !== "match") return;
-        [btnA, btnB].forEach(el => { if (el) { el.classList.remove("flipped", "wrong"); el.setAttribute("aria-pressed", "false"); } });
-        state.flipped = [];
-        state.lock = false;
-      }, 900);
+      f.innerHTML = `<strong>Not quite — the answer is “${esc(item.en)}”.</strong>
+        <p><b lang="ko">${esc(item.ko)}</b> · <span class="rom">${esc(romH(item.rom))}</span></p>
+        <button class="listen secondary" id="playAudio">▶ Hear it again</button>
+        <div class="audio-status" role="status" data-audio-status></div>`;
     }
+    const pa = $("#playAudio"); if (pa) pa.onclick = () => play(item);
+    $("#hintBox").hidden = true;
+    $("#hintToggle").hidden = true;
+    $("#next").disabled = false;
+    const s = app.querySelector(".status-row span:last-child"); if (s) s.textContent = state.score + " correct";
+    const t = app.querySelector(".track div"); if (t) t.style.width = ((state.i + 1) / state.pool.length) * 100 + "%";
+  }
+
+  /* ================= ⭕❌ Speed O/X (6 questions) ================= */
+  function startOx(items) {
+    const round = items && items.length ? items : drawRound("ox", VOCAB);
+    /* Half true, half false (3 of each in a 6-question round). */
+    const flags = shuffle(round.map((_, k) => k % 2 === 0));
+    const pool = round.map((item, k) => {
+      let isTrue = flags[k];
+      const others = VOCAB.filter(w => w.id !== item.id && w.en !== item.en);
+      if (!others.length) isTrue = true;
+      const shown = isTrue ? item : others[Math.floor(Math.random() * others.length)];
+      return { item, isTrue, shownEn: shown.en };
+    });
+    state = { kind: "ox", pool, roundItems: round, i: 0, score: 0, streak: 0, bestStreak: 0, answered: false, review: [] };
+    questionOx();
+  }
+
+  function questionOx() {
+    const { pool, i, score, streak } = state;
+    const q = pool[i];
+    state.answered = false;
+    const body = `
+      <div class="status-row"><span>Question ${i + 1} of ${pool.length}</span><span id="oxScore">${score} correct${streak >= 2 ? ` · 🔥 Combo ×${streak}` : ""}</span></div>
+      <div class="track" aria-label="Progress"><div style="width:${(i / pool.length) * 100}%"></div></div>
+      <div class="ox-card${streak >= 2 ? " combo" : ""}" id="oxCard">
+        <div class="combo-badge${streak >= 2 ? "" : " quiet"}" id="comboBadge">${streak >= 2 ? `🔥 Combo ×${streak}` : "⚡ Speed O/X"}</div>
+        <div class="ox-ko" lang="ko">${esc(q.item.ko)}</div>
+        <button class="listen secondary ox-listen" id="playWord">▶ Hear it</button>
+        <div class="ox-means">means</div>
+        <div class="ox-en">${esc(q.shownEn)}</div>
+      </div>
+      <div class="ox-buttons" role="group" aria-label="True or false">
+        <button class="ox-btn ox-true" data-answer="true"><span class="ox-mark" aria-hidden="true">⭕</span><span class="ox-ko-label">맞다</span><small>True</small></button>
+        <button class="ox-btn ox-false" data-answer="false"><span class="ox-mark" aria-hidden="true">❌</span><span class="ox-ko-label">틀리다</span><small>False</small></button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>${i === pool.length - 1 ? "See results" : "Next"} →</button></div>`;
+
+    screen(frame("Speed O/X", kickerFor("ox"), body, "ox"));
+    bindCommon("ox");
+    $("#playWord").onclick = () => play(q.item);
+    app.querySelectorAll(".ox-btn").forEach(b => { b.onclick = () => answerOx(b.dataset.answer === "true", b); });
+    $("#next").onclick = () => { if (state.i + 1 === state.pool.length) finishGame("ox"); else { state.i++; questionOx(); } };
+  }
+
+  function answerOx(saysTrue, btn) {
+    if (!state || state.kind !== "ox" || state.answered) return;
+    state.answered = true;
+    const q = state.pool[state.i];
+    const correct = saysTrue === q.isTrue;
+    const f = $("#feedback");
+    app.querySelectorAll(".ox-btn").forEach(b => { b.disabled = true; });
+    const rightBtn = app.querySelector(q.isTrue ? ".ox-true" : ".ox-false");
+    if (rightBtn) rightBtn.classList.add("correct");
+    if (correct) {
+      state.score++;
+      state.streak++;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+      btn.classList.add("correct");
+      sfx(true);
+      f.className = "feedback";
+      f.innerHTML = `<strong>${state.streak >= 2 ? `🔥 Combo ×${state.streak} — ` : ""}Correct! ✓</strong>
+        <p><b lang="ko">${esc(q.item.ko)}</b> · <span class="rom">${esc(romH(q.item.rom))}</span> — ${esc(q.item.en)}</p>`;
+    } else {
+      state.streak = 0;
+      btn.classList.add("wrong");
+      state.review.push({ item: q.item });
+      sfx(false);
+      f.className = "feedback wrong";
+      f.innerHTML = `<strong>Not quite — the answer is ${q.isTrue ? "⭕ 맞다 (true)" : "❌ 틀리다 (false)"}.</strong>
+        <p><b lang="ko">${esc(q.item.ko)}</b> · <span class="rom">${esc(romH(q.item.rom))}</span> — ${esc(q.item.en)}</p>`;
+    }
+    const badge = $("#comboBadge");
+    if (badge) {
+      if (state.streak >= 2) { badge.classList.remove("quiet"); badge.textContent = `🔥 Combo ×${state.streak}`; }
+      else { badge.classList.add("quiet"); badge.textContent = "⚡ Speed O/X"; }
+    }
+    const card = $("#oxCard"); if (card) card.classList.toggle("combo", state.streak >= 2);
+    const s = $("#oxScore"); if (s) s.textContent = state.score + " correct" + (state.streak >= 2 ? ` · 🔥 Combo ×${state.streak}` : "");
+    const t = app.querySelector(".track div"); if (t) t.style.width = ((state.i + 1) / state.pool.length) * 100 + "%";
+    $("#next").disabled = false;
   }
 
   /* ================= 🔤 Word Path ================= */
@@ -822,8 +917,9 @@
   const wpAdjacent = (a, b) => Math.abs(Math.floor(a / WP_SIZE) - Math.floor(b / WP_SIZE)) + Math.abs((a % WP_SIZE) - (b % WP_SIZE)) === 1;
   const wpTargetOf = item => String(item.ko).replace(/\s+/g, "");
 
-  function startWordpath() {
-    state = { kind: "wordpath", pool: shuffle(WORDPATH), i: 0, score: 0, attempts: 0, solved: false, review: [], path: [], dragging: false, lastIdx: -1, locked: false };
+  function startWordpath(items) {
+    const round = items && items.length ? items : drawRound("wordpath", WORDPATH);
+    state = { kind: "wordpath", pool: round, roundItems: round, i: 0, score: 0, attempts: 0, solved: false, review: [], path: [], dragging: false, lastIdx: -1, locked: false };
     questionWordpath();
   }
 
@@ -1006,71 +1102,163 @@
 
   window.addEventListener("pointerup", wpEndDrag);
   window.addEventListener("pointercancel", wpEndDrag);
-  window.addEventListener("resize", () => { if (state && state.kind === "wordpath") wpDraw(); });
+  window.addEventListener("resize", () => { if (state && state.kind === "wordpath") wpDraw(); if (state && state.kind === "connect") drawConnectLines(); });
 
-  /* ================= 🎁 Open the Box (Day 04 · Day 12) ================= */
-  function startOpenbox() {
-    state = { kind: "openbox", items: shuffle(OPENBOX), opened: new Set(), current: -1, score: 0, review: [] };
-    questionOpenbox();
-  }
-
-  function questionOpenbox() {
-    const items = state.items;
-    const body = `
-      <div class="status-row"><span>Boxes opened <b id="obCount">0</b> of ${items.length}</span><span id="obHint">Tap a box to open it</span></div>
-      <div class="track" aria-label="Progress"><div id="obTrack" style="width:0%"></div></div>
-      <div class="ob-grid" id="obGrid" role="group" aria-label="Mystery boxes">
-        ${items.map((it, i) => `<button type="button" class="obox" data-i="${i}" aria-label="Open box ${i + 1}"><span class="obox-inner"><span class="obox-num">${i + 1}</span></span></button>`).join("")}
-      </div>
-      <div class="ob-stage" id="obStage" aria-live="polite"></div>
-      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>Done ✓</button></div>`;
-
-    screen(frame("Open the Box", kickerFor("openbox"), body, "openbox"));
-    bindCommon("openbox");
-    app.querySelectorAll(".obox").forEach(b => { b.onclick = () => openBox(Number(b.dataset.i)); });
-    $("#next").onclick = () => {
-      state.score = state.items.length;
-      state.review = [];
-      finishGame("openbox");
+  /* ================= 🔗 Picture Connect (5 pairs) ================= */
+  const PC_FALLBACK_PIC = "🖼️";
+  function startConnect(items) {
+    const round = items && items.length ? items : drawRound("connect", VOCAB);
+    state = {
+      kind: "connect", pool: round, roundItems: round,
+      left: shuffle(round), right: shuffle(round),
+      picId: null, wordId: null, links: [], matched: new Set(), mistakes: new Set(),
+      score: 0, review: [], lock: false
     };
+    questionConnect();
   }
 
-  function openBox(i) {
-    if (!state || state.kind !== "openbox") return;
-    const it = state.items[i];
-    const btn = app.querySelector(`.obox[data-i="${i}"]`);
-    if (!it || !btn) return;
-    const first = !state.opened.has(i);
-    if (first) {
-      state.opened.add(i);
-      btn.classList.add("opened");
-      btn.innerHTML = `<span class="obox-inner"><span class="obox-ko" lang="ko">${esc(it.ko)}</span></span>`;
-      btn.setAttribute("aria-label", `Box ${i + 1}, opened: ${it.ko}`);
+  function questionConnect() {
+    const { left, right, pool } = state;
+    const body = `
+      <div class="status-row"><span>Connected <b id="pcCount">0</b> of ${pool.length} pairs</span><span id="pcScore">0 correct</span></div>
+      <div class="track" aria-label="Progress"><div id="pcTrack" style="width:0%"></div></div>
+      <div class="prompt connect-prompt">
+        <div class="prompt-title">🔗 Connect each picture to the Korean word</div>
+        <p class="context">Tap a picture on the left, then tap its Korean word on the right. Tap a word to hear it.</p>
+        <button class="hint-toggle" id="hintToggle" aria-expanded="false">Show hint (English meaning)</button>
+      </div>
+      <div class="pc-board" id="pcBoard">
+        <svg class="pc-lines" id="pcLines" aria-hidden="true"></svg>
+        <div class="pc-col pc-left" role="group" aria-label="Pictures">
+          ${left.map(it => `<button type="button" class="pc-card pc-pic" data-side="pic" data-id="${it.id}" aria-label="Picture card" aria-pressed="false"><span class="pc-emoji" aria-hidden="true">${esc(it.pic || PC_FALLBACK_PIC)}</span><span class="pc-en-hint" hidden>${esc(it.en)}</span></button>`).join("")}
+        </div>
+        <div class="pc-col pc-right" role="group" aria-label="Korean words">
+          ${right.map(it => `<button type="button" class="pc-card pc-word" data-side="word" data-id="${it.id}" lang="ko" aria-pressed="false">${esc(it.ko)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="audio-status" role="status" data-audio-status></div>
+      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" disabled>See results →</button></div>`;
+
+    screen(frame("Picture Connect", kickerFor("connect"), body, "connect"));
+    bindCommon("connect");
+    $("#hintToggle").onclick = () => toggleConnectHint();
+    app.querySelectorAll(".pc-card").forEach(b => { b.onclick = () => tapConnect(b.dataset.side, Number(b.dataset.id), b); });
+    $("#next").onclick = () => finishGame("connect");
+    requestAnimationFrame(drawConnectLines);
+  }
+
+  function toggleConnectHint() {
+    const btn = $("#hintToggle");
+    const spans = app.querySelectorAll(".pc-en-hint");
+    if (!btn || !spans.length) return;
+    const open = spans[0].hidden;
+    spans.forEach(s => { s.hidden = !open; });
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Hide hint (English meaning)" : "Show hint (English meaning)";
+    requestAnimationFrame(drawConnectLines);
+  }
+
+  function tapConnect(side, id, btn) {
+    if (!state || state.kind !== "connect" || state.lock) return;
+    const item = state.pool.find(x => x.id === id);
+    if (!item) return;
+    if (side === "word") play(item);
+    if (state.matched.has(id)) return;
+    if (side === "pic") state.picId = state.picId === id ? null : id;
+    else state.wordId = state.wordId === id ? null : id;
+    syncConnectSelection();
+    if (state.picId == null || state.wordId == null) return;
+
+    const pid = state.picId, wid = state.wordId;
+    const f = $("#feedback");
+    if (pid === wid) {
+      state.matched.add(pid);
+      state.links.push({ pic: pid, word: wid, color: "ok" });
+      state.picId = null; state.wordId = null;
+      if (!state.mistakes.has(pid)) state.score++;
+      else state.review.push({ item });
+      sfx(true);
+      syncConnectSelection();
+      updateConnectStatus();
+      play(item);
+      if (f) { f.className = "feedback"; f.innerHTML = `<strong>✓ Connected!</strong><p><b lang="ko">${esc(item.ko)}</b> · <span class="rom">${esc(romH(item.rom))}</span> — ${esc(item.en)}</p>`; }
+      requestAnimationFrame(drawConnectLines);
+      if (state.matched.size === state.pool.length) connectComplete();
+    } else {
+      state.lock = true;
+      state.mistakes.add(pid); state.mistakes.add(wid);
+      state.links.push({ pic: pid, word: wid, color: "bad" });
+      syncConnectSelection();
+      requestAnimationFrame(drawConnectLines);
+      const picBtn = app.querySelector(`.pc-pic[data-id="${pid}"]`);
+      const wordBtn = app.querySelector(`.pc-word[data-id="${wid}"]`);
+      [picBtn, wordBtn].forEach(el => { if (el) el.classList.add("wrong"); });
+      if (f) { f.className = "feedback wrong"; f.innerHTML = `<strong>Not quite — try another pair.</strong>`; }
+      sfx(false);
+      setTimeout(() => {
+        if (!state || state.kind !== "connect") return;
+        state.links = state.links.filter(l => l.color !== "bad");
+        [picBtn, wordBtn].forEach(el => { if (el) el.classList.remove("wrong"); });
+        state.picId = null; state.wordId = null;
+        state.lock = false;
+        syncConnectSelection();
+        drawConnectLines();
+        const fb = $("#feedback");
+        if (fb && fb.classList.contains("wrong")) { fb.className = "feedback"; fb.innerHTML = ""; }
+      }, 650);
     }
-    btn.classList.remove("pop");
-    void btn.offsetWidth;
-    btn.classList.add("pop");
-    state.current = i;
-    app.querySelectorAll(".obox").forEach(b => b.classList.toggle("current", b === btn));
-    const count = $("#obCount"); if (count) count.textContent = state.opened.size;
-    const tr = $("#obTrack"); if (tr) tr.style.width = (state.opened.size / state.items.length) * 100 + "%";
-    const allOpen = state.opened.size === state.items.length;
-    const hint = $("#obHint"); if (hint) hint.textContent = allOpen ? "All boxes opened ✓" : "Tap a box to open it";
-    const next = $("#next"); if (next) next.disabled = !allOpen;
-    const stage = $("#obStage");
-    if (stage) {
-      stage.innerHTML = `<div class="ob-card" role="status">
-        <div class="ob-badge">Box ${i + 1}</div>
-        <div class="ob-ko" lang="ko">${esc(it.ko)}</div>
-        <button class="listen" id="obPlay">▶ Hear it</button>
-        <div class="ob-rom"><span class="rom">${esc(romH(it.rom))}</span></div>
-        <div class="ob-en">${esc(it.en)}</div>
-        <div class="audio-status" role="status" data-audio-status></div>
-      </div>`;
-      const pb = $("#obPlay");
-      if (pb) pb.onclick = () => play(it);
-    }
-    play(it);
+  }
+
+  function syncConnectSelection() {
+    app.querySelectorAll(".pc-card").forEach(b => {
+      const id = Number(b.dataset.id), side = b.dataset.side;
+      const matched = state.matched.has(id);
+      const sel = (side === "pic" && state.picId === id) || (side === "word" && state.wordId === id);
+      b.classList.toggle("matched", matched);
+      b.classList.toggle("selected", sel && !matched);
+      b.disabled = matched;
+      b.setAttribute("aria-pressed", String(sel));
+    });
+  }
+
+  function updateConnectStatus() {
+    const c = $("#pcCount"); if (c) c.textContent = state.matched.size;
+    const sc = $("#pcScore"); if (sc) sc.textContent = state.score + " correct";
+    const tr = $("#pcTrack"); if (tr) tr.style.width = (state.matched.size / state.pool.length) * 100 + "%";
+  }
+
+  function connectComplete() {
+    const f = $("#feedback");
+    if (f) { f.className = "feedback"; f.innerHTML = `<strong>All ${state.pool.length} pairs connected ✓</strong><p>Tap “See results” to finish.</p>`; }
+    const ht = $("#hintToggle"); if (ht) ht.hidden = true;
+    const next = $("#next"); if (next) next.disabled = false;
+  }
+
+  function drawConnectLines() {
+    if (!state || state.kind !== "connect") return;
+    const board = $("#pcBoard"), svg = $("#pcLines");
+    if (!board || !svg) return;
+    const box = board.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    svg.setAttribute("viewBox", `0 0 ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const NS = "http://www.w3.org/2000/svg";
+    const centre = el => {
+      const r = el.getBoundingClientRect();
+      return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
+    };
+    state.links.forEach(l => {
+      const p = board.querySelector(`.pc-pic[data-id="${l.pic}"]`);
+      const w = board.querySelector(`.pc-word[data-id="${l.word}"]`);
+      if (!p || !w) return;
+      const [x1, y1] = centre(p), [x2, y2] = centre(w);
+      const ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", x1.toFixed(1)); ln.setAttribute("y1", y1.toFixed(1));
+      ln.setAttribute("x2", x2.toFixed(1)); ln.setAttribute("y2", y2.toFixed(1));
+      ln.setAttribute("class", l.color === "bad" ? "pc-line bad" : "pc-line ok");
+      svg.appendChild(ln);
+    });
   }
 
   /* ================= 🎡 Spin the Wheel (Day 07) ================= */
@@ -1097,7 +1285,7 @@
   }
 
   function startWheel() {
-    state = { kind: "wheel", items: WHEEL, rotation: 0, spins: 0, used: new Set(), spinning: false, current: null, score: 0, review: [], token: 0 };
+    state = { kind: "wheel", items: WHEEL, roundItems: WHEEL, rotation: 0, spins: 0, used: new Set(), spinning: false, current: null, score: 0, review: [], token: 0 };
     const body = `
       <div class="status-row"><span>Spins <b id="whSpins">0</b> / ${WHEEL_GOAL}</span><span id="whHint">Tap SPIN! to win a word</span></div>
       <div class="track" aria-label="Progress"><div id="whTrack" style="width:0%"></div></div>
@@ -1183,100 +1371,6 @@
     if (it) play(it);
   }
 
-  /* ================= 🃏 Flash Cards (Day 10) ================= */
-  function startFlashcards() {
-    state = { kind: "flashcards", items: shuffle(FLASHCARDS), idx: 0, known: new Set(), seen: new Set(), flipped: false, score: 0, review: [] };
-    questionFlashcards();
-  }
-
-  function questionFlashcards() {
-    const { items, idx, known, seen } = state;
-    const it = items[idx];
-    const isKnown = known.has(it.id);
-    const body = `
-      <div class="status-row"><span>Card ${idx + 1} of ${items.length}</span><span><b id="fcKnown">${known.size}</b> known ✓</span></div>
-      <div class="track" aria-label="Progress"><div id="fcTrack" style="width:${(seen.size / items.length) * 100}%"></div></div>
-      <div class="fc-stage">
-        <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-pressed="false" aria-label="Flash card: tap to flip">
-          <div class="fc-face fc-front">
-            <span class="fc-tag">Korean</span>
-            <span class="fc-ko" lang="ko">${esc(it.ko)}</span>
-            <button type="button" class="fc-listen" id="fcListen">▶ Hear it</button>
-            <span class="fc-tip">Tap the card to flip</span>
-          </div>
-          <div class="fc-face fc-back">
-            <span class="fc-tag">Romanisation &amp; English</span>
-            <span class="fc-rom rom">${esc(romH(it.rom))}</span>
-            <span class="fc-en">${esc(it.en)}</span>
-            <span class="fc-tip">Tap the card to see the Korean again</span>
-          </div>
-        </div>
-      </div>
-      <div class="fc-bar">
-        <button class="outline" id="fcPrev" ${idx === 0 ? "disabled" : ""}>← Prev</button>
-        <button class="outline fc-know${isKnown ? " known" : ""}" id="fcKnow" aria-pressed="${isKnown}">I know it ✓</button>
-        <button class="outline" id="fcNext" ${idx === items.length - 1 ? "disabled" : ""}>Next →</button>
-      </div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="audio-status" role="status" data-audio-status></div>
-      <div class="action-row"><button class="outline" id="restart">Restart</button><button class="primary" id="next" ${seen.size === items.length ? "" : "disabled"}>Done ✓</button></div>`;
-
-    screen(frame("Flash Cards", kickerFor("flashcards"), body, "flashcards"));
-    bindCommon("flashcards");
-    const card = $("#fcCard");
-    card.onclick = e => { if (e.target.closest("#fcListen")) return; flipFlashcard(); };
-    card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipFlashcard(); } };
-    $("#fcListen").onclick = e => { e.stopPropagation(); play(it); };
-    $("#fcPrev").onclick = () => { if (state.idx > 0) { state.idx--; state.flipped = false; questionFlashcards(); } };
-    $("#fcNext").onclick = () => { if (state.idx < state.items.length - 1) { state.idx++; state.flipped = false; questionFlashcards(); } };
-    $("#fcKnow").onclick = () => toggleKnown(it);
-    $("#next").onclick = () => {
-      state.score = state.known.size;
-      state.review = state.items.filter(x => !state.known.has(x.id)).map(x => ({ item: x }));
-      finishGame("flashcards");
-    };
-    if (seen.size === items.length) syncFlashcards();
-  }
-
-  function flipFlashcard() {
-    if (!state || state.kind !== "flashcards") return;
-    const card = $("#fcCard"); if (!card) return;
-    const it = state.items[state.idx];
-    if (state.flipped) {
-      state.flipped = false;
-      card.classList.remove("flipped");
-      card.setAttribute("aria-pressed", "false");
-      return;
-    }
-    state.flipped = true;
-    state.seen.add(it.id);
-    card.classList.add("flipped");
-    card.setAttribute("aria-pressed", "true");
-    syncFlashcards();
-  }
-
-  function toggleKnown(it) {
-    if (!state || state.kind !== "flashcards") return;
-    if (state.known.has(it.id)) state.known.delete(it.id);
-    else { state.known.add(it.id); state.seen.add(it.id); }
-    const btn = $("#fcKnow");
-    if (btn) { const on = state.known.has(it.id); btn.classList.toggle("known", on); btn.setAttribute("aria-pressed", String(on)); }
-    syncFlashcards();
-  }
-
-  function syncFlashcards() {
-    if (!state || state.kind !== "flashcards") return;
-    const total = state.items.length;
-    const k = $("#fcKnown"); if (k) k.textContent = state.known.size;
-    const t = $("#fcTrack"); if (t) t.style.width = (state.seen.size / total) * 100 + "%";
-    const d = $("#next"); if (d) d.disabled = state.seen.size < total;
-    const f = $("#feedback");
-    if (f) {
-      if (state.seen.size === total) { f.className = "feedback"; f.innerHTML = `<strong>All cards seen ✓</strong><p>Tap “Done ✓” to finish — or keep reviewing.</p>`; }
-      else { f.className = "feedback"; f.innerHTML = ""; }
-    }
-  }
-
   /* ================= results ================= */
   function finishGame(kind) {
     const score = state.score;
@@ -1288,20 +1382,29 @@
     store();
     const nextKind = GAMES.find(g => g !== kind && !progress[g + "Done"]);
     const other = nextKind ? `Try ${META[nextKind].icon} ${META[nextKind].name}` : "Back to home";
-    const body = `<div class="result"><div><div class="hand">Game complete!</div><h2>${score === total ? "Excellent!" : "Nice work!"}</h2><div class="result-score">${score} / ${total}</div><p>Best: ${progress[kind + "Best"]}/${total} ✓ · saved on this device.</p></div><div class="big-check" aria-hidden="true">✓</div></div>
+    const canNext = HAS_NEXT_ROUND.has(kind);
+    const actions = canNext
+      ? `<div class="action-row result-actions"><div class="action-secondary"><button class="outline" id="again">Play Again</button><button class="outline" id="other">${other} →</button></div><button class="primary" id="nextRound">Next ${total} →</button></div>`
+      : `<div class="action-row"><button class="outline" id="again">Play Again</button><button class="primary" id="other">${other} →</button></div>`;
+    const body = `<div class="result"><div><div class="hand">Round complete!</div><h2>${score === total ? "Excellent!" : "Nice work!"}</h2><div class="result-score">${score} / ${total}</div><p>Best: ${progress[kind + "Best"]}/${total} ✓ · saved on this device.</p></div><div class="big-check" aria-hidden="true">✓</div></div>
       ${review.length
         ? `<div class="review-list"><h3>${m.review}</h3>${review.map(r => `<div class="review-item"><strong lang="ko">${esc(r.item.ko)}</strong><p>${esc(romH(r.item.rom))} · ${esc(r.item.en)}</p></div>`).join("")}</div>`
         : `<p class="all-perfect">${m.perfect}</p>`}
-      <div class="action-row"><button class="outline" id="again">Play again</button><button class="primary" id="other">${other} →</button></div>`;
+      ${actions}`;
     screen(frame(m.name, "Results", body, kind));
     $("#back").onclick = home;
-    $("#again").onclick = () => setup(kind);
+    if ($("#nextRound")) $("#nextRound").onclick = () => start(kind);
+    $("#again").onclick = () => { resetDeck(kind); start(kind); };
     $("#other").onclick = () => { if (nextKind) setup(nextKind); else home(); };
   }
 
   function bindCommon(kind) {
     $("#back").onclick = home;
-    $("#restart").onclick = () => setup(kind);
+    $("#restart").onclick = () => {
+      const items = state && state.roundItems;
+      if (items && items.length) start(kind, items);
+      else setup(kind);
+    };
   }
 
   $("#home").onclick = home;

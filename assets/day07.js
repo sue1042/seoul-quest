@@ -10,17 +10,17 @@ window.SEOUL_QUEST = {
     blurb: "Practice the signs and phrases for a Korean day of leisure: sauna, karaoke, arcade and a film.",
     route: "Jjimjilbang → Karaoke → Arcade → PC bang → Cinema"
   },
-  games: ["balloon", "match", "wheel"],
+  games: ["balloon", "ox", "wheel"],
   copy: {
     balloon: {
       sideText: "Look for these words on leisure signs, lockers and cinema boards.",
-      noteTitle: "12 words from your Day 07 book",
+      noteTitle: "6 words per round from your Day 07 book",
       noteText: "Sauna, karaoke, arcade and cinema words from your day of local leisure."
     },
-    match: {
-      sideText: "Tap a Hangul card to hear it, then find its English match.",
-      noteTitle: "8 pairs from your Day 07 book",
-      noteText: "What you ask and what staff say at a jjimjilbang, noraebang, arcade and cinema."
+    ox: {
+      sideText: "Check the Korean word against its meaning — sauna, karaoke, arcade and cinema words.",
+      noteTitle: "6 quick checks per round from your Day 07 book",
+      noteText: "Sauna, karaoke, arcade and cinema words from your day of local leisure."
     },
     wheel: {
       sideText: "Give the wheel a spin, then listen to the word it lands on.",
@@ -28,7 +28,7 @@ window.SEOUL_QUEST = {
       noteText: "Sauna, karaoke, arcade and cinema words — spin, listen and read."
     }
   },
-  /* 🎈 Balloon Pop words (12) — Day 07 v3 */
+  /* 🎈 Balloon Pop · ⭕❌ Speed O/X words (12) — Day 07 v3 */
   words: [
     { id: 1,  ko: "찜질방",     rom: "jjimjilbang",           en: "Korean sauna" },
     { id: 2,  ko: "노래방",     rom: "noraebang",             en: "Karaoke" },
@@ -43,7 +43,7 @@ window.SEOUL_QUEST = {
     { id: 11, ko: "인형뽑기",   rom: "inhyeongppopgi",        en: "Claw machine" },
     { id: 12, ko: "자막",       rom: "jamak",                 en: "Subtitles" }
   ],
-  /* 🃏 Pair Match — 8 phrases from Day 07 v3 (jjimjilbang, karaoke, arcade, cinema) */
+  /* Day 07 conversation phrases — kept for mission audio references */
   pairs: [
     { id: 101, who: "you",   ko: "팔찌로 결제해요?",          rom: "paljjiro gyeoljehaeyo?",         en: "Do I pay with the wristband?" },
     { id: 102, who: "staff", ko: "팔찌 찍어 주세요.",         rom: "paljji jjigeo juseyo.",          en: "Please tap your wristband." },

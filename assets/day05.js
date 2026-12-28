@@ -10,17 +10,22 @@ window.SEOUL_QUEST = {
     blurb: "Practice food words, bargaining and permission questions from Gwangjang Market to Cheonggyecheon and DDP.",
     route: "Gwangjang Market → Pop-up store → Cheonggyecheon → DDP"
   },
-  games: ["build", "balloon"],
+  games: ["build", "balloon", "connect"],
   copy: {
     build: {
       sideText: "Read the situation and build what you would really say.",
-      noteTitle: "8 sentences from your Day 05 book",
+      noteTitle: "5 sentences per round from your Day 05 book",
       noteText: "Bargaining, asking permission and pop-up entry questions."
     },
     balloon: {
       sideText: "Look for these words on market signs, menus and queue boards.",
-      noteTitle: "12 words from your Day 05 book",
+      noteTitle: "6 words per round from your Day 05 book",
       noteText: "Market dishes, flavours and queue and event words from Gwangjang Market to DDP."
+    },
+    connect: {
+      sideText: "Match each picture to the Korean word — market dishes, flavours and queue words.",
+      noteTitle: "5 pictures per round from your Day 05 book",
+      noteText: "Market dishes, flavours and queue and event words — connect each picture to its word."
     }
   },
   /* 🧩 Sentence Builder sentences (8) — Day 05 v3 (includes 두 개 사면 좀 깎아 주세요.) */
@@ -90,20 +95,20 @@ window.SEOUL_QUEST = {
       blocks: ["여기서", "먹을 수", "있어요?"]
     }
   ],
-  /* 🎈 Balloon Pop words (12) — Day 05 v3 */
+  /* 🎈 Balloon Pop · 🔗 Picture Connect words (12) — Day 05 v3 */
   words: [
-    { id: 1,  ko: "빈대떡",     rom: "bindaetteok",       en: "Mung bean pancake" },
-    { id: 2,  ko: "육회",       rom: "yukhoe",            en: "Beef tartare" },
-    { id: 3,  ko: "꼬마김밥",   rom: "kkomagimbap",       en: "Mini gimbap" },
-    { id: 4,  ko: "순대",       rom: "sundae",            en: "Blood sausage" },
-    { id: 5,  ko: "모둠전",     rom: "modumjeon",         en: "Assorted jeon" },
-    { id: 6,  ko: "동그랑땡",   rom: "donggeurangttaeng", en: "Meat patties" },
-    { id: 7,  ko: "고소해요",   rom: "gosohaeyo",         en: "Nutty / savoury" },
-    { id: 8,  ko: "바삭해요",   rom: "basakhaeyo",        en: "Crispy" },
-    { id: 9,  ko: "쫄깃해요",   rom: "jjolgihaeyo",       en: "Chewy" },
-    { id: 10, ko: "매워요",     rom: "maewoyo",           en: "Spicy" },
-    { id: 11, ko: "대기 번호",  rom: "daegi beonho",      en: "Queue number" },
-    { id: 12, ko: "사은품",     rom: "saeunpum",          en: "Free gift" }
+    { id: 1,  ko: "빈대떡",     rom: "bindaetteok",       en: "Mung bean pancake", pic: "🥞" },
+    { id: 2,  ko: "육회",       rom: "yukhoe",            en: "Beef tartare", pic: "🥩" },
+    { id: 3,  ko: "꼬마김밥",   rom: "kkomagimbap",       en: "Mini gimbap", pic: "🍙" },
+    { id: 4,  ko: "순대",       rom: "sundae",            en: "Blood sausage", pic: "🌭" },
+    { id: 5,  ko: "모둠전",     rom: "modumjeon",         en: "Assorted jeon", pic: "🥘" },
+    { id: 6,  ko: "동그랑땡",   rom: "donggeurangttaeng", en: "Meat patties", pic: "🧆" },
+    { id: 7,  ko: "고소해요",   rom: "gosohaeyo",         en: "Nutty / savoury", pic: "🥜" },
+    { id: 8,  ko: "바삭해요",   rom: "basakhaeyo",        en: "Crispy", pic: "🍪" },
+    { id: 9,  ko: "쫄깃해요",   rom: "jjolgihaeyo",       en: "Chewy", pic: "🍡" },
+    { id: 10, ko: "매워요",     rom: "maewoyo",           en: "Spicy", pic: "🌶️" },
+    { id: 11, ko: "대기 번호",  rom: "daegi beonho",      en: "Queue number", pic: "🎫" },
+    { id: 12, ko: "사은품",     rom: "saeunpum",          en: "Free gift", pic: "🎁" }
   ],
   /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d05-mission-v1 */
   missions: [

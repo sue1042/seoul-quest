@@ -14,12 +14,12 @@ window.SEOUL_QUEST = {
   copy: {
     balloon: {
       sideText: "Look for these words on attraction signs and walking trails.",
-      noteTitle: "12 words from your Day 09 book",
+      noteTitle: "6 words per round from your Day 09 book",
       noteText: "Tourist information, attraction signs, trails and viewpoints from your day trip."
     },
     build: {
       sideText: "Read the situation and build what you would really say on a day trip.",
-      noteTitle: "8 sentences from your Day 09 book",
+      noteTitle: "5 sentences per round from your Day 09 book",
       noteText: "Asking for a recommendation, checking rules, finding a rest and sharing your impressions."
     }
   },

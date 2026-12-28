@@ -3,6 +3,7 @@ window.SEOUL_QUEST = {
   day: "10",
   storageKey: "sq-d10-v2",
   audioPrefix: "audio/day10_",
+  audioVersion: 4,
   hero: {
     eyebrow: "Day 10 / K-Beauty",
     heading: "YOUR K-BEAUTY<br>DAY",
@@ -39,20 +40,20 @@ window.SEOUL_QUEST = {
     { id: 107, who: "you",   ko: "전체 비용이 얼마예요?",     rom: "jeonche biyongi eolmayeyo?", en: "What is the total cost?" },
     { id: 108, who: "staff", ko: "모양은 어떻게 해 드릴까요?", rom: "moyangeun eotteoke hae deurilkkayo?", en: "What shape would you like?" }
   ],
-  /* 🎈 Balloon Pop · ⭕❌ Speed O/X · 🔗 Picture Connect words (12) — Day 10 v3 (includes 전체 비용) */
+  /* 🎈 Balloon Pop · ⭕❌ Speed O/X · 🔗 Picture Connect words (12) — Day 10 v4 (picture-first nouns) */
   words: [
-    { id: 1,  ko: "피부과",       rom: "pibugwa",             en: "Dermatology clinic", pic: "🧴" },
-    { id: 2,  ko: "미용실",       rom: "miyongsil",           en: "Hair salon", pic: "✂️" },
-    { id: 3,  ko: "퍼스널 컬러",  rom: "peoseuneol keolleo",  en: "Personal colour analysis", pic: "🎨" },
-    { id: 4,  ko: "네일숍",       rom: "neilsyop",            en: "Nail salon", pic: "💅" },
-    { id: 5,  ko: "상담",         rom: "sangdam",             en: "Consultation", pic: "💬" },
-    { id: 6,  ko: "시술",         rom: "sisul",               en: "Procedure", pic: "💉" },
-    { id: 7,  ko: "부작용",       rom: "bujagyong",           en: "Side effect", pic: "⚠️" },
-    { id: 8,  ko: "전체 비용",    rom: "jeonche biyong",      en: "Total cost", pic: "💰" },
-    { id: 9,  ko: "주의사항",     rom: "juuisahang",          en: "Precautions", pic: "📋" },
-    { id: 10, ko: "앞머리",       rom: "apmeori",             en: "Fringe / bangs", pic: "💇" },
-    { id: 11, ko: "웜톤",         rom: "womton",              en: "Warm tone", pic: "🌞" },
-    { id: 12, ko: "젤네일",       rom: "jelneil",             en: "Gel nails", pic: "💎" }
+    { id: 1,  ko: "크림",       rom: "keurim",      en: "Cream", pic: "🧴" },
+    { id: 2,  ko: "가위",       rom: "gawi",        en: "Scissors", pic: "✂️" },
+    { id: 3,  ko: "색",         rom: "saek",        en: "Color", pic: "🎨" },
+    { id: 4,  ko: "네일",       rom: "neil",        en: "Nails", pic: "💅" },
+    { id: 5,  ko: "거울",       rom: "geoul",       en: "Mirror", pic: "🪞" },
+    { id: 6,  ko: "립스틱",     rom: "ripseutik",   en: "Lipstick", pic: "💄" },
+    { id: 7,  ko: "반지",       rom: "banji",       en: "Ring", pic: "💍" },
+    { id: 8,  ko: "돈",         rom: "don",         en: "Money", pic: "💰" },
+    { id: 9,  ko: "메모",       rom: "memo",        en: "Memo", pic: "📝" },
+    { id: 10, ko: "머리",       rom: "meori",       en: "Hair", pic: "💇" },
+    { id: 11, ko: "해",         rom: "hae",         en: "Sun", pic: "🌞" },
+    { id: 12, ko: "보석",       rom: "boseok",      en: "Jewel", pic: "💎" }
   ],
   /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d10-mission-v1 */
   missions: [

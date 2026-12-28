@@ -3,7 +3,7 @@ window.SEOUL_QUEST = {
   day: "05",
   storageKey: "sq-d05-v2",
   audioPrefix: "audio/day05_",
-  audioVersion: 3,
+  audioVersion: 4,
   hero: {
     eyebrow: "Day 05 / Market & City Culture",
     heading: "MARKET TO<br>MODERN SEOUL",
@@ -96,20 +96,20 @@ window.SEOUL_QUEST = {
       blocks: ["여기서", "먹을 수", "있어요?"]
     }
   ],
-  /* 🎈 Balloon Pop · 🔗 Picture Connect words (12) — Day 05 v3 */
+  /* 🎈 Balloon Pop · 🔗 Picture Connect words (12) — Day 05 v4 (picture-first nouns) */
   words: [
-    { id: 1,  ko: "빈대떡",     rom: "bindaetteok",       en: "Mung bean pancake", pic: "🥞" },
+    { id: 1,  ko: "빵",         rom: "ppang",             en: "Bread", pic: "🍞" },
     { id: 2,  ko: "고기",       rom: "gogi",              en: "Meat", pic: "🥩" },
     { id: 3,  ko: "삼각김밥",   rom: "samgakgimbap",      en: "Triangle gimbap", pic: "🍙" },
-    { id: 4,  ko: "순대",       rom: "sundae",            en: "Blood sausage", pic: "🌭" },
-    { id: 5,  ko: "모둠전",     rom: "modumjeon",         en: "Assorted jeon", pic: "🥘" },
-    { id: 6,  ko: "동그랑땡",   rom: "donggeurangttaeng", en: "Meat patties", pic: "🧆" },
-    { id: 7,  ko: "고소해요",   rom: "gosohaeyo",         en: "Nutty / savoury", pic: "🥜" },
-    { id: 8,  ko: "바삭해요",   rom: "basakhaeyo",        en: "Crispy", pic: "🍪" },
+    { id: 4,  ko: "핫도그",     rom: "hatdogeu",          en: "Hot dog", pic: "🌭" },
+    { id: 5,  ko: "라면",       rom: "ramyeon",           en: "Ramen", pic: "🍜" },
+    { id: 6,  ko: "햄버거",     rom: "haembeogeo",        en: "Burger", pic: "🍔" },
+    { id: 7,  ko: "바나나",     rom: "banana",            en: "Banana", pic: "🍌" },
+    { id: 8,  ko: "쿠키",       rom: "kuki",              en: "Cookie", pic: "🍪" },
     { id: 9,  ko: "만두",       rom: "mandu",             en: "Dumplings", pic: "🥟" },
-    { id: 10, ko: "매워요",     rom: "maewoyo",           en: "Spicy", pic: "🌶️" },
-    { id: 11, ko: "대기 번호",  rom: "daegi beonho",      en: "Queue number", pic: "🎫" },
-    { id: 12, ko: "사은품",     rom: "saeunpum",          en: "Free gift", pic: "🎁" }
+    { id: 10, ko: "고추",       rom: "gochu",             en: "Chili pepper", pic: "🌶️" },
+    { id: 11, ko: "표",         rom: "pyo",               en: "Ticket", pic: "🎫" },
+    { id: 12, ko: "선물",       rom: "seonmul",           en: "Gift", pic: "🎁" }
   ],
   /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d05-mission-v1 */
   missions: [

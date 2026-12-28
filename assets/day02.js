@@ -20,7 +20,7 @@ window.SEOUL_QUEST = {
     build: {
       sideText: "Read the situation and build what you would really say.",
       noteTitle: "5 sentences per round from your Day 02 book",
-      noteText: "Breakfast, palace permission, souvenir questions and a hanok-café order."
+      noteText: "Breakfast, directions, palace permission and a hanok-café order."
     }
   },
   /* Day 02 word list (signs, stations, hanok lanes) — the 🎧 Quick Listen pool */
@@ -38,7 +38,7 @@ window.SEOUL_QUEST = {
     { id: 11, ko: "골목",       rom: "golmok",            en: "Alley" },
     { id: 12, ko: "정숙",       rom: "jeongsuk",          en: "Be quiet" }
   ],
-  /* 🧩 Sentence Builder — 8 real sentences from Day 02 v3 */
+  /* 🧩 Sentence Builder — 7 real sentences from Day 02 v3 */
   sentences: [
     {
       id: 101, who: "you",
@@ -87,14 +87,6 @@ window.SEOUL_QUEST = {
       en: "Please don’t go in.",
       situation: "In a quiet Bukchon alley. A resident tells you not to go in.",
       blocks: ["들어가지", "마세요."]
-    },
-    {
-      id: 107, who: "you",
-      ko: "이거 한국에서 만든 거예요?",
-      rom: "igeo hangugeseo mandeun geoyeyo?",
-      en: "Is this made in Korea?",
-      situation: "At an Insadong craft shop. Ask whether this souvenir is made in Korea.",
-      blocks: ["이거", "한국에서", "만든", "거예요?"]
     },
     {
       id: 108, who: "you",

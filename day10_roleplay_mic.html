@@ -690,12 +690,12 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
                    key: "🔑 삼만 오천 원 (35,000 won)", rom: "Samman ocheon wonieyo!",
                    en: "It's 35,000 won!", audio: "audio/rp_d10_mic_s3a.mp3", joy: true,
                    item: "pay", itemCap: "35,000원 · Total" } },
-        { id: "B", ko: "다 해서 얼마예요?", rom: "Da haeseo eolmayeyo?",
-          en: "How much is it all together?", audio: "audio/rp_d10_mic_c3b.mp3?v=2",
-          reply: { ko: "커트해서 삼만 오천 원이에요!",
-                   key: "🔑 커트 · 삼만 오천 원 (Cut · 35,000 won)", rom: "Keoteuhaeseo samman ocheon wonieyo!",
-                   en: "With the cut, it's 35,000 won!", audio: "audio/rp_d10_mic_s3b.mp3", joy: true,
-                   item: "pay", itemCap: "커트 · 35,000원" } }
+        { id: "B", ko: "조금만 더 짧게 해 주세요.", rom: "Jogeumman deo jjalge hae juseyo.",
+          en: "Please cut it a little shorter.", audio: "audio/rp_d10_mic_c3b.mp3?v=3",
+          reply: { ko: "네, 조금 더 잘라 드릴게요!",
+                   key: "🔑 조금 더 잘라 드릴게요 (Trim a bit more)", rom: "Ne, jogeum deo jalla deurilgeyo!",
+                   en: "Sure, I'll trim a little more for you!", audio: "audio/rp_d10_mic_s3b.mp3?v=2", joy: true,
+                   item: "cut", itemCap: "더 짧게 · Shorter" } }
       ]
     },
     4: {
@@ -1365,7 +1365,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     },
     3: {
       A: ["마음", "좋아", "예뻐", "얼마", "love", "how much"],
-      B: ["전체", "비용", "비용이 얼마", "총", "총 얼마", "다 해서", "다 해", "다 해서 얼마", "해서 얼마", "모두 얼마", "전부 얼마", "합쳐서 얼마", "모두", "전부", "합쳐", "total", "cost", "all together", "altogether", "together"]
+      B: ["짧게", "짧", "더 짧", "조금만 더", "조금 더", "더 잘라", "잘라", "자르", "커트", "다듬", "shorter", "short", "cut more", "trim more"]
     }
   };
   var MIC_UNMATCHED = "잘 못 들었어요 — 한 번 더 말씀하시거나 위 버튼을 탭해 주세요!";
@@ -1391,7 +1391,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   /* smart lenient matcher: scores matched keywords by length × repeats (max 2);
      a keyword nested inside a longer matched keyword (same side or the other side) adds nothing extra,
      so "조금만 다듬어 주세요." (A) scores on "조금"+"다듬" while "앞머리도 잘라 주세요." (B) counts on "앞머리" (its "앞" is swallowed),
-     and at Turn 3 "다 해서 얼마예요?" (B) scores on "다 해서" / "다 해서 얼마" (swallowing A's "얼마"), while "총 얼마예요?" (B) counts on "총 얼마". */
+     and at Turn 3 "조금만 더 짧게 해 주세요." (B) scores on "조금만 더" + "짧게" (its "짧" is swallowed), while A "마음에 들어요! 얼마예요?" counts on "마음" + "얼마". */
   function micEval(turn, text){
     var rules = MIC_RULES[turn];
     if (!rules) return null;

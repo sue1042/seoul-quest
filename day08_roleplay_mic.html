@@ -132,7 +132,7 @@ button.pill:active{transform:scale(.93)}
 /* subtitle box */
 .sub{padding:11px 13px 12px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;animation:rise .3s cubic-bezier(.2,.9,.3,1.05) both}
 .sub .shead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.sub .who{font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--teal-l);text-transform:uppercase}
+.sub .who{font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:var(--teal-l);text-transform:uppercase;white-space:nowrap}
 .sub .subtag{flex:none;display:inline-flex;align-items:center;padding:2px 7px 3px;border-radius:999px;
   background:rgba(255,209,102,.2);border:1px solid rgba(255,209,102,.62);color:var(--gold);
   font-family:var(--ko);font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.25;white-space:nowrap}
@@ -145,16 +145,32 @@ button.pill:active{transform:scale(.93)}
 .sub .eq i:nth-child(3){height:10px;animation-delay:-.5s}
 .sub .eq i:nth-child(4){height:12px;animation-delay:-.12s}
 @keyframes eq{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
-.sub .replay{flex:none;margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(127,233,245,.62);
-  background:rgba(127,233,245,.12);color:var(--teal-l);display:grid;place-items:center;font-size:10.5px;padding:0 0 0 2px;line-height:1;
+/* EN toggle inside the subtitle card (always beside 🔊 Again, synced with the top 💡 Hint pill) */
+.sub .enbtn{flex:none;margin-left:auto;height:30px;padding:0 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.42);
+  background:rgba(255,255,255,.10);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  font-family:Nunito,var(--ko),sans-serif;font-size:12px;font-weight:800;letter-spacing:.4px;line-height:1;white-space:nowrap;
+  cursor:pointer;transition:transform .1s,background .15s,color .15s,border-color .15s}
+.sub .enbtn:hover{background:rgba(255,255,255,.2)}
+.sub .enbtn:active{transform:scale(.94)}
+.sub .enbtn[aria-pressed="true"]{background:var(--teal-b);border-color:var(--teal-l);color:#fff;
+  box-shadow:0 0 0 3px rgba(127,233,245,.22)}
+/* 🔊 Again pill — clear replay label instead of a bare ▶ */
+.sub .replay{flex:none;height:30px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid rgba(127,233,245,.62);
+  background:rgba(127,233,245,.12);color:var(--teal-l);display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-family:Nunito,var(--ko),sans-serif;font-size:12px;font-weight:800;letter-spacing:.2px;line-height:1;white-space:nowrap;
   cursor:pointer;transition:transform .1s,background .15s,color .15s,border-color .15s}
 .sub .replay:hover{background:rgba(127,233,245,.22)}
-.sub .replay:active{transform:scale(.9)}
-.sub.playing .replay{background:var(--teal-b);border-color:var(--teal-b);color:#fff}
+.sub .replay:active{transform:scale(.94)}
+.sub.playing .replay{background:var(--teal-b);border-color:var(--teal-l);color:#fff;box-shadow:0 0 0 3px rgba(127,233,245,.22)}
 .sub.blocked .replay{border-color:var(--gold);color:var(--gold);animation:ring 1.15s ease-in-out infinite}
 @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.5)}50%{box-shadow:0 0 0 7px rgba(255,209,102,0)}}
 .sub .ko{font-family:var(--ko);font-size:22px;font-weight:800;line-height:1.34;margin:0;color:#fff;letter-spacing:-.015em;
   word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+/* 🔑 key-words line — always shown under the Korean line, one compact pill */
+.sub .key{display:inline-block;margin:6px 0 0;padding:3px 10px 4px;border-radius:999px;max-width:100%;
+  background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.45);color:#ffe7a8;
+  font-family:var(--ko);font-size:12.5px;font-weight:800;line-height:1.32;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:anywhere}
 .sub .rom{display:none;font-size:13px;font-weight:700;color:var(--teal-l);margin:5px 0 0;line-height:1.35;overflow-wrap:anywhere}
 .sub .en{display:none;font-size:12.5px;color:rgba(255,255,255,.76);margin:2px 0 0;line-height:1.35}
 body.hints .hint{display:block}
@@ -401,6 +417,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 @keyframes rise{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
 
 @media (max-width:370px){
+  .sub .shead{gap:6px}
+  .sub .who{letter-spacing:.8px}
+  .sub .enbtn{padding:0 9px}
+  .sub .replay{padding:0 10px 0 8px}
   .welcome h1{font-size:25px}
   .welcome .desc{font-size:12.5px}
   .sub .ko{font-size:20px}
@@ -417,6 +437,12 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   .mic-main{font-size:16.5px}
 }
 @media (max-height:720px){
+  .hud-bottom{gap:6px}
+  .sub{padding:8px 12px 9px}
+  .sub .ko{font-size:19px}
+  .sub .key{font-size:11.5px;margin-top:4px;padding:2px 8px 3px}
+  .sub .rom{font-size:11.5px;margin-top:3px}
+  .sub .en{font-size:11.5px;margin-top:1px}
   .welcome{padding:12px 14px}
   .welcome .desc{margin-bottom:8px}
   .wchips{margin-bottom:9px}
@@ -508,7 +534,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
           <span class="play-ico" aria-hidden="true">▶</span>
           <span lang="ko">들어가기</span><small>· Start</small>
         </button>
-        <p class="wtip">소리를 켜고 들어 보세요 🔊 · Tap ▶ on any line to hear it again</p>
+        <p class="wtip">소리를 켜고 들어 보세요 🔊 · Tap 🔊 Again on any line to hear it again</p>
       </section>
 
       <!-- your spoken echo chip -->
@@ -534,12 +560,14 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
           <span class="who" id="subWho">직원 · STAFF</span>
           <span class="subtag" id="subTag" hidden>출발 · DEPARTURE</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <button class="replay" id="subReplay" type="button" aria-label="Replay this line">▶</button>
+          <button class="enbtn" id="subEnBtn" type="button" aria-pressed="false" aria-label="EN: show English meaning and romanization">EN</button>
+          <button class="replay" id="subReplay" type="button" aria-label="Again — replay this line"><span aria-hidden="true">🔊</span><span>Again</span></button>
         </div>
         <p class="ko" id="subKo" lang="ko"></p>
+        <p class="key" id="subKey" hidden></p>
         <p class="rom hint" id="subRom"></p>
         <p class="en hint" id="subEn"></p>
-        <span class="tapnote">🔊 탭해서 듣기 · tap ▶ to hear</span>
+        <span class="tapnote">🔊 탭해서 듣기 · tap 🔊 Again to hear</span>
       </section>
 
       <!-- English instruction line right above the A/B choices -->
@@ -628,54 +656,64 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   var SCENARIO = {
     1: {
       staff: { ko: "어디로 가세요?",
+               key: "🔑 어디로 가세요? (Where to?)",
                rom: "Eodiro gaseyo?",
                en: "Where are you headed?",
                audio: "audio/rp_d08_mic_s1.mp3" },
       choices: [
         { id: "A", ko: "속초 가요. 제일 빠른 차 몇 시예요?", rom: "Sokcho gayo. Jeil ppareun cha myeot siyeyo?",
           en: "To Sokcho. When is the earliest bus?", audio: "audio/rp_d08_mic_c1a.mp3",
-          reply: { ko: "3시 반 우등 버스 있어요!", rom: "Se si ban udeung beoseu isseoyo!",
+          reply: { ko: "3시 반 우등 버스 있어요!",
+                   key: "🔑 3시 반 우등 버스 (3:30 premium bus)", rom: "Se si ban udeung beoseu isseoyo!",
                    en: "There's a premium express bus at 3:30!", audio: "audio/rp_d08_mic_s1a.mp3", joy: true } },
         { id: "B", ko: "강릉 가요. 창가 자리 있어요?", rom: "Gangneung gayo. Changga jari isseoyo?",
           en: "To Gangneung. Is there a window seat?", audio: "audio/rp_d08_mic_c1b.mp3",
-          reply: { ko: "네, 창가 자리 드릴게요!", rom: "Ne, changga jari deurilgeyo!",
+          reply: { ko: "네, 창가 자리 드릴게요!",
+                   key: "🔑 창가 자리 (Window seat)", rom: "Ne, changga jari deurilgeyo!",
                    en: "Yes, I'll give you a window seat!", audio: "audio/rp_d08_mic_s1b.mp3", joy: true } }
       ]
     },
     2: {
       staff: { ko: "QR 찍고 타세요!",
+               key: "🔑 QR 찍고 타세요 (Scan QR & board)",
                rom: "QR jjikgo taseyo!",
                en: "Scan your QR code and board!",
                audio: "audio/rp_d08_mic_s2.mp3", item: "qr" },
       choices: [
         { id: "A", ko: "중간에 휴게소 들러요?", rom: "Junggane hyugeso deulleoyo?",
           en: "Does it stop at a rest area?", audio: "audio/rp_d08_mic_c2a.mp3",
-          reply: { ko: "네, 한 번 들러요. 15분 쉬어요!", rom: "Ne, han beon deulleoyo. Sibo bun swieoyo!",
+          reply: { ko: "네, 한 번 들러요. 15분 쉬어요!",
+                   key: "🔑 한 번 들러요 · 15분 (One stop · 15 min)", rom: "Ne, han beon deulleoyo. Sibo bun swieoyo!",
                    en: "Yes, we stop once. You get 15 minutes to rest!", audio: "audio/rp_d08_mic_s2a.mp3", joy: true } },
         { id: "B", ko: "짐은 밑에 넣어요?", rom: "Jimeun mite neoeoyo?",
           en: "Do I put my luggage underneath?", audio: "audio/rp_d08_mic_c2b.mp3",
-          reply: { ko: "네, 트렁크에 넣으세요!", rom: "Ne, teureongkeue neoeuseyo!",
+          reply: { ko: "네, 트렁크에 넣으세요!",
+                   key: "🔑 트렁크에 넣으세요 (Put it in the hold)", rom: "Ne, teureongkeue neoeuseyo!",
                    en: "Yes, put it in the luggage compartment!", audio: "audio/rp_d08_mic_s2b.mp3", joy: true } }
       ]
     },
     3: {
       staff: { ko: "뭐 드릴까요?",
+               key: "🔑 뭐 드릴까요? (What can I get you?)",
                rom: "Mwo deurilkkayo?",
                en: "What can I get you?",
                audio: "audio/rp_d08_mic_s3.mp3" },
       choices: [
         { id: "A", ko: "소떡소떡 하나 주세요.", rom: "Sotteok-sotteok hana juseyo.",
           en: "One sotteok-sotteok skewer, please.", audio: "audio/rp_d08_mic_c3a.mp3",
-          reply: { ko: "네, 금방 드릴게요!", rom: "Ne, geumbang deurilgeyo!",
+          reply: { ko: "네, 금방 드릴게요!",
+                   key: "🔑 금방 드릴게요 (Coming right up)", rom: "Ne, geumbang deurilgeyo!",
                    en: "Sure, I'll bring it right out!", audio: "audio/rp_d08_mic_s3a.mp3", joy: true } },
         { id: "B", ko: "호두과자 하나 주세요.", rom: "Hodugwaja hana juseyo.",
           en: "One bag of walnut pastries, please.", audio: "audio/rp_d08_mic_c3b.mp3",
-          reply: { ko: "네, 따뜻한 걸로 드릴게요!", rom: "Ne, ttatteutan geollo deurilgeyo!",
+          reply: { ko: "네, 따뜻한 걸로 드릴게요!",
+                   key: "🔑 따뜻한 걸로 (A warm one)", rom: "Ne, ttatteutan geollo deurilgeyo!",
                    en: "Sure, I'll give you a warm one!", audio: "audio/rp_d08_mic_s3b.mp3", joy: true } }
       ]
     },
     4: {
       staff: { ko: "다 타셨죠? 출발합니다!",
+               key: "🔑 출발합니다 (Departing now)",
                rom: "Da tasyeotjyo? Chulbalhamnida!",
                en: "Everyone on board? Departing now!",
                audio: "audio/rp_d08_mic_s4.mp3", joy: true }
@@ -693,7 +731,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       welcomeCard = $("welcomeCard"), startBtn = $("startBtn"),
       echoChip = $("echoChip"), echoKo = $("echoKo"), echoRom = $("echoRom"), echoEn = $("echoEn"),
       typingPill = $("typingPill"), typingWho = $("typingWho"), subBox = $("subBox"), subWho = $("subWho"), subKo = $("subKo"),
-      subRom = $("subRom"), subEn = $("subEn"), subReplay = $("subReplay"), choicesEl = $("choices"), chooseHint = $("chooseHint"),
+      subRom = $("subRom"), subEn = $("subEn"), subKey = $("subKey"), subEnBtn = $("subEnBtn"), subReplay = $("subReplay"), choicesEl = $("choices"), chooseHint = $("chooseHint"),
       doneCard = $("doneCard"), recapPills = $("recapPills"), replayBtn = $("replayBtn"),
       drawer = $("drawer"), drawerClose = $("drawerClose"), drawerReset = $("drawerReset"), histList = $("histList");
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -997,6 +1035,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     subWho.textContent = who === "clerk" ? (sp.ko + " · " + sp.en) : "나 · YOU";
     subTag.hidden = true;
     subKo.textContent = line.ko;
+    if (line.key){ subKey.textContent = line.key; subKey.hidden = false; }
+    else { subKey.textContent = ""; subKey.hidden = true; }
     subRom.textContent = line.rom || "";
     subEn.textContent = line.en || "";
     subBox.hidden = false;
@@ -1315,20 +1355,25 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   }
   function closeDrawer(){ drawer.hidden = true; }
 
-  /* ── Hint toggle (로마자 + English) ── */
+  /* ── Hint toggle (로마자 + English) — shared by the top 💡 Hint pill and the subtitle-card EN button ── */
   var HINT_KEY = "sq-d08-rp-hint";
   function applyHint(on){
     document.body.classList.toggle("hints", on);
     hintBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    subEnBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    subEnBtn.textContent = on ? "EN ✓" : "EN";
+    subEnBtn.setAttribute("aria-label", on ? "EN: hide English meaning and romanization" : "EN: show English meaning and romanization");
+  }
+  function toggleHint(){
+    hintOn = !document.body.classList.contains("hints");
+    applyHint(hintOn);
+    try { localStorage.setItem(HINT_KEY, hintOn ? "1" : "0"); } catch(e){}
   }
   var hintOn = false;
   try { hintOn = localStorage.getItem(HINT_KEY) === "1"; } catch(e){}
   applyHint(hintOn);
-  hintBtn.addEventListener("click", function(){
-    hintOn = !document.body.classList.contains("hints");
-    applyHint(hintOn);
-    try { localStorage.setItem(HINT_KEY, hintOn ? "1" : "0"); } catch(e){}
-  });
+  hintBtn.addEventListener("click", toggleHint);
+  subEnBtn.addEventListener("click", toggleHint);
 
   /* ══ 🎤 Live Korean microphone recognition (Web Speech API, ko-KR) ══ */
   var SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;

@@ -608,10 +608,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   var TOTAL_TURNS = 5;
   var SCENARIO = {
     1: {
-      staff: { ko: "입장권 주세요! 찜질복 사이즈 뭐 드릴까요?",
-               rom: "Ipjanggwon juseyo! Jjimjilbok saijeu mwo deurilkkayo?",
-               en: "Ticket, please! What size sauna clothes would you like?",
-               audio: "audio/rp_d07_mic_s1.mp3" },
+      staff: { ko: "입장권 주세요! 사이즈 뭐 드릴까요?",
+               rom: "Ipjanggwon juseyo! Saijeu mwo deurilkkayo?",
+               en: "Ticket, please! What size would you like?",
+               audio: "audio/rp_d07_mic_s1.mp3?v=2" },
       choices: [
         { id: "A", ko: "큰 걸로 주세요.", rom: "Keun geollo juseyo.",
           en: "A large one, please.", audio: "audio/rp_d07_mic_c1a.mp3",
@@ -624,10 +624,10 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
       ]
     },
     2: {
-      staff: { ko: "신발장 먼저 가시고, 팔찌 잃어버리지 마세요!",
-               rom: "Sinbaljang meonjeo gasigo, paljji ireobeoriji maseyo!",
-               en: "Head to the shoe lockers first, and don't lose your wristband!",
-               audio: "audio/rp_d07_mic_s2.mp3", item: "band" },
+      staff: { ko: "신발장은 저쪽이에요! 팔찌 잃어버리지 마세요!",
+               rom: "Sinbaljangeun jeojjogieyo! Paljji ireobeoriji maseyo!",
+               en: "Shoe lockers are over there! Don't lose your wristband!",
+               audio: "audio/rp_d07_mic_s2.mp3?v=2", item: "band" },
       choices: [
         { id: "A", ko: "수건 더 받을 수 있어요?", rom: "Sugeon deo badeul su isseoyo?",
           en: "Can I get an extra towel?", audio: "audio/rp_d07_mic_c2a.mp3",
@@ -651,8 +651,8 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
                    en: "Sure, please tap your wristband! I'll bring it right out.", audio: "audio/rp_d07_mic_s3a.mp3", joy: true } },
         { id: "B", ko: "라면 하나 주세요.", rom: "Ramyeon hana juseyo.",
           en: "One ramyeon, please.", audio: "audio/rp_d07_mic_c3b.mp3",
-          reply: { ko: "네, 팔찌 찍어 주세요! 진동벨 울리면 받아 가세요.", rom: "Ne, paljji jjigeo juseyo! Jindongbel ullimyeon bada gaseyo.",
-                   en: "Sure, please tap your wristband! Pick it up when the buzzer rings.", audio: "audio/rp_d07_mic_s3b.mp3", joy: true } }
+          reply: { ko: "네, 진동벨 울리면 받아 가세요!", rom: "Ne, jindongbel ullimyeon bada gaseyo!",
+                   en: "Yes — pick it up when the buzzer rings!", audio: "audio/rp_d07_mic_s3b.mp3?v=2", joy: true } }
       ]
     },
     4: {

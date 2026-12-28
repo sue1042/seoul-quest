@@ -573,51 +573,51 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   /* ── Scenario data (mic version · beginner-friendly Day 01 dialogue: 바나나우유 1+1 · 봉투 · 카드 결제) ── */
   var SCENARIO = {
     1: {
-      staff: { ko: "이게 1+1 행사인데, 하나 더 가져오세요.",
-               rom: "Ige won-peulleoseu-won haengsainde, hana deo gajyeo-oseyo.",
-               en: "This is buy-one-get-one-free, so grab one more!",
-               audio: "audio/rp_d01_mic_s1.mp3" },
+      staff: { ko: "이게 1+1이에요. 하나 더 가져오세요.",
+               rom: "Ige won-peulleoseu-won-ieyo. Hana deo gajyeo-oseyo.",
+               en: "This is 1+1! Grab one more!",
+               audio: "audio/rp_d01_mic_s1.mp3?v=2" },
       choices: [
-        { id: "A", ko: "다른 맛으로 해도 돼요?", rom: "dareun maseuro haedo dwaeyo?",
+        { id: "A", ko: "다른 맛으로 해도 돼요?", rom: "Dareun maseuro haedo dwaeyo?",
           en: "Can I pick a different flavour?", audio: "audio/rp_d01_u1a.mp3",
-          reply: { ko: "네, 딸기나 초코도 가능해요!", rom: "ne, ttalgina chokodo ganeunghaeyo!",
+          reply: { ko: "네, 딸기나 초코도 가능해요!", rom: "Ne, ttalgina chokodo ganeunghaeyo!",
                    en: "Yes, strawberry or chocolate works too!", audio: "audio/rp_d01_s1a.mp3", joy: true } },
-        { id: "B", ko: "아, 하나만 살게요!", rom: "a, hanaman salgeyo!",
+        { id: "B", ko: "아, 하나만 살게요!", rom: "A, hanaman salgeyo!",
           en: "Oh, I'll just take one!", audio: "audio/rp_d01_u1b.mp3",
-          reply: { ko: "네, 알겠습니다!", rom: "ne, algesseumnida!",
+          reply: { ko: "네, 알겠습니다!", rom: "Ne, algesseumnida!",
                    en: "Okay, got it!", audio: "audio/rp_d01_s1b.mp3" } }
       ]
     },
     2: {
-      staff: { ko: "봉투 필요하세요?", rom: "bongtu piryohaseyo?",
+      staff: { ko: "봉투 필요하세요?", rom: "Bongtu piryohaseyo?",
                en: "Do you need a bag?", audio: "audio/rp_d01_s2.mp3" },
       choices: [
-        { id: "A", ko: "아니요, 괜찮아요.", rom: "aniyo, gwaenchanayo.",
+        { id: "A", ko: "아니요, 괜찮아요.", rom: "Aniyo, gwaenchanayo.",
           en: "No, I'm good.", audio: "audio/rp_d01_u2a.mp3",
-          reply: { ko: "네, 알겠습니다!", rom: "Ne, algetseumnida!",
+          reply: { ko: "네, 알겠습니다!", rom: "Ne, algesseumnida!",
                    en: "Okay, got it!", audio: "audio/rp_d01_mic_s2a.mp3", joy: true } },
-        { id: "B", ko: "네, 하나 주세요.", rom: "ne, hana juseyo.",
+        { id: "B", ko: "네, 하나 주세요.", rom: "Ne, hana juseyo.",
           en: "Yes, one please.", audio: "audio/rp_d01_u2b.mp3",
-          reply: { ko: "네, 100원 추가됩니다.", rom: "ne, baeg-won chugadoemnida.",
+          reply: { ko: "네, 100원 추가됩니다.", rom: "Ne, baeg-won chugadoemnida.",
                    en: "Okay, that's 100 won extra.", audio: "audio/rp_d01_s2b.mp3" } }
       ]
     },
     3: {
-      staff: { ko: "결제는 어떻게 해 드릴까요?", rom: "gyeoljeneun eotteoke hae deurilkkayo?",
+      staff: { ko: "결제는 어떻게 해 드릴까요?", rom: "Gyeoljeneun eotteoke hae deurilkkayo?",
                en: "How would you like to pay?", audio: "audio/rp_d01_s3.mp3" },
       choices: [
         { id: "A", ko: "카드요.", rom: "Kadeuyo.",
           en: "Card, please.", audio: "audio/rp_d01_mic_c3a.mp3",
           reply: { ko: "네, 카드 올려 주세요.", rom: "Ne, kadeu ollyeo juseyo.",
                    en: "Okay, please tap your card.", audio: "audio/rp_d01_mic_s3a.mp3" } },
-        { id: "B", ko: "현금으로 할게요.", rom: "hyeongeumeuro halgeyo.",
+        { id: "B", ko: "현금으로 할게요.", rom: "Hyeongeumeuro halgeyo.",
           en: "I'll pay with cash.", audio: "audio/rp_d01_u3b.mp3",
-          reply: { ko: "네, 여기 거스름돈이랑 영수증이에요.", rom: "ne, yeogi geoseureumdonirang yeongsujeung-ieyo.",
+          reply: { ko: "네, 여기 거스름돈이랑 영수증이에요.", rom: "Ne, yeogi geoseureumdonirang yeongsujeung-ieyo.",
                    en: "Here's your change and receipt.", audio: "audio/rp_d01_s3b.mp3" } }
       ]
     },
     4: {
-      staff: { ko: "감사합니다! 좋은 여행 되세요.", rom: "gamsahamnida! joeun yeohaeng doeseyo.",
+      staff: { ko: "감사합니다! 좋은 여행 되세요.", rom: "Gamsahamnida! Joeun yeohaeng doeseyo.",
                en: "Thank you! Have a great trip.", audio: "audio/rp_d01_s4.mp3", joy: true }
     }
   };

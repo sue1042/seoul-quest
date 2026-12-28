@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101318">
 <title>SEOUL QUEST · Day 12 · 한국 약국 상황극 🎤 마이크 Roleplay</title>
-<meta name="description" content="A photorealistic first-person POV Korean neighborhood pharmacy roleplay — a 4-turn branching Korean conversation with real audio, live lip-sync and live Korean microphone speech recognition (ko-KR): speak your reply out loud to a warm, trustworthy Korean pharmacist to describe your symptoms, ask how to take your medicine, check drowsiness and pay, or tap an option anytime.">
+<meta name="description" content="A photorealistic first-person POV Korean neighborhood pharmacy roleplay — a 4-turn branching Korean conversation with real audio, live lip-sync and live Korean microphone speech recognition (ko-KR): speak your reply out loud to a warm, trustworthy Korean pharmacist to ask for cold or digestive medicine, check how to take it and pay by card, or tap an option anytime.">
 <link rel="preload" as="image" href="assets/img/rp_d12_idle.jpg">
 <style>
 /* SEOUL QUEST · Day 12 roleplay — live first-person POV stage (standalone page) */
@@ -365,7 +365,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 .choice.dimmed{opacity:.5;filter:saturate(.55)}
 @keyframes matchPop{0%{transform:scale(.985)}55%{transform:scale(1.03)}100%{transform:scale(1.015)}}
 
-/* ── 💊 floating photoreal pharmacy popup cards beside the pharmacist (감기약 · Cold med · 소화제 · Digestive · 하루 3번 · After meal · 두 알씩 · 2 pills · 안 졸림 · Non-drowsy · 따뜻한 물 · Warm water · 5,000원 · Total · 영수증 · Receipt) ──
+/* ── 💊 floating photoreal pharmacy popup cards beside the pharmacist (감기약 · Cold med · 소화제 · Digestive · 하루 3번 · After meal · 두 알씩 · 2 pills · 3일 치 · 3 days · 카드 결제 · Card · 따뜻한 물 · Warm water · 5,000원 · Total · 영수증 · Receipt) ──
    One-shot pop-in only — no continuous floating / bobbing so nothing distracts or sways. */
 .itempop{position:absolute;top:calc(58px + env(safe-area-inset-top));right:7px;z-index:15;
   width:clamp(106px,30.5vw,130px);pointer-events:none;user-select:none;-webkit-user-select:none;
@@ -467,7 +467,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
     <!-- brief stage badge: 💊 복용법 · Dosage / 💳 계산 · Checkout -->
     <div class="scenebadge" id="sceneBadge" hidden role="status" aria-live="polite"></div>
 
-    <!-- 💊 floating photoreal pharmacy popup cards beside the pharmacist (감기약 · Cold med · 소화제 · Digestive · 하루 3번 · After meal · 두 알씩 · 2 pills · 안 졸림 · Non-drowsy · 따뜻한 물 · Warm water · 5,000원 · Total · 영수증 · Receipt) -->
+    <!-- 💊 floating photoreal pharmacy popup cards beside the pharmacist (감기약 · Cold med · 소화제 · Digestive · 하루 3번 · After meal · 두 알씩 · 2 pills · 3일 치 · 3 days · 카드 결제 · Card · 따뜻한 물 · Warm water · 5,000원 · Total · 영수증 · Receipt) -->
     <aside class="itempop" id="itemPop" aria-hidden="true">
       <div class="ipcard ipback" id="ipBack">
         <div class="ipphoto"><img id="ipBackImg" src="assets/img/rp_r_cold.jpg" alt="" decoding="async"></div>
@@ -505,13 +505,13 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
         <p class="eyebrow">SEOUL QUEST · DAY 12 · <span lang="ko">한국 약국 상황극</span></p>
         <h1 lang="ko">한국 약국</h1>
         <p class="hand">A warm Korean pharmacy visit, just for you!</p>
-        <p class="desc">Practice before your trip — or describe your symptoms, ask how to take your medicine and pay at a Seoul neighborhood pharmacy right from home.</p>
+        <p class="desc">Practice before your trip — or ask for cold or digestive medicine, check the dosage and pay at a Seoul neighborhood pharmacy right from home.</p>
         <p class="mictag"><span class="mic-emoji" aria-hidden="true">🎤</span><span>Choose A or B and say it out loud to the pharmacist — or tap an option anytime.</span></p>
         <div class="wchips" aria-label="Day 12 phrases you will use">
-          <span>🤒 <span lang="ko">감기 걸렸어요</span></span>
-          <span>🤢 <span lang="ko">속이 안 좋아요</span></span>
-          <span>💊 <span lang="ko">어떻게 먹어요</span></span>
-          <span>💳 <span lang="ko">얼마예요</span></span>
+          <span>🤒 <span lang="ko">감기약 있어요?</span></span>
+          <span>🤢 <span lang="ko">소화제 주세요</span></span>
+          <span>💊 <span lang="ko">한 번에 몇 알이에요?</span></span>
+          <span>💳 <span lang="ko">카드로 할게요</span></span>
         </div>
         <button class="startbtn" id="startBtn" type="button">
           <span class="play-ico" aria-hidden="true">▶</span>
@@ -596,7 +596,7 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
           <button class="primary" id="replayBtn" type="button"><span aria-hidden="true">🔄</span> <span lang="ko">다시 해 보기</span> <small>Try Again</small></button>
           <a class="outline" href="./day12.html">← Back to Day 12</a>
         </div>
-        <p class="dnote">Describe your symptoms, pick up your medicine and feel better in Korean 💊</p>
+        <p class="dnote">Ask for your medicine, check the dosage and pay by card in Korean 💊</p>
       </section>
     </div>
 
@@ -636,74 +636,75 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   };
   var SCENARIO = {
     1: {
-      staff: { ko: "어디가 불편하세요?",
-               key: "🔑 어디가 불편하세요? (What's bothering you?)",
-               rom: "Eodiga bulpyeonhaseyo?",
-               en: "Where does it hurt / what's bothering you?",
-               audio: "audio/rp_d12_mic_s1.mp3" },
+      staff: { ko: "어떻게 오셨어요?",
+               key: "🔑 어떻게 오셨어요? (How can I help?)",
+               rom: "Eotteoke osyeosseoyo?",
+               en: "What brings you in today?",
+               audio: "audio/rp_d12_mic_s1.mp3?v=2" },
       choices: [
-        { id: "A", ko: "감기 걸렸어요.", rom: "Gamgi geollyeosseoyo.",
-          en: "I caught a cold.", audio: "audio/rp_d12_mic_c1a.mp3",
-          reply: { ko: "여기 감기약 드릴게요!",
-                   key: "🔑 감기약 (Cold medicine)", rom: "Yeogi gamgiyak deurilgeyo!",
-                   en: "Here's some cold medicine for you!", audio: "audio/rp_d12_mic_s1a.mp3", joy: true,
+        { id: "A", ko: "감기약 있어요?", rom: "Gamgiyak isseoyo?",
+          en: "Do you have cold medicine?", audio: "audio/rp_d12_mic_c1a.mp3?v=2",
+          reply: { ko: "네, 여기 감기약 있어요.",
+                   key: "🔑 여기 감기약 (Cold medicine here)", rom: "Ne, yeogi gamgiyak isseoyo.",
+                   en: "Sure, here's some cold medicine.", audio: "audio/rp_d12_mic_s1a.mp3?v=2", joy: true,
                    item: "cold", itemCap: "감기약 · Cold med" } },
-        { id: "B", ko: "속이 안 좋아요.", rom: "Sogi an joayo.",
-          en: "My stomach doesn't feel good.", audio: "audio/rp_d12_mic_c1b.mp3",
-          reply: { ko: "여기 소화제 드릴게요!",
-                   key: "🔑 소화제 (Digestive medicine)", rom: "Yeogi sohwaje deurilgeyo!",
-                   en: "Here's some digestive medicine for you!", audio: "audio/rp_d12_mic_s1b.mp3", joy: true,
+        { id: "B", ko: "소화제 주세요.", rom: "Sohwaje juseyo.",
+          en: "Digestive medicine, please.", audio: "audio/rp_d12_mic_c1b.mp3?v=2",
+          reply: { ko: "네, 여기 소화제 있어요.",
+                   key: "🔑 여기 소화제 (Digestive here)", rom: "Ne, yeogi sohwaje isseoyo.",
+                   en: "Sure, here's some digestive medicine.", audio: "audio/rp_d12_mic_s1b.mp3?v=2", joy: true,
                    item: "stomach", itemCap: "소화제 · Digestive" } }
       ]
     },
     2: {
-      staff: { ko: "밥 먹고 하루 세 번 드세요.",
-               key: "🔑 하루 세 번 · 식후 (3× a day after meals)",
-               rom: "Bap meokgo haru se beon deuseyo.",
+      staff: { ko: "식후에 하루 세 번 드세요.",
+               key: "🔑 식후 · 하루 세 번 (After meals, 3× a day)",
+               rom: "Sikhue haru se beon deuseyo.",
                en: "Take it three times a day after meals.",
-               audio: "audio/rp_d12_mic_s2.mp3", item: "pouch", itemCap: "하루 3번 · After meal" },
+               audio: "audio/rp_d12_mic_s2.mp3?v=2", item: "pouch", itemCap: "하루 3번 · After meal" },
       choices: [
-        { id: "A", ko: "이 약 어떻게 먹어요?", rom: "I yak eotteoke meogeoyo?",
-          en: "How do I take this medicine?", audio: "audio/rp_d12_mic_c2a.mp3",
-          reply: { ko: "한 번에 두 알씩 드세요!",
-                   key: "🔑 두 알씩 (Two pills at a time)", rom: "Han beone du alssik deuseyo!",
-                   en: "Take two pills at a time!", audio: "audio/rp_d12_mic_s2a.mp3", joy: true,
+        { id: "A", ko: "한 번에 몇 알이에요?", rom: "Han beone myeot alieyo?",
+          en: "How many pills at a time?", audio: "audio/rp_d12_mic_c2a.mp3?v=2",
+          reply: { ko: "두 알씩 드세요.",
+                   key: "🔑 두 알씩 (Two pills each time)", rom: "Du alssik deuseyo.",
+                   en: "Take two pills each time.", audio: "audio/rp_d12_mic_s2a.mp3?v=2", joy: true,
                    item: "pills", itemCap: "두 알씩 · 2 pills" } },
-        { id: "B", ko: "졸린 약이에요?", rom: "Jollin yagieyo?",
-          en: "Does this make me sleepy?", audio: "audio/rp_d12_mic_c2b.mp3",
-          reply: { ko: "아니요, 안 졸려요!",
-                   key: "🔑 안 졸려요 (Non-drowsy)", rom: "Aniyo, an jollyeoyo!",
-                   en: "No, it won't make you sleepy!", audio: "audio/rp_d12_mic_s2b.mp3", joy: true,
-                   item: "pouch", itemCap: "안 졸림 · Non-drowsy" } }
+        { id: "B", ko: "며칠 치예요?", rom: "Myeochil chiyeyo?",
+          en: "How many days' worth is it?", audio: "audio/rp_d12_mic_c2b.mp3?v=2",
+          reply: { ko: "삼 일 치예요.",
+                   key: "🔑 삼 일 치 (3 days' worth)", rom: "Sam il chiyeyo.",
+                   en: "It's a three-day supply.", audio: "audio/rp_d12_mic_s2b.mp3?v=2", joy: true,
+                   item: "pouch", itemCap: "3일 치 · 3 days" } }
       ]
     },
     3: {
-      staff: { ko: "따뜻한 물 많이 드세요.",
-               key: "🔑 따뜻한 물 많이 (Plenty of warm water)",
-               rom: "Ttatteutan mul mani deuseyo.",
-               en: "Drink plenty of warm water.",
-               audio: "audio/rp_d12_mic_s3.mp3", item: "water", itemCap: "따뜻한 물 · Warm water" },
+      staff: { ko: "오천 원이에요.",
+               key: "🔑 오천 원 (5,000 won)",
+               rom: "Ocheon wonieyo.",
+               en: "It's 5,000 won.",
+               audio: "audio/rp_d12_mic_s3.mp3?v=2", item: "card", itemCap: "5,000원 · Total" },
       choices: [
-        { id: "A", ko: "얼마예요?", rom: "Eolmayeyo?",
-          en: "How much is it?", audio: "audio/rp_d12_mic_c3a.mp3",
-          reply: { ko: "오천 원이에요!",
-                   key: "🔑 오천 원 (5,000 won)", rom: "Ocheon wonieyo!",
-                   en: "It's 5,000 won!", audio: "audio/rp_d12_mic_s3a.mp3", joy: true,
-                   item: "card", itemCap: "5,000원 · Total" } },
-        { id: "B", ko: "카드로 계산할게요.", rom: "Kadeuro gyesanhalgeyo.",
-          en: "I'll pay by card.", audio: "audio/rp_d12_mic_c3b.mp3",
-          reply: { ko: "네, 영수증 여기 있어요!",
-                   key: "🔑 영수증 여기 (Here's your receipt)", rom: "Ne, yeongsujeung yeogi isseoyo!",
-                   en: "Sure, here's your receipt!", audio: "audio/rp_d12_mic_s3b.mp3", joy: true,
+        { id: "A", ko: "카드로 할게요.", rom: "Kadeuro halgeyo.",
+          en: "I'll pay by card.", audio: "audio/rp_d12_mic_c3a.mp3?v=2",
+          reply: { ko: "네, 카드 꽂아 주세요.",
+                   key: "🔑 카드 꽂아 주세요 (Insert card)", rom: "Ne, kadeu kkoja juseyo.",
+                   en: "Sure, please insert your card.", audio: "audio/rp_d12_mic_s3a.mp3?v=2", joy: true,
+                   item: "card", itemCap: "카드 결제 · Card" } },
+        { id: "B", ko: "영수증 주세요.", rom: "Yeongsujeung juseyo.",
+          en: "Receipt, please.", audio: "audio/rp_d12_mic_c3b.mp3?v=2",
+          reply: { ko: "네, 여기 있어요.",
+                   key: "🔑 여기 있어요 (Here it is)", rom: "Ne, yeogi isseoyo.",
+                   en: "Sure, here it is.", audio: "audio/rp_d12_mic_s3b.mp3?v=2", joy: true,
                    item: "card", itemCap: "영수증 · Receipt" } }
       ]
     },
     4: {
-      staff: { ko: "빨리 나으세요!",
-               key: "🔑 빨리 나으세요 (Get well soon)",
-               rom: "Ppalli naeuseyo!",
-               en: "Get well soon!",
-               audio: "audio/rp_d12_mic_s4.mp3", joy: true }
+      staff: { ko: "물 많이 드시고 푹 쉬세요!",
+               key: "🔑 물 많이 · 푹 쉬세요 (Drink water & rest)",
+               rom: "Mul mani deusigo puk swiseyo!",
+               en: "Drink plenty of water and get good rest!",
+               audio: "audio/rp_d12_mic_s4.mp3?v=2", joy: true,
+               item: "water", itemCap: "따뜻한 물 · Warm water" }
     }
   };
 
@@ -1356,16 +1357,16 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
   var SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var MIC_RULES = {
     1: {
-      A: ["감기", "기침", "콧물", "cold"],
-      B: ["속", "배", "소화", "안 좋", "stomach"]
+      A: ["감기약 있어요", "감기약", "감기", "기침", "콧물", "cold", "있어요", "있나요", "있어", "주세요"],
+      B: ["소화제", "소화", "속", "배", "stomach", "digestive", "있어요", "있나요", "있어", "주세요"]
     },
     2: {
-      A: ["어떻게", "먹어", "몇 알", "how", "take"],
-      B: ["졸", "잠", "피곤", "drowsy", "sleepy"]
+      A: ["한 번에 몇 알", "한 번에", "한번에", "몇 알", "몇알", "알이에요", "몇 개", "몇개", "알씩", "how many pills", "how many", "pills"],
+      B: ["며칠 치예요", "며칠치예요", "며칠", "몇일", "치예요", "치에요", "며칠이에요", "며칠이요", "how many days", "days"]
     },
     3: {
-      A: ["얼마", "가격", "원", "price", "how much"],
-      B: ["카드", "결제", "계산", "card"]
+      A: ["카드로 할게요", "카드로", "카드", "card", "결제"],
+      B: ["영수증 주세요", "영수증", "영수증이요", "receipt"]
     }
   };
   var MIC_UNMATCHED = "잘 못 들었어요 — 한 번 더 말씀하시거나 위 버튼을 탭해 주세요!";
@@ -1390,9 +1391,9 @@ body.hints .echo .erom,body.hints .echo .een{display:block}
 
   /* smart lenient matcher: scores matched keywords by length × repeats (max 2);
      a keyword nested inside a longer matched keyword (same side or the other side) adds nothing extra,
-     so "감기 걸렸어요." (A) scores on "감기" while "속이 안 좋아요." (B) counts on "속"+"안좋",
-     "이 약 어떻게 먹어요?" (A) scores on "어떻게"+"먹어" while "졸린 약이에요?" (B) counts on "졸",
-     and at Turn 3 "카드로 계산할게요." (B) scores on "카드"+"계산" while "얼마예요?" (A) counts on "얼마". */
+     so "감기약 있어요?" (A) scores on "감기약"+"있어요" while "소화제 주세요." (B) counts on "소화제"+"주세요",
+     "한 번에 몇 알이에요?" (A) scores on "한번에몇알"+"알이에요" while "며칠 치예요?" (B) counts on "며칠"+"치예요",
+     and at Turn 3 "카드로 할게요." (A) scores on "카드로" while "영수증 주세요." (B) counts on "영수증"+"주세요". */
   function micEval(turn, text){
     var rules = MIC_RULES[turn];
     if (!rules) return null;

@@ -3,6 +3,7 @@ window.SEOUL_QUEST = {
   day: "05",
   storageKey: "sq-d05-v2",
   audioPrefix: "audio/day05_",
+  audioVersion: 3,
   hero: {
     eyebrow: "Day 05 / Market & City Culture",
     heading: "MARKET TO<br>MODERN SEOUL",
@@ -98,14 +99,14 @@ window.SEOUL_QUEST = {
   /* 🎈 Balloon Pop · 🔗 Picture Connect words (12) — Day 05 v3 */
   words: [
     { id: 1,  ko: "빈대떡",     rom: "bindaetteok",       en: "Mung bean pancake", pic: "🥞" },
-    { id: 2,  ko: "육회",       rom: "yukhoe",            en: "Beef tartare", pic: "🥩" },
-    { id: 3,  ko: "꼬마김밥",   rom: "kkomagimbap",       en: "Mini gimbap", pic: "🍙" },
+    { id: 2,  ko: "고기",       rom: "gogi",              en: "Meat", pic: "🥩" },
+    { id: 3,  ko: "삼각김밥",   rom: "samgakgimbap",      en: "Triangle gimbap", pic: "🍙" },
     { id: 4,  ko: "순대",       rom: "sundae",            en: "Blood sausage", pic: "🌭" },
     { id: 5,  ko: "모둠전",     rom: "modumjeon",         en: "Assorted jeon", pic: "🥘" },
     { id: 6,  ko: "동그랑땡",   rom: "donggeurangttaeng", en: "Meat patties", pic: "🧆" },
     { id: 7,  ko: "고소해요",   rom: "gosohaeyo",         en: "Nutty / savoury", pic: "🥜" },
     { id: 8,  ko: "바삭해요",   rom: "basakhaeyo",        en: "Crispy", pic: "🍪" },
-    { id: 9,  ko: "쫄깃해요",   rom: "jjolgihaeyo",       en: "Chewy", pic: "🍡" },
+    { id: 9,  ko: "만두",       rom: "mandu",             en: "Dumplings", pic: "🥟" },
     { id: 10, ko: "매워요",     rom: "maewoyo",           en: "Spicy", pic: "🌶️" },
     { id: 11, ko: "대기 번호",  rom: "daegi beonho",      en: "Queue number", pic: "🎫" },
     { id: 12, ko: "사은품",     rom: "saeunpum",          en: "Free gift", pic: "🎁" }

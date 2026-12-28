@@ -54,10 +54,9 @@
     insaengnekeot: "in-saeng-ne-keot",
     gonggitbap: "gong-git-bap",
     bindaetteok: "bin-dae-tteok",
-    kkomagimbap: "kko-ma-gim-bap",
+    samgakgimbap: "sam-gak-gim-bap",
     donggeurangttaeng: "dong-geu-rang-ttaeng",
     basakhaeyo: "ba-sak-hae-yo",
-    jjolgihaeyo: "jjol-gi-hae-yo",
     magamdwaesseoyo: "ma-gam-dwae-sseo-yo",
     sinbunjeung: "sin-bun-jeung",
     bannapaeya: "ban-na-pae-ya",
@@ -303,7 +302,7 @@
     const token = audioToken;
     setAudio("Loading audio…");
     if (!item.id || missing.has(item.id)) { sayDevice(item.ko, token); return; }
-    const audio = new Audio(D.audioPrefix + String(item.id).padStart(3, "0") + ".mp3");
+    const audio = new Audio(D.audioPrefix + String(item.id).padStart(3, "0") + ".mp3" + (D.audioVersion ? "?v=" + D.audioVersion : ""));
     activeAudio = audio;
     let started = false, fallback = false;
     const fail = () => {

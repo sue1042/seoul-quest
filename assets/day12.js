@@ -3,6 +3,7 @@ window.SEOUL_QUEST = {
   day: "12",
   storageKey: "sq-d12-v2",
   audioPrefix: "audio/day12_",
+  audioVersion: 3,
   hero: {
     eyebrow: "Day 12 / Health & Safety",
     heading: "WHEN YOU<br>NEED HELP",
@@ -13,9 +14,9 @@ window.SEOUL_QUEST = {
   games: ["ox", "build", "connect"],
   copy: {
     ox: {
-      sideText: "Check the Korean word against its meaning — clinic, pharmacy and police words.",
+      sideText: "Check the Korean word against its meaning — doctor, hospital, pharmacy and police words.",
       noteTitle: "6 quick checks per round from your Day 12 book",
-      noteText: "Clinics, emergency services, pharmacy products and insurance words from Day 12."
+      noteText: "Clinics, emergency services, pharmacy products and everyday health words from Day 12."
     },
     build: {
       sideText: "Read the situation and build what you would really say when you need help.",
@@ -23,25 +24,25 @@ window.SEOUL_QUEST = {
       noteText: "Reporting a lost passport, describing symptoms and asking about insurance."
     },
     connect: {
-      sideText: "Match each picture to the Korean word — clinics, pharmacy, police and insurance.",
+      sideText: "Match each picture to the Korean word — clinics, pharmacy, police and everyday health words.",
       noteTitle: "5 pictures per round from your Day 12 book",
-      noteText: "Clinics, pharmacy words, police station and insurance terms — connect each picture to its word."
+      noteText: "Clinics, pharmacy words, police station and everyday health words — connect each picture to its word."
     }
   },
   /* Day 12 word list — the ⭕❌ Speed O/X and 🔗 Picture Connect pool */
   pairs: [
-    { id: 1,  ko: "내과",       rom: "naegwa",        en: "Internal medicine", pic: "🩺" },
+    { id: 1,  ko: "의사",       rom: "uisa",          en: "Doctor", pic: "👨‍⚕️" },
     { id: 2,  ko: "치과",       rom: "chigwa",        en: "Dental clinic", pic: "🦷" },
-    { id: 3,  ko: "안과",       rom: "angwa",         en: "Eye clinic", pic: "👁️" },
-    { id: 4,  ko: "한의원",     rom: "haniwon",       en: "Korean medicine clinic", pic: "🌿" },
-    { id: 5,  ko: "약국",       rom: "yakguk",        en: "Pharmacy", pic: "💊" },
+    { id: 3,  ko: "눈",         rom: "nun",           en: "Eye", pic: "👁️" },
+    { id: 4,  ko: "병원",       rom: "byeongwon",     en: "Hospital", pic: "🏥" },
+    { id: 5,  ko: "약",         rom: "yak",           en: "Medicine", pic: "💊" },
     { id: 6,  ko: "경찰서",     rom: "gyeongchalseo", en: "Police station", pic: "🚓" },
     { id: 7,  ko: "응급실",     rom: "eunggeupsil",   en: "Emergency room", pic: "🚑" },
-    { id: 8,  ko: "소화제",     rom: "sohwaje",       en: "Digestive aid", pic: "🤢" },
-    { id: 9,  ko: "감기약",     rom: "gamgiyak",      en: "Cold medicine", pic: "🤧" },
-    { id: 10, ko: "진통제",     rom: "jintongje",     en: "Pain reliever", pic: "🩹" },
-    { id: 11, ko: "여행자 보험", rom: "yeohaengja boheom", en: "Travel insurance", pic: "🛡️" },
-    { id: 12, ko: "진료기록",   rom: "jillyogirok",   en: "Medical records", pic: "📋" }
+    { id: 8,  ko: "주사",       rom: "jusa",          en: "Injection", pic: "💉" },
+    { id: 9,  ko: "감기",       rom: "gamgi",         en: "Cold", pic: "🤧" },
+    { id: 10, ko: "가방",       rom: "gabang",        en: "Bag", pic: "👜" },
+    { id: 11, ko: "여권",       rom: "yeogwon",       en: "Passport", pic: "🛂" },
+    { id: 12, ko: "전화",       rom: "jeonhwa",       en: "Phone", pic: "📞" }
   ],
   /* 🧩 Sentence Builder — 8 real sentences from Day 12 v3 */
   sentences: [

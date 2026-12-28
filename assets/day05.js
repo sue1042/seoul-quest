@@ -24,9 +24,9 @@ window.SEOUL_QUEST = {
       noteText: "Market dishes, flavours and queue and event words from Gwangjang Market to DDP."
     },
     connect: {
-      sideText: "Match each picture to the Korean word — market dishes, flavours and queue words.",
+      sideText: "Match each picture to the Korean word — meat, ramen, triangle gimbap, chili pepper and dumplings.",
       noteTitle: "5 pictures per round from your Day 05 book",
-      noteText: "Market dishes, flavours and queue and event words — connect each picture to its word."
+      noteText: "고기 · 라면 · 삼각김밥 · 고추 · 만두 — connect each picture to its word."
     }
   },
   /* 🧩 Sentence Builder sentences (8) — Day 05 v3 (includes 두 개 사면 좀 깎아 주세요.) */
@@ -110,6 +110,15 @@ window.SEOUL_QUEST = {
     { id: 10, ko: "고추",       rom: "gochu",             en: "Chili pepper", pic: "🌶️" },
     { id: 11, ko: "표",         rom: "pyo",               en: "Ticket", pic: "🎫" },
     { id: 12, ko: "선물",       rom: "seonmul",           en: "Gift", pic: "🎁" }
+  ],
+  /* 🔗 Picture Connect — always these 5 pairs, each with its own custom illustration (Day 05 v5).
+     Audio reuses the ?v=4 clips by id: day05_002 고기 · 005 라면 · 003 삼각김밥 · 010 고추 · 009 만두. */
+  connectWords: [
+    { id: 2,  ko: "고기",       rom: "gogi",         en: "Meat",             pic: "🥩", img: "assets/img/pc_d05_gogi.jpg?v=5" },
+    { id: 5,  ko: "라면",       rom: "ramyeon",      en: "Ramen",            pic: "🍜", img: "assets/img/pc_d05_ramyeon.jpg?v=5" },
+    { id: 3,  ko: "삼각김밥",   rom: "samgakgimbap", en: "Triangle gimbap",  pic: "🍙", img: "assets/img/pc_d05_samgak.jpg?v=5" },
+    { id: 10, ko: "고추",       rom: "gochu",        en: "Chili pepper",     pic: "🌶️", img: "assets/img/pc_d05_gochu.jpg?v=5" },
+    { id: 9,  ko: "만두",       rom: "mandu",        en: "Dumplings",        pic: "🥟", img: "assets/img/pc_d05_mandu.jpg?v=5" }
   ],
   /* 🎯 Real Seoul Mission — checked on the spot; saved on this device as sq-d05-mission-v1 */
   missions: [

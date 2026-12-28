@@ -131,6 +131,8 @@
   const WORDPATH = D.wordpath || [];
   /* Word pool for Quick Listen, Speed O/X and Picture Connect — reuses the mp3 clips already recorded for each Day. */
   const VOCAB = (WORDS.length ? WORDS : PAIRS).slice(0, 12);
+  /* Picture Connect can use its own dedicated word list (Day 05: 5 words with custom illustrations). */
+  const CONNECT_WORDS = (D.connectWords && D.connectWords.length ? D.connectWords : VOCAB);
   const WHEEL = (WORDS.length ? WORDS : PAIRS).slice(0, 12);
   const WHEEL_GOAL = 3;
   const MISSIONS = D.missions || [];
@@ -1108,7 +1110,7 @@
   /* ================= 🔗 Picture Connect (5 pairs) ================= */
   const PC_FALLBACK_PIC = "🖼️";
   function startConnect(items) {
-    const round = items && items.length ? items : drawRound("connect", VOCAB);
+    const round = items && items.length ? items : drawRound("connect", CONNECT_WORDS);
     state = {
       kind: "connect", pool: round, roundItems: round,
       left: shuffle(round), right: shuffle(round),
@@ -1131,7 +1133,7 @@
       <div class="pc-board" id="pcBoard">
         <svg class="pc-lines" id="pcLines" aria-hidden="true"></svg>
         <div class="pc-col pc-left" role="group" aria-label="Pictures">
-          ${left.map(it => `<button type="button" class="pc-card pc-pic" data-side="pic" data-id="${it.id}" aria-label="Picture card" aria-pressed="false"><span class="pc-emoji" aria-hidden="true">${esc(it.pic || PC_FALLBACK_PIC)}</span><span class="pc-en-hint" hidden>${esc(it.en)}</span></button>`).join("")}
+          ${left.map(it => `<button type="button" class="pc-card pc-pic${it.img ? " has-img" : ""}" data-side="pic" data-id="${it.id}" aria-label="Picture card" aria-pressed="false">${it.img ? `<img class="pc-img" src="${esc(it.img)}" alt="" draggable="false" decoding="async">` : `<span class="pc-emoji" aria-hidden="true">${esc(it.pic || PC_FALLBACK_PIC)}</span>`}<span class="pc-en-hint" hidden>${esc(it.en)}</span></button>`).join("")}
         </div>
         <div class="pc-col pc-right" role="group" aria-label="Korean words">
           ${right.map(it => `<button type="button" class="pc-card pc-word" data-side="word" data-id="${it.id}" lang="ko" aria-pressed="false">${esc(it.ko)}</button>`).join("")}
